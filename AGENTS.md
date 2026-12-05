@@ -26,7 +26,7 @@
 | `atlas/` 数据或站点 | `node atlas/scripts/build-site.mjs …` → `node atlas/scripts/verify-artifact.mjs atlas/public/index.html atlas/data/build-manifest.json` → ELI5 checker → 浏览器桌面/窄屏 |
 | `handbook/` 内容 | `python3 -I handbook/scripts/verify_handbook.py` → `python3 -I handbook/scripts/prepublish_scan.py` |
 | `intelligence/` | 导出 HTML 的 SHA-256 与 `intelligence/PROVENANCE.md` 记录一致 |
-| 任何提交前 | `node scripts/verify-public-safety.mjs`（Phase 5 建成后为强制门） |
+| 任何提交前 | `node scripts/verify-public-safety.mjs`（强制门） |
 | 发布前 | `node scripts/assemble-pages.mjs` 本地通过，三入口可达 |
 
 标注 `Phase N 建成后` 的项在对应 Phase 落地前不阻塞，落地后为强制门。
