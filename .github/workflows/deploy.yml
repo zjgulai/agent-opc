@@ -23,12 +23,20 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify public safety (private-content gate)
+        run: node scripts/verify-public-safety.mjs
+      - name: Assemble publish directory
+        run: node scripts/assemble-pages.mjs
       - name: Configure Pages
         uses: actions/configure-pages@v6
       - name: Upload static artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          path: public
+          path: .pages-dist
       - name: Deploy
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@v4
