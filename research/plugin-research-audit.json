@@ -1,0 +1,91 @@
+{
+  "generatedAt": "2026-09-15T18:01:19.457Z",
+  "inputs": {
+    "inventoryPath": "/Users/lute/project/codex-research/CODEX_PLUGIN_PAGE_MECE_INVENTORY_2026-09-16.md",
+    "catalogPath": "/Users/lute/.codex/cache/remote_plugin_catalog/3d9b51a3a6df7de6.json",
+    "trancoPath": "/tmp/codex-plugin-research.PSYR5t/tranco.zip",
+    "githubPath": "/Users/lute/project/codex-research/research/github-signals.json"
+  },
+  "inputHashes": {
+    "inventory": "06e1bd98f620b6b12dc0d874a6753318ad6ff6c62147a507e6804ed9b2a2443a",
+    "catalog": "368bba2bebc7f78cf4c393014b8469f086ad74a59e867784b425fdbc60647c77",
+    "tranco": "a8196c4f229ef3a80ac62281822275b6007c79d9df048371f97d04c92d6236b2"
+  },
+  "coverage": {
+    "canonicalPlugins": 4184,
+    "releaseRecords": 4188,
+    "installed": 40,
+    "availableUninstalled": 4126,
+    "defaultDisabled": 1,
+    "unavailable": 17,
+    "versionAmbiguous": 4,
+    "withWebsite": 4003,
+    "withPluginProxy": 165,
+    "withBrandProxy": 1608,
+    "topEligible": 502,
+    "readyNow": 0,
+    "classReviewQueue": 1470,
+    "officialCategoryConflicts": 1
+  },
+  "checks": {
+    "inventoryRows": true,
+    "canonicalPlugins": true,
+    "stateReconciles": true,
+    "exactOneSolutionPrimary": true,
+    "allScoresBounded": true,
+    "noReadyNowClaims": true,
+    "brandOnlyExcludedFromPluginRank": true,
+    "ambiguousExcludedFromTop": true
+  },
+  "githubErrors": [
+    {
+      "offset": 25,
+      "message": "Could not resolve to a Repository with the name 'FibonacciAi/harbormaster'.",
+      "path": [
+        "r1"
+      ]
+    },
+    {
+      "offset": 50,
+      "message": "Could not resolve to a Repository with the name 'ihabkhaled/akinator'.",
+      "path": [
+        "r19"
+      ]
+    },
+    {
+      "offset": 75,
+      "message": "Could not resolve to a Repository with the name 'sizheng/prof'.",
+      "path": [
+        "r0"
+      ]
+    },
+    {
+      "offset": 75,
+      "message": "Could not resolve to a Repository with the name 'FibonacciAi/build-steward'.",
+      "path": [
+        "r1"
+      ]
+    },
+    {
+      "offset": 75,
+      "message": "Could not resolve to a Repository with the name 'openai/openai'.",
+      "path": [
+        "r4"
+      ]
+    },
+    {
+      "offset": 100,
+      "message": "Could not resolve to a Repository with the name 'hoku-ya/orchestrator-lite-cloud'.",
+      "path": [
+        "r4"
+      ]
+    },
+    {
+      "offset": 100,
+      "message": "Could not resolve to a Repository with the name 'FibonacciAi/whitespace-reentry'.",
+      "path": [
+        "r22"
+      ]
+    }
+  ]
+}

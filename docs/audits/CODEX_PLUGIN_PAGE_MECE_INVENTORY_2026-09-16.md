@@ -1,0 +1,4372 @@
+# Codex 插件页面 MECE 全量清单
+
+> 快照时间：2026-09-16 01:29:11 +08:00
+>
+> 数据边界：当前账号、当前 Codex Desktop plugin appserver `0.154.0-alpha.6.2` 的插件页面 registry。未安装、卸载、启停或修改权限。
+
+## 1. 口径
+
+- 原始 registry 记录：**4,188** 条。
+- canonical `pluginId`：**4,184** 个。
+- 差额来自 4 个 `pluginId` 的多版本/多来源重复记录；本清单不擅自取最新版，完整保留。
+- 功能分类：优先采用插件页面元数据的唯一 `category`；本地内置能力归入 `Codex Built-ins`，两个默认平台插件归入 `Codex Platform`。
+- 状态分类与功能分类交叉后，每条原始记录只出现一次，因此互斥且穷尽。
+- `UNLISTED` 和 `NOT_AVAILABLE` 仍属于 registry 返回记录，本清单保留并明确标注；它们不等于用户能在浏览区直接安装。
+
+## 2. 状态 MECE
+
+| 状态 | 原始记录 | 含义 |
+|---|---:|---|
+| 已安装并启用 | 40 | `installed=true` 且 `enabled=true` |
+| 可用未安装 | 4,130 | `installPolicy=AVAILABLE` |
+| 默认项未启用 | 1 | `INSTALLED_BY_DEFAULT`，但当前记录未安装/未启用 |
+| 管理员不可用 | 17 | `NOT_AVAILABLE` / `DISABLED_BY_ADMIN` |
+| **合计** | **4,188** | 完整 registry 记录 |
+
+## 3. 功能类别 MECE 汇总
+
+| 唯一主类别 | 已安装 | 可用未安装 | 默认未启用 | 管理员不可用 | 原始记录 | 唯一 pluginId |
+|---|---:|---:|---:|---:|---:|---:|
+| Codex Built-ins | 11 | 3 | 0 | 0 | 14 | 14 |
+| Codex Platform | 2 | 0 | 0 | 0 | 2 | 2 |
+| Developer Tools | 6 | 374 | 0 | 1 | 381 | 380 |
+| Security | 0 | 35 | 0 | 0 | 35 | 35 |
+| Data & Analytics | 2 | 178 | 0 | 2 | 182 | 182 |
+| Business & Operations | 1 | 742 | 0 | 6 | 749 | 749 |
+| Productivity | 9 | 917 | 1 | 5 | 932 | 930 |
+| Communication | 0 | 37 | 0 | 0 | 37 | 37 |
+| Creativity | 9 | 171 | 0 | 0 | 180 | 180 |
+| Education & Research | 0 | 238 | 0 | 0 | 238 | 238 |
+| Scientific Research | 0 | 19 | 0 | 0 | 19 | 19 |
+| Healthcare | 0 | 84 | 0 | 0 | 84 | 84 |
+| Finance | 0 | 385 | 0 | 2 | 387 | 387 |
+| Travel | 0 | 317 | 0 | 0 | 317 | 317 |
+| Entertainment | 0 | 139 | 0 | 1 | 140 | 140 |
+| Other | 0 | 491 | 0 | 0 | 491 | 491 |
+| **合计** | **40** | **4130** | **1** | **17** | **4188** | **4184** |
+
+## 4. 重复 canonical ID（完整保留）
+
+- **ai-vexer@openai-curated-remote**：v0.3.0, auth=ON_INSTALL, source=plugins_6a8f5fcd06a08191aa410d894f424c15；v0.5.7, auth=ON_INSTALL, source=plugins_6aa19b887c048191866ce27bf1b9e22d
+- **conductor@openai-curated-remote**：v1.0.0, auth=ON_INSTALL, source=plugin_asdk_app_69bc9080866081919c3b70ce64e1db0d；v1.6.6, auth=ON_INSTALL, source=plugins_6a8622285ecc8191b9b6766e46fc26b6
+- **no-ai-slop@openai-curated-remote**：v1.0.1, auth=ON_INSTALL, source=plugins_6a891ce942648191994f57393f2e765b；v1.0.6, auth=ON_INSTALL, source=plugins_6a6694f6da748191ae9544fa5d1b4d7f
+- **webmcp@openai-curated-remote**：v0.1.1, auth=ON_USE, source=Plugin_671d912bf3d88191a88bc76fe741e84b；v1.0.0, auth=ON_INSTALL, source=plugins_6a8ebee3dc2c819198e336f2a2ead981
+
+## 5. 全量明细
+
+字段顺序：显示名 — canonical ID；版本；认证时点；页面可见性。重复 ID 额外保留 source ID。
+
+### Codex Built-ins
+
+#### 已安装并启用（11）
+
+- browser — `browser@openai-bundled`；v26.908.70816；auth=`ON_INSTALL`；visibility=`LOCAL`
+- chrome — `chrome@openai-bundled`；v26.908.70816；auth=`ON_INSTALL`；visibility=`LOCAL`
+- codex-app-tools — `codex-app-tools@openai-bundled`；v0.1.4；auth=`ON_INSTALL`；visibility=`LOCAL`
+- computer-use — `computer-use@openai-bundled`；v1.0.1001067；auth=`ON_INSTALL`；visibility=`LOCAL`
+- documents — `documents@openai-primary-runtime`；v26.905.11957；auth=`ON_USE`；visibility=`LOCAL`
+- latex — `latex@openai-bundled`；v0.2.6；auth=`ON_INSTALL`；visibility=`LOCAL`
+- pdf — `pdf@openai-primary-runtime`；v26.905.11957；auth=`ON_USE`；visibility=`LOCAL`
+- presentations — `presentations@openai-primary-runtime`；v26.905.11957；auth=`ON_USE`；visibility=`LOCAL`
+- spreadsheets — `spreadsheets@openai-primary-runtime`；v26.905.11957；auth=`ON_USE`；visibility=`LOCAL`
+- template-creator — `template-creator@openai-primary-runtime`；v26.905.11957；auth=`ON_USE`；visibility=`LOCAL`
+- visualize — `visualize@openai-bundled`；v1.0.37；auth=`ON_INSTALL`；visibility=`LOCAL`
+
+#### 可用未安装（3）
+
+- computer-history — `computer-history@openai-bundled`；v1.0.1001067；auth=`ON_INSTALL`；visibility=`LOCAL`
+- messages — `messages@openai-bundled`；v1.0.1001067；auth=`ON_INSTALL`；visibility=`LOCAL`
+- record-and-replay — `record-and-replay@openai-bundled`；v1.0.1001067；auth=`ON_INSTALL`；visibility=`LOCAL`
+
+### Codex Platform
+
+#### 已安装并启用（2）
+
+- OpenAI Templates — `openai-templates@openai-curated-remote`；v0.1.1；auth=`ON_USE`；visibility=`HIDDEN_DEFAULT`
+- Plugin Management — `plugin-management@openai-curated-remote`；v0.1.0；auth=`ON_USE`；visibility=`HIDDEN_DEFAULT`
+
+### Developer Tools
+
+#### 已安装并启用（6）
+
+- ClickHouse — `app-6a57330f603c8191928119af462402b2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Codex TestFlight Release — `codex-testflight-release@openai-curated-remote`；v0.1.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Qodo — `qodo@openai-curated-remote`；v2.0.8；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Redis — `redis-development@openai-curated-remote`；v1.4.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Supabase — `supabase@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Vercel — `vercel@openai-curated-remote`；v0.21.4；auth=`ON_INSTALL`；visibility=`LISTED`
+
+#### 可用未安装（374）
+
+- @imqueue — `app-6a6f945292888191a7d77db4893f8520@openai-curated-remote`；v3.3.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- 1Password — `1password@openai-curated-remote`；v0.2.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- 3Min API — `app-69ce0ee1b7a88191a223ce0ada4ec5bf@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- 60fps — `app-6a6f3e5f82a08191bc0493c63a07eb5f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Adalo — `app-69c2a46272188191897a37e0331cc715@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Adaptive Codex Orchestrator — `adaptive-codex-orchestrator@openai-curated-remote`；v0.1.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Agent Community — `app-6a5fda96665081918962a7f9d1af2db4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Agent Ready — `app-6a1cb1116f4881919bfa5e9a3d9d3b48@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AgentMarkup — `agentmarkup@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- AgentProof — `agentproof@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Agiflow — `app-694e764297f08191a9370473f6dc0fe1@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AI Hooter — `ai-hooter@openai-curated-remote`；v0.3.9；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- AI Mac Sign — `ai-mac-sign@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- AI Software Architect — `ai-software-architect@openai-curated-remote`；v0.2.3；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- AI Task Brief Builder — `app-6a71b5bc0de081919ed714a185310fa5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- aictrl.dev — `app-6a5d18a424c48191bd58114d73a14b38@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Aiven — `app-6a3004c9cc2481918ff93adfd94559eb@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Alchemy — `app-69fce26fd81c81919d0ee935ad4997f0@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Alloy — `app-69f1b0e580f48191a102955997681c59@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Alpic — `app-6996e5762c508191846b87c57edbbebe@openai-curated-remote`；v6.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AMD — `amd-skills@openai-curated-remote`；v0.2.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Ansight — `ansight@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Anti-Churn — `agent-churn-control@openai-curated-remote`；v0.1.4；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Antom Integration — `antom-integration@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- API Documentation Checker — `app-6a5f56a5b23c81919279a0e756e46243@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- API Impact Mapper — `app-6a74083e251481919a1423a9fad8ddf4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AppDeploy — `app-6956e6ff740481919946ceae8e5d6304@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Apprentice — `apprentice@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Armature — `app-6a5dcec94c948191803a0986e02e34fd@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ArmorCodex — `app-6a3bbf2f5a1c8191bd7c43abbcea075a@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Artie — `app-6a62a153d4088191a5e551ec94e025da@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AskMatt — `engineering-suite-ask-matt@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Atlas Scout — `atlas-scout@openai-curated-remote`；v1.0.0-preview.29；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- AtReady — `atready@openai-curated-remote`；v0.1.14；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Auth0 — `auth0@openai-curated-remote`；v2.1.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- AWS CDK Project Init — `aws-cdk-project-init@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- AWS Core — `app-6a0b1644959c8191a6ecd016190651cd@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Bagel — `bagel@openai-curated-remote`；v0.2.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Base44 — `base44@openai-curated-remote`；v4.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Baseten — `baseten@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- BasicDeploy — `app-6a7c58a845f88191860e59f46130b8bb@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Birdie — `app-69c1a1df6f6481918f7c67e9731532c3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Bitcoin Mining Troubleshooter — `bitcoin-mining-troubleshooter@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- BitsWeave — `app-6a8cf9cd5e8c8191b5e44b8acf980ae2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Botpress — `app-698641f6925c81918cbc124d87370d06@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Brainbase MCP — `app-6a614224296c8191b00148fc499fd173@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- BranchDeploy — `app-6a4e20e5277c8191a2df23e41800024e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- BrowserAct — `browser-act@openai-curated-remote`；v0.1.6；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Build — `engineering-suite-build@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Build 3D Game Rooms — `build-3d-game-rooms@openai-curated-remote`；v0.3.3；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Build iOS Apps — `build-ios-apps@openai-curated-remote`；v0.1.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- Build macOS Apps — `build-macos-apps@openai-curated-remote`；v0.1.4；auth=`ON_INSTALL`；visibility=`LISTED`
+- Build MCP Apps — `build-mcp-apps@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Build Web Apps — `build-web-apps@openai-curated-remote`；v0.1.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- Build Web Data Visualization — `build-web-data-visualization@openai-curated-remote`；v0.1.21；auth=`ON_USE`；visibility=`LISTED`
+- Building React Native Apps — `building-react-native-apps@openai-curated-remote`；v0.2.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Buildy — `app-69f9215e800881919f3d96d79200a35a@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- C4 Investigator — `c4-investigator@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Camber — `app-6a7eac0f20c081918f11ac22f08632d8@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Canonical Memory Verifier — `canonical-memory-verifier@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- castform — `castform@openai-curated-remote`；v1.0.0+codex.20260818184934；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Catalyst by Zoho — `app-6a16bcb9a37081919b0db1d81010fb2f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Charming — `app-6a56c533cd7c8191b9a16cb7973a65e6@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Chronos for Codex — `chronos@openai-curated-remote`；v0.9.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- CircleCI — `circleci@openai-curated-remote`；v1.0.4；auth=`ON_INSTALL`；visibility=`LISTED`
+- Cloudflare — `cloudflare@openai-curated-remote`；v0.1.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- Cloudinary — `cloudinary@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Code — `code@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Code Ontology Companion — `code-ontology-companion@openai-curated-remote`；v0.6.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Code Tytor: Python — `app-695ff43f74488191a418ea8ac4f0f437@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CodebaseDesign — `engineering-suite-codebase-design@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- CodeRabbit — `coderabbit@openai-curated-remote`；v1.1.4；auth=`ON_INSTALL`；visibility=`LISTED`
+- Codex Browser Recorder — `codex-browser-recorder@openai-curated-remote`；v0.4.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Codex Engineering Guardrails — `codex-engineering-guardrails@openai-curated-remote`；v1.1.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Codex Process Jobs — `codex-process-jobs@openai-curated-remote`；v0.4.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Comic Sol — `comic-sol@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Completion Receipt — `agent-shipproof@openai-curated-remote`；v0.1.5；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Compound Engineering — `compound-engineering@openai-curated-remote`；v3.24.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- CompText Benchmark — `comptext-benchmark@openai-curated-remote`；v0.1.5；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- CompText Context — `comptext-context@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- CompText Evidence — `comptext-evidence@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- CompText Guard — `comptext-guard@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Conductor Max Core Router — `conductor-max-core-router@openai-curated-remote`；v0.1.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- ConsentLayer — `app-6a6b5bb772cc81919b39d5119ae65f8c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Context.dev — `app-6a70eca71e948191aea49dbb9b674477@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Context7 — `app-69ef18c674308191a2f952431f91ea61@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Control Plane — `app-6a3345aed5b081918ae752ac49e4df0e@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Convex — `convex@openai-curated-remote`；v2.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Cortex — Semantic Memory — `app-6a55753d6e00819194e265457c93971e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Coval — `app-6a60f00e6b08819188590b116be69a12@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Craftian — `app-697b9bc5cdac819188635d02b799b940@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Create State — `app-69cd66d6b11081919d55522e4f136fec@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CrowdStrike Falcon Foundry — `crowdstrike-falcon-foundry@openai-curated-remote`；v1.5.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- CrowdStrike Falcon Fusion — `crowdstrike-falcon-fusion@openai-curated-remote`；v1.2.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Data Dolphin — `app-6a032a6a99e48191af729acf21c1333c@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- DataBlue — `app-6a92fc0cfb188191acd5c4a4992d706d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Datadog (Preview) — `datadog@openai-curated-remote`；v10.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- DB Fiddle — `app-69e8f280ed74819195654f4cbe448f7e@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Debug — `engineering-suite-debug@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Dependency Upgrade Plan — `app-6a77e35cead081919fc11ca842d0c92d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Descope — `app-6a183f5bead08191b494b99bc881e8c0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Devpost Hackathons — `app-6a330a7730c081919892632d5baaec58@openai-curated-remote`；v4.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- DigitalOcean — `app-6a3c278c93ac8191b29768648d63a754@openai-curated-remote`；v0.2.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- DNS Inspector — `app-6a64a3fb52e08191bc12c9bd0ecb3978@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- DocRunic — `app-6a84930f6168819198fa552e3c19234a@openai-curated-remote`；v0.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Duende Skills — `duende-skills@openai-curated-remote`；v0.3.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- ECZ-ID Agent Trust — `eczid-agent-trust@openai-curated-remote`；v0.1.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- ECZ-ID API Trust — `eczid-api-trust@openai-curated-remote`；v0.1.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- ECZ-ID DORA Readiness — `eczid-dora-readiness@openai-curated-remote`；v0.1.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- ECZ-ID MCP Trust — `eczid-mcp-trust@openai-curated-remote`；v0.1.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- ECZ-ID MCP Verifier — `eczid-mcp-verifier@openai-curated-remote`；v0.1.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- ECZ-ID SBOM & CRA Readiness — `eczid-sbom-cra-readiness@openai-curated-remote`；v0.1.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- ego — `ego@openai-curated-remote`；v2.0.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- elmah.io MCP — `app-6a1543b3a48c8191a48da3a301c9e854@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Embrasure — `app-6a755f9301d481919ab12736ff4abfde@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- emem — `app-6a6a0832a59081918b19aec0ddf9ec77@openai-curated-remote`；v1.3.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- EngineeringSuite — `engineering-suite@openai-curated-remote`；v1.1.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Engram — `app-6a438975e2488191923ab04c4fea893d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- EvalDossier — `evaldossier@openai-curated-remote`；v0.2.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- EW AI Coding — `ai-coding-project-forge@openai-curated-remote`；v0.8.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- EW AI Power Digital Twin — `power-digital-twin@openai-curated-remote`；v0.5.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Exa — `app-69ea4ed2cf7c8191b742ef3622479ddd@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Expo — `expo@openai-curated-remote`；v1.0.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- Extend — `app-6a988ad23cc0819189b3c7be59957b5c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Ezoic Setup — `app-6a4d92eec2048191b9e50ff7f32b5b31@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- EzzyBills — `app-6a993f624fa881918adffcedd5d5d6a0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Fallow Code Analysis — `fallow@openai-curated-remote`；v1.2.23；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- FastAPI Cloud — `fastapicloud@openai-curated-remote`；v0.3.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Firebase — `firebase@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Firecrawl — `app-6a314a73f8ac819195b0d55e36b9c609@openai-curated-remote`；v2.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- FlawPilot — `app-6a7177fe15688191984422e651cc1e1a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- FlightDeck — `flightdeck-review@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Floot — `app-6a500d350f8c819194e30335a7b134af@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Flower — `flower@openai-curated-remote`；v0.3.3；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- FLOWSTACK UI — `flowstack-ui@openai-curated-remote`；v0.1.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- FluxBuilder — `app-6a60295da9448191baa611d51910583b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Flyte — `app-6a79985b0ef881918e389c82400ea95c@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- FreakUI — `app-6a90427764b8819187cb80f14e808fa9@openai-curated-remote`；v0.1.13；auth=`ON_INSTALL`；visibility=`LISTED`
+- Frontend Design Premium — `frontend-design-premium@openai-curated-remote`；v1.4.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Fullstack Dev Kit — `fullstack-dev-kit@openai-curated-remote`；v0.19.10；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Game Development Studio — `game-development-studio@openai-curated-remote`；v1.0.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Game Studio — `game-studio@openai-curated-remote`；v0.1.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- Garchi CMS — `app-698da77dd2f48191ba19e15b0b188796@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- get-fable — `get-fable@openai-curated-remote`；v1.5.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Git Diff Patcher Bridge — `app-6a11f8d088cc8191b6b6abf3eea51778@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- GitBook — `app-6a576f075ec4819196c203b7049542be@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- GitHub — `github@openai-curated-remote`；v0.1.12-5f7cd798dc99；auth=`ON_INSTALL`；visibility=`LISTED`
+- GitLab (Beta) — `gitlab@openai-curated-remote`；v0.1.4-f60f8fa9db65；auth=`ON_INSTALL`；visibility=`LISTED`
+- Go: Distributed Systems — `distributed-systems-skills-for-go@openai-curated-remote`；v0.4.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Go: Fintech — `fintech-skills-for-go@openai-curated-remote`；v0.4.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Go: Production Engineering — `engineering-skills-for-go@openai-curated-remote`；v0.4.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Gophers — `gophers@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Graffiticode — `app-6a5a7c2760248191a8c61bb2b6c26ac9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- GrillMe — `engineering-suite-grill-me@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Grow My Website — `app-6a48a3d89f7c81918b5810d628260b10@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- GSC Wizard — `app-6a258ab1e0908191aa647c33299ad14c@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- gstack Workflows — `gstack-workflows@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Handoff — `engineering-suite-handoff@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- HAPI MCP Registry — `app-698f3015287081919ff958565ad957f0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Harbormaster — `harbormaster@openai-curated-remote`；v0.1.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Hatchable — `app-69e39e675b348191a4d52cf2bc580b79@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Hercules — `app-6a10e1e330788191b7a6af850f2cc827@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Hey Terminal — `hey-terminal@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- heyGRC — `heygrc@openai-curated-remote`；v0.1.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- hgraph Development — `hgraph-development@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- HOME AI Node — `app-6a7aeed8884c8191b86ac870cc0aff7f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Honeycomb — `app-6a51b29fa2d48191b215ff28f9a64fb4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Hostinger — `hostinger@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Hostinger Connector — `hostinger-connector@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Hot100.ai — `app-694ead37fc2881918277eca652966805@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- HTML/CSS to Image API — `app-6a4d168031448191abcd6540497efb7b@openai-curated-remote`；v2.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Hugging Face — `hugging-face@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Hyperhuman Agent Workspace — `app-69a6a3c8b4708191bdb5d0d8141c2176@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- i-have-headache — `i-have-headache@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- IcePanel — `app-69d9214e90608191bb223a7610dab4ab@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- IDrive e2 — `app-6a684cf455908191a0aa7efef6cd1e1b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- InsForge — `insforge@openai-curated-remote`；v1.2.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Jam — `jam@openai-curated-remote`；v1.16.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- JSON Change Lens — `json-change-lens@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Keenable — `app-6984a0b396708191a7856354b86ce047@openai-curated-remote`；v2.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Keystone — `keystone@openai-curated-remote`；v2.0.4；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Knock — `app-6a8dddd50424819196928510eff4c70f@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Kody — `app-6a95fefc5c1081919756fdd35dd918ee@openai-curated-remote`；v1.0.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- Kora — `kora@openai-curated-remote`；v0.12.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- LanceDB — `lancedb@openai-curated-remote`；v0.1.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Legacy JRXML Toolkit — `legacy-jrxml-toolkit@openai-curated-remote`；v1.0.5；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Local Model Route Planner — `agent-routekit@openai-curated-remote`；v0.1.5；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- louisschprs — `louisschprs@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Lovable — `lovable@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Lumen UI — `app-6a8f6c526c5481918eb8a48806fa112b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Macaly Cloud — `app-6a732e22122c8191ac404137c0514300@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Macroscope — `macroscope@openai-curated-remote`；v1.5.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Magic Patterns — `app-6a585f804ad08191931907c9dc46a985@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- MagicPath — `app-6a883213fb288191aa91f89a5db31f60@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- MailChannels — `mailchannels@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Manufact — `app-69cbfd610c3881919163e080ede4d042@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Matt Skills Curated — `matt-skills-curated@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- MCP Boundary — `mcp-boundary@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- MCP Conduct Register — `app-6a84283581f08191b0cab72626586efd@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Mermaid Chart — `app-696609ce0304819185fafa6a660e0f1e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Mermaid Diagrams — `mermaid-diagrams@openai-curated-remote`；v2.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Metaplay SDK Docs — `app-69eb40e0788881919b5422fb564b376b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- MGS Agile Toolkit — `app-6945bd9ccf188191b329c9b72e43739d@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- microCMS — `microcms@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- microfn — `app-69932d93c9088191a25748428bf3a1e4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Microsoft Dataverse — `dataverse@openai-curated-remote`；v1.11.3；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Migrating to React Native — `migrating-to-react-native@openai-curated-remote`；v0.1.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- MijnSpel — `app-6a9033b46e788191a251844d9bb093a1@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- MiniUp — `app-69f34601480881919e50c661b9f70084@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Mintlify MCP — `app-6a4d5a687f0881918be3cb8b4b93773d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- MiroMiro — `app-6a60e68db3908191b0af3727742ab020@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- mittwald — `app-6a68b368b8588191afee9a7e2b327d63@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Mnemom — `app-6a2b771cfb288191a4e53af3b66c7ebc@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Modal — `modal@openai-curated-remote`；v1.5.3；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Modelica Projects — `modelica-projects@openai-curated-remote`；v2.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Modern Web Guidance — `modern-web-guidance@openai-curated-remote`；v0.0.188；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- MongoDB Atlas — `app-6a5fa5e2392c8191824fb0340191afba@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Montra — `app-6a7f37e662988191af8714ea2c247a3e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- NaCl — `nacl@openai-curated-remote`；v0.2.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Namecheap — `app-696e2dbbec1c8191b0b1d2d2014954d9@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Neon — `neon-postgres@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Netlify — `netlify@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- NetSuite SuiteCloud — `netsuite-suitecloud@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- NeuronSearchLab — `app-6a5f20dca3148191afd516ff7bf8b10c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Nexo YAML Iron — `nexo-yaml-iron@openai-curated-remote`；v2026.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Nimble — `app-6a79de2b746881918127ddf42127ddc4@openai-curated-remote`；v1.7.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Noodle Seed — `noodle-seed@openai-curated-remote`；v0.33.58；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Noodle Seed — `app-69d540774c9c81919b21847e488a2aa6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- NORMS: Evidence & Scope — `app-6a724310c3308191806a44713b312211@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- NPMScan — `app-6a6a699e6f3481918d5e6034432894f2@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- NVIDIA Skills — `nvidia@openai-curated-remote`；v1.4.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- OGENIC GOD TOOLKIT — `ogenic-god-toolkit@openai-curated-remote`；v1.2.4；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Olostep — `app-6a08dfd9b4948191b31c7f26bcfb256d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- omgskills — `app-6a7f83418ef081919eef4331d1071357@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- OneGate — `onegate@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- OpenAI Ads Conversions — `openai-ads-conversions@openai-curated-remote`；v0.1.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- OpenAI Developers — `openai-developers@openai-curated-remote`；v1.3.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Openlayer — `app-6a971bba55a88191a9d4ad4edd5874b7@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Opscotch — `app-6a651de7b82c8191bc3480f1aa9c9e99@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- OpsTruth — `opstruth@openai-curated-remote`；v0.4.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Outside Agent — `app-6a566052cde08191bbb62f836aba2c93@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PageShare — `app-6a13a2500194819184429920c9b66c41@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Panderr — `app-6a90854bdd048191a54f870d317270c1@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Parallel Search — `app-69fb9378663481919a68e8a2109644e5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pathors — `app-69d5cf9e9a548191a604954338985681@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PayU Builder MCP — `app-6a97be4264688191a69e26bc2d189271@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Plan — `engineering-suite-plan@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Platform Bridge — `openai-credit-bridge@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Plugin Autopilot — `chatgpt-codex-plugin-autopilot@openai-curated-remote`；v0.7.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Plugin Creator Plus — `plugin-creator-plus@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Plugin Eval — `plugin-eval@openai-curated-remote`；v0.1.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- Poka-Yoke — `poka-yoke@openai-curated-remote`；v0.2.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Ponytail — `engineering-suite-ponytail@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Portable Resume — `portable-resume@openai-curated-remote`；v0.4.5；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- PR Readiness Check — `app-6a701565da608191a54c7b9100e0dddf@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Prefect — `app-6a5fe5e3471881919daf83971db15505@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Prism by Crossdeck — `app-6a48cb6545e4819192d92ee3b19a0701@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Prismic — `app-69fb38b9480c81919e16addf9dc1ce64@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ProductOS — `app-6a61e9d605448191a80c63f018b41a32@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Promotion Check — `promotion-check@openai-curated-remote`；v2.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Prototype — `engineering-suite-prototype@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Proxyman — `proxyman@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- pstack — `pstack-plugin@openai-curated-remote`；v0.2.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- QA Wolf — `app-6aa2be82194c81919e05f3e7c5eedeef@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- QAMap — `qamap@openai-curated-remote`；v0.4.17；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- QtMesh Cloud — `app-6a3c501d69288191aa3554da75b127b8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Quicknode — `quicknode@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Railway — `app-6a502589384081919c5decf93496c9d1@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Relewise Developer — `app-6a9d1f2188f08191a042368a0d3a2e7e@openai-curated-remote`；v0.4.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Remote Desktop Commander — `app-6a057d268ebc81919918d37eec718425@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Render — `app-6a624c56bfe081918f7544f7d58f6faf@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Replay.io — `app-69f2257291c881919607448f14509d37@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Replit — `replit@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Resend — `app-6a3c407853888191beddc2151c2b6f8b@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Resolve AI — `app-6a3da23321a88191914164e95151ccd5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Review — `engineering-suite-review@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Revyl — `revyl@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- RideDesk — `app-6a856978bdf0819191b886f2fe9f4f53@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Riqor — `riqor@openai-curated-remote`；v0.2.5+codex.20260809182719；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Rubikpara AI Asistan — `app-6a9929bc97ec81919df0ec72d8305cbb@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Runpod (Official) — `runpod@openai-curated-remote`；v1.1.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- saymd — `saymd@openai-curated-remote`；v0.1.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Scandit SDK — `scandit-sdk@openai-curated-remote`；v1.1.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Sent — `app-6a764790fbc48191a2b4ba1af90404b4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SentinelX — `app-69f63e01766881919640f03b5e7912a5@openai-curated-remote`；v3.5.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sentry — `sentry@openai-curated-remote`；v0.1.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- Servotab — `servotab@openai-curated-remote`；v0.6.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- SetupMatt — `engineering-suite-setup-matt@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- ShardX Proxy Advisor — `shardx-proxy-advisor@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- ShareThis AI — `app-69f4d20e0ff08191886df271b4ef5e41@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Ship — `engineering-suite-ship@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- ShipStatic — `app-6a06f62b2f50819181136d58192063d1@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Shiro — `shiro@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Shopify App Builder — `shopify-app-builder@openai-curated-remote`；v1.4.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Simulator Login — `simulator-login@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Sitelemetry — `app-6a6d31df2f848191acf2daa68c6ab8fb@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SiteTriage — `app-6a5bf18abfcc819184d18840f0c1cf47@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Skill Craft — `skill-craft@openai-curated-remote`；v1.3.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Skill Submission Pack Writer — `skill-submission-pack-writer@openai-curated-remote`；v0.2.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Skillquiver — `skillquiver@openai-curated-remote`；v2.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Sleuth Skills — `app-6a058c8ecc248191b7d013eb03fd2727@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Smooth Bundle — `app-6a7c6abc2ae081919db75571fa1bc425@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SonarQube — `sonarqube@openai-curated-remote`；v2.5.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Soracom Knowledge — `app-6a61e1cd8e4c81918184e9d4e7d96e31@openai-curated-remote`；v1.1.3；auth=`ON_INSTALL`；visibility=`LISTED`
+- Spaceship — `app-692e119561848191979b13cc5c060389@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sprites — `app-6a8485b5beac8191954e37241acffe6d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SSOT Check — `ssot-check@openai-curated-remote`；v0.1.4；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Stack Overflow For Agents — `app-6a7f2f8bd57081919ffc6623a333942a@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- stark AI Developer — `stark-ai-developer@openai-curated-remote`；v1.2.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Statsig — `statsig@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Stele — `app-6a594b32d24881918d24f7855d68c4a4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Stem — `app-6a59c91637e8819194bdb1d19adbd893@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sticklight — `app-69b17914fd508191bcd9d88637734875@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- StubEngine — `app-6a5706d1237c81918237887fc58c80fe@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Suger — `app-6a4d8a8bafb48191a99b4a581d74b190@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sugra API — `app-6a33ce728e488191a82df247ab605e91@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Superpowers — `superpowers@openai-curated-remote`；v6.3.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Swift Concurrency — `swift-concurrency@openai-curated-remote`；v2.3.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- SwiftUI Expert — `swiftui-expert@openai-curated-remote`；v4.2.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Tailscale — `tailscale@openai-curated-remote`；v1.0.0-alpha-1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- TALON Knowledge — `app-6a756da8100c81919d9322e0ea59309c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- taskplane — `taskplane@openai-curated-remote`；v2.24.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Tavily AI — `app-69f271663a288191ac98f46bed7cb032@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Temporal — `temporal@openai-curated-remote`；v0.4.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- Test Android Apps — `test-android-apps@openai-curated-remote`；v0.1.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- Test Failure Triage — `app-6a715850ede08191ba8e82496bf77066@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Testifly — `app-6a3a3eaae26081918ee3278271809dcc@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Testing React Native Apps — `testing-react-native-apps@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- The 5th Ledger — `the-fifth-ledger@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Themely Design+Style Generator — `app-6a64c90329cc8191bedca18adc136ba2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TinyFish — `app-695325bae7348191b58ae9349a963d22@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TokenX — `tokenx@openai-curated-remote`；v0.8.5；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- ToTickets — `engineering-suite-to-tickets@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Tree Ring Memory — `tree-ring-memory@openai-curated-remote`；v0.3.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Triage — `engineering-suite-triage@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- trigger-tree — `trigger-tree@openai-curated-remote`；v1.30.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Trylle — `trylle@openai-curated-remote`；v0.1.6；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Twilio Developer Kit — `twilio-developer-kit@openai-curated-remote`；v0.2.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- Uizze — `app-6a844531edb881918d6aefb456134f4b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Unblocked — `app-6a95d3a05d888191945f40e3221959b8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Uniform — `uniformdev@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Unity — `unity@openai-curated-remote`；v0.1.5-beta；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Unity Essentials — `unity-workbench@openai-curated-remote`；v0.1.3；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Universal Plugin Installer — `universal-plugin-installer@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Vaisala Xweather API & Maps — `xweather@openai-curated-remote`；v0.14.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Val Town — `app-6a5e7ac6ddf881919de226cb7506ef57@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Vantage — `vantage@openai-curated-remote`；v2.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Vapi — `vapi-voice-ai@openai-curated-remote`；v1.2.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- VEDA Demo Analyst — `veda-demo-analyst@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Vibe Catalysis — `vibe-catalysis@openai-curated-remote`；v1.3.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- VillageSQL Skills — `villagesql@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Vioscale AI — `app-6a9f3ff2e7908191a15ba5654d952e0d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Visily — `app-6a3debc678d48191b918c3224c2ce431@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Voice Notify for Codex — `codex-voice-notify@openai-curated-remote`；v0.1.7；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Vynix — `app-6a5fa88e85b88191a8902fbd9625bc22@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Waggle Installer — `waggle-installer@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Watchgoose — `app-6a95a3bd1df8819197ab3ccbf9269e8d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Wayfinder — `engineering-suite-wayfinder@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Web on Demand Website Builder — `app-6a695d8da58c8191bd6a74fd4baecab6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Webcmd — `webcmd@openai-curated-remote`；v0.8.4；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- WebMCP — `webmcp@openai-curated-remote`；v0.1.1；auth=`ON_USE`；visibility=`LISTED`；source=`Plugin_671d912bf3d88191a88bc76fe741e84b`
+- WebMCP — `webmcp@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`；source=`plugins_6a8ebee3dc2c819198e336f2a2ead981`
+- WebMCP Kit — `webmcp-kit@openai-curated-remote`；v0.4.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- WordPress.com — `app-6a2b62fd753c8191bcff02ac79b54c6b@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- WorkOS — `app-6a5d5d38c5648191a54b117a8263505b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- WoWSQL — `app-6a28163c23d08191a73e6c150c1314c5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- WPVibe — `app-6a244fb509e481918985fee76373b0f9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- YCloud Developer Kit — `ycloud-developer-kit@openai-curated-remote`；v0.7.7；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- YepCode — `yepcode@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- zeroheight — `app-69cd22ef3fcc819197d418b99a2db6e6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Zilliz — `zilliz@openai-curated-remote`；v1.4.4；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Zuora Coding Agent — `zuora-coding-agent@openai-curated-remote`；v1.5.4；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- zyberspace — `app-6a1088d5b19881918c40306f5c70347c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ZzzOps — `zzzops@openai-curated-remote`；v2.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+
+#### 管理员不可用（1）
+
+- dbt — `app-6a710de0c6b08191a298927933709e4e@openai-curated-remote`；v2.0.0-6b3927081bed；auth=`ON_INSTALL`；visibility=`LISTED`
+
+### Security
+
+#### 可用未安装（35）
+
+- Above Security — `app-6a54f7589a18819194670b479e14137c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AccessOwl — `app-694756a8563c8191b79b13723b98ec67@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AI Know Me — `ai-know-me@openai-curated-remote`；v0.5.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Aivana Security Investigator — `aivana-xdr-investigator@openai-curated-remote`；v1.1.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- AJAXX Data Scrubber — `app-698d2bdf0eb08191890a55606150ecc2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Ansvar Gateway — `app-6a6109bb0d3081919f5cd03b3085e944@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Atbash Safety — `atbash@openai-curated-remote`；v0.3.3；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Authorised OSINT Toolkit — `chatgpt-osint@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Awesome Maintainer Defense — `awesome-maintainer-defense@openai-curated-remote`；v1.1.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Bastion — `app-69de45400e3881919e42ad9f174aff5b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Breeze — `app-6a7dd0b7d3008191a892a481af10b413@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CertScore.ai Privacy Scanner — `app-6a8359df23ac8191b557db3e6296b892@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Codex Security — `codex-security@openai-curated-remote`；v0.1.24；auth=`ON_INSTALL`；visibility=`LISTED`
+- CookieYes — `app-6a8d3232085881919ec49a290a0392a0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Decionis — `app-6a80320b4aec8191ba59af3c4665cf1d@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Endor Labs Agent Kit — `endor-labs-agent-kit@openai-curated-remote`；v2.2.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Is It Legit by M8ven — `app-69d31de2c5c88191863aad8eca5a7e7d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- IsThisSpam — `app-6a97ec2b72fc8191a8486f4890f93dc6@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Malwarebytes — `app-6943d1778c8c81918f4c9ddf4849ca41@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- McAfee — `app-69b8c4ce2d10819193a65b07ee69398f@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- MCP Precheck — `mcp-precheck@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Minimus — `minimus@openai-curated-remote`；v1.0.4；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Neura Relay MCP — `app-69ff65c6614c8191832cc977c582a40b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- NightVision — `nightvision@openai-curated-remote`；v0.2.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- PrivacyHawk — `app-69ac8cc11bf48191816e305e37953f06@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ProofX — `app-6999b01e27848191b089311e21048f3e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PureVPN Privacy Assistant — `app-6979fd5b5ddc81918a648f759cc4d719@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Radar Lite — `app-69d4ed7b2b1c8191a0ba97ee80d3b4db@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Rebound Scam Assistant — `app-69862663ae0081919c2db759f75c14d4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Skarn — `skarn@openai-curated-remote`；v0.27.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Skill Risk Check — `agent-skillguard@openai-curated-remote`；v0.1.5；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- SmartphoneKey — `app-69e95d545bb48191985e5873db121d5b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Soluvery — `app-69c6417ce320819192d4b9edf3daf4ce@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ToolCheck by M8ven — `app-6a14919550ec819187b03a34c1e2c8f3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Vanta — `app-6a033addd77881918cea85cd71109f80@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+
+### Data & Analytics
+
+#### 已安装并启用（2）
+
+- Data — `data-analytics@openai-curated-remote`；v1.0.8；auth=`ON_USE`；visibility=`LISTED`
+- Tableau — `Tableau@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+
+#### 可用未安装（178）
+
+- AIDA Platform — `app-6a85a87c8ab881918ae0123f7314759e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Airbyte Agent Engine — `app-69d9466015208191bd0299f399695968@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AirOps — `app-6a8774407d4081919100aae8d18bba79@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AiTrillion — `app-6a75e68905488191bda0b28770747e7d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Alation — `alation@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Alizé — `app-6a6a0f6c3d2c8191a795d56bd1973f34@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Allium — `app-698e0691d8c88191815179bf248d70a8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Amplifyr — `app-69a6ce9775ac8191a7d4b9ea0cfa5e36@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Amplitude — `amplitude@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Amplitude EU — `app-6a32f6911e788191a7826866848ba5c0@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ApartmentIQ — `app-6a4d70c7c59c8191b189b2d3bca160ca@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Appskyline — `app-6a60a8b378ec8191b43d237119f7fa0d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Aria — `app-6a56387fe0688191b7028e7a215c5970@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Atlan — `app-6a204b2923fc8191bcbd87ec6dc9d382@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- august — `app-6a552795016c8191b525649af7df1a78@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Aurora — `app-6a271a3048848191bc4bb54e66eafef9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AWS Data Analytics — `app-6a917708c64481918f7ddea0cef4b8e6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Azadea One — `app-6a4a5924bbe08191adba09cf6018cd21@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Azure Cosmos DB — `azure-cosmosdb@openai-curated-remote`；v1.2.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- BigGeo AI — `app-69b2ece221cc8191b9e7c3e49ab0adf9@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- BlazeSQL — `app-69a2327e44fc8191ace64618746edc84@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Blockscout Blockchain Data — `app-69a880b0d024819182db60f36cb48420@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Book Report — `app-6a331a47b4e481918568c30498ea0a94@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Brand & Market Social Research — `app-6a626bbfaf0481918ee0d2b6fa459d2b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Carbon Arc — `app-69a21510293c8191bdd3a807d501c389@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Cargo — `app-6a8fe0e4c28481919a6289d2a28e488a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Catchr — `app-69e78df330808191bc4f4dec232da97e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CData Connect AI — `app-698ccc7e538481918e43736065f8ca42@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Centiment — `app-6a2792c624bc81919203ca37f2002068@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ChartMogul — `app-6a31190204b481919633d8e2f3dc18a6@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Clarivate IPOne CM Trademarks — `app-6a7634d6666c8191b3983771aab9f0d7@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Cleverbridge — `app-69fda7a8de4481919242c9850834f262@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Clics — `app-6a7b7fbdd6248191a6d7fb66123c5a8f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Collecte MTL — `app-6a541c656f148191a4504fe6c8ea1a20@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Coupler.io — `app-69e5ec002aa881919a02ec4aee74fe25@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Coupler.io — `coupler-io@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Crunchbase — `app-6a6163dea5748191a30a64726391acd5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Crustdata — `app-6a8cc6dc38ac819198b700b1b4e67fb0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Customer Journey Analytics — `app-6a3ed08a777481919fe5c4b0c1bb9171@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Daily Command — `app-6a563d3b76d48191813a111ffd7b5e0a@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Damoov Telematics — `app-6a5259b0384881919be9cb3139943abc@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Data Market — `app-6a870583b8088191a81025ab883c0a0a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- DataAssist-IO — `app-6a26ec50353c8191b5774172b9a972cb@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Databricks Genie — `databricks@openai-curated-remote`；v0.1.18-6b3927081bed；auth=`ON_INSTALL`；visibility=`LISTED`
+- Datadog Experiments — `app-6a7c7752de408191a101b78e59fda025@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Dataslayer — `app-6a5610d5d034819186cb063a811800aa@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- DC PASS Contracts — `app-69b9dc048c288191955640d6adcd00b4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Deepnote — `deepnote@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- DMAP AI — `app-6a08cc516b00819185f774d7e6c9205a@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Docket Demand MCP — `app-6a885c35ba808191afabe76f30606147@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- eCFR MCP — `app-6a9ef0341b04819192935fd4e5cd9b34@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- EdgePilot Research — `edgepilot-research@openai-curated-remote`；v0.1.15；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Enterpret — `app-6a0b6f15203881919f5b90e74321fb24@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Evidence Studio — `app-6a623ee04d488191a233bbb316dcd84d@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Extract — `app-6a577b9a9b94819188c363160d99cefb@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Ezoic Analytics — `app-6a515f15215c819196d35d1462b6c542@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Farmbit — `app-6a5ba688d8008191acfb8cab7164cab5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Feedoptimise — `app-69f0f137c4688191a54cb89b24c2b15f@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Finseo — `app-6a888e2ed7288191b4a7a5789517b783@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Formester — `app-69d61a063cac8191a0694067973607e1@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Fr8Labs Analytics — `app-6a316d9991cc8191be9e2fd3b45ee56a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Fullmetrix — `app-6a21d9628cac8191bfe79ebbbf898379@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Gainsight Customer Communities — `app-6a22f24088808191850f0f9d9281120b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- GeoAI Skills — `geoai-skills@openai-curated-remote`；v0.4.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- GIS Cloud — `app-6a4674940e1881918a0c756045d25d63@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- GSA CALC+ MCP — `app-6a9eeeebfa8c81918945df0945276cb1@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- GSC SEO & Content Planner — `app-6a53367747ac8191891c960a0f61b376@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Helium 10 — `app-69b9f38bfa248191877ad584f5608b92@openai-curated-remote`；v3.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Hex — `hex@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Homesage.ai — `app-6a63863d58c081918f626f59a683791e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Hypha — `app-6a2830acc9a88191b5fb4d98b7068851@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Impala — `app-6a8c7c22d4188191b3619be5f9efd60f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Improvado AI Agent — `app-6a03a83c004c81919cfb2ddb5dc605f3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Influencers Club — `app-6a7f1d4e9f388191ab1e0f00bf041b2b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Infoparcelle — `app-6a86e894071c8191839bf93ff4393053@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- InsightfulPipe — `app-6a8ebd56a408819189228d0b24cde31a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Jepto — `app-69f2c16423b081919ad4d1358924bb2f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- JoomPulse — `app-6a4d2371565481918bcf2890f2f29226@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Juicy Profit Analytics — `app-6a5f43058c0081918bcb6f6c4aeaaaec@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Kanal — `app-6a5f821f4efc81919f8186da735019a7@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Keenable SELECT — `app-6a91a85bf4a08191af8367df88e7f0c8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Kindora — `app-6a6b7507acac8191bf58510fd71bf9d1@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- KrystalView — `app-6a2534eb69588191a6e1a9d3dbff642d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Kwater — `app-6a5ed857b1588191828d1d78247e8ae7@openai-curated-remote`；v1.0.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- Landstack — `app-6a00b1da0cf48191866e8ccfdd514289@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Lazyweb — `app-6a90b43d9c3c8191ba99cecd23423232@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Lead Recorder — `app-6a6c54800a9c8191bf510c47361b6255@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Leo - Running Coach — `app-6a50c0e094c88191ac7b55aec73bd267@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Logimu Shopping — `app-6a6b00f513248191bbad865fb8ae8271@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Looki — `app-6a7ec21fbf148191a66c20f2f8a29a93@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- LouisianAI — `app-6a6457591da0819189fd8fb001f109fd@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Lytical — `app-6946f8ed4fa081918b79d24c71ab1041@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Master Metrics — `app-69de66a3ae6c8191a29deae81697d641@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- MaxAEO AI Visibility — `maxaeo-geo-toolkit@openai-curated-remote`；v0.2.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Metabase — `metabase@openai-curated-remote`；v0.1.5-6b3927081bed；auth=`ON_INSTALL`；visibility=`LISTED`
+- Metorik — `app-69fd59949b1081918028f77728680acc@openai-curated-remote`；v6.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Microsoft Power BI — `power-bi@openai-curated-remote`；v0.1.4；auth=`ON_USE`；visibility=`LISTED`
+- Minter.io — `app-6a2d50ea97c88191b602860a847f8603@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Mixpanel — `mixpanel@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Mixpanel Headless — `mixpanel-headless@openai-curated-remote`；v0.1.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- MoSPI — `app-69ba28476b9881918665f6846b2539ca@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- MotherDuck — `motherduck@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Muffed — `app-6a741648ade4819196fed96231554d55@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- MyGeotab MCP — `app-6a9edb61f0048191b2bd6994e5af5b9c@openai-curated-remote`；v0.2.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- New Vintage — `app-6a70caed62fc819199e8466cd66de26e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Omni — `omni-analytics@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Padel Analyst — `app-6970b8cdeb548191ae0bf1a90bf4a5f5@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PagePulse — `app-69ef657024848191b86f94341d6b2570@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Peaka — `app-6a91633b9b108191bb28f5c1ec9fc1c4@openai-curated-remote`；v0.13.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Peec AI — `app-6a79a24c9b0c819197d220e7b655c8b5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pokeka — `app-6a54bd377acc8191ab61241cccd56979@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Polar Analytics — `app-69ecca09a4f88191804893914eb08f1a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PolicyNote — `policynote@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Porter Metrics — `app-6a10afd73e7c81919bf3abc516520edc@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PostHog — `posthog@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PowerDMARC — `app-6a57223c7e648191b790ff2f49e8c201@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Powerset Research — `app-6a14890167bc8191b77dea0507fb2af6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Propalt — `app-69e5be7461d88191814dabaea57e77a1@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Property Hazard MCP — `app-6a67dedebdc481918874df3d348b4931@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Property Index Dubai — `app-6a68a3cbbb9481918cc81087bc39a17a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pulse by PassBy — `app-696a80064378819184c212f6244021ec@openai-curated-remote`；v2.1.7；auth=`ON_INSTALL`；visibility=`LISTED`
+- Quanti IA — `app-69e0ace8682481919ed9bce7fb231a52@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Ramp Data — `app-69f4ff416e948191b53586c77b559615@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Real-Time LCA MCP Server — `app-69f0459f7b508191a7cc3188d4f1a2ff@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Realpage Lumina — `app-6a580170fa748191a74978c8467a9d6f@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Recall Scout — `app-6a77262c3e1081919ffd49960e18fb09@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- RED Atlas API — `app-6a5a300495f88191bc275d9a593a4acb@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Reevl — `app-6a8aed3672d88191aed6ca08dfa7169a@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Refiner — `app-69b1bc3173c08191afcd571ab8fe39f7@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Remedy Legal — `app-696cfe921f98819195e54b7c46666164@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Repuso — `app-6a8163d9224c81919fcf99ae872b223e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Reverse Contact — `app-6a709e3aa59c81919cf58da3451d6bc2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Riveter — `app-6a98d577cb1881919b34b0af0d6240c5@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Salesfire — `app-6a20231ac46c8191af38748cff7dcf93@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Savri — `app-6a92b83f356881918b51987e6312ab4a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SEO Programático — `app-6a722f577c248191ae60b6afb988342e@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SEOmatic SEO Audit — `seomatic-seo-audit@openai-curated-remote`；v1.3.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Serpstat — `app-698b10719a688191b53a37692efb6d81@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Similarweb — `similarweb@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SiteTrax.io — `app-6a7ddd659a0c8191baa547c058e400bb@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sixtyfour Intelligence — `app-6a514c90130c8191bb9a04df335d5ac6@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SkyWatch — `skywatch@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sleekplan — `app-6a5c0b47f55c8191a0dd3096012dfce0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Snowflake — `snowflake@openai-curated-remote`；v0.1.9-6b3927081bed；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sometrend — `app-6a1024ca5d808191ba16d9909c18f34c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sometrend — `app-698aea67410c81918f96f926771207af@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- StatsHawk — `app-6a736fa1def48191af5a8f0c9cf88d4f@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Steep — `app-6a0ed52f792c8191a57a8423306bcba8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Subtext — `app-6a5e636eabcc8191b055490191e2a3ee@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sweet Analytics — `app-6a0d6c1e67588191b68c0492dfbfe1da@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Syncly Social — `app-6a547b24c764819181ca4fefaafce08c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Tableau (MCP only; EOL soon) — `app-6a5937013728819186b9de76e1f68de1@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Tango MCP — `app-699f16ca9088819197fdf3c876e03312@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Technis — `app-69f4972405788191a6dab94f75b03359@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Tembi Intelligence — `app-6a72f0eca32c8191adfbab4247d5f0e0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Temso — `app-6a550573ca1481919b3bb28af7c8a2c7@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Tenzo — `app-69bc499205fc81918be3bd546e10ad06@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ThoughtSpot Spotter — `thoughtspot@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ThoughtSpot SpotterCode — `app-6aa240082b3c81919f204960ce7e0dc0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TopicLift Editorial Copilot — `app-6a8c946ae1bc819196a64d8fc9810c6d@openai-curated-remote`；v0.2.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Trace — `app-6a56f1e03b308191bc570ccde08d3996@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Trakkr — `app-6a897dddc53c8191800a297b2d2ff4e3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- treg — `treg@openai-curated-remote`；v0.11.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Trellis Law — `app-6a4438da388081919a4222e44c6cd1bb@openai-curated-remote`；v2.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Typeform — `app-6a3e889766b481919d6b2861e94a8afa@openai-curated-remote`；v1.0.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- Unwrap — `app-6a7b61e2666c8191a518f289702e269c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Upspring — `app-6a957b8200648191b556653d13ff522c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- USAspending MCP — `app-6a9ee668cc248191a0bdb9911b546799@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Versive — `app-6a91e524b44081918911ddb0e78a4958@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Waldo — `waldo@openai-curated-remote`；v4.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- WaveMaster AI — `app-6a79cfc7d22081918410284c05c5cdeb@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Webless — `app-6a73741a42848191a598382633e8bc0a@openai-curated-remote`；v0.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Windsock — `app-6a2824334d588191b362051e122252dc@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Winnow — `app-6a2b5f32daec8191816385768400869f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- WisdomAI — `app-6a91fcd93878819188347d20f83fe2ee@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- WitCloud — `app-6a202fec83d08191a190caf5d024e893@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Yuno — `app-6a3eabbf663c819186dda21300243f8e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ラッコキーワード — `app-6a7ed9d2070c8191b822a7a4e624e28b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+
+#### 管理员不可用（2）
+
+- BigQuery — `bigquery@openai-curated-remote`；v0.1.8；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sigma — `app-6a9b05b3b5e0819197d074e79dfc2e8d@openai-curated-remote`；v2.0.0-6b3927081bed；auth=`ON_INSTALL`；visibility=`LISTED`
+
+### Business & Operations
+
+#### 已安装并启用（1）
+
+- Wix — `wix@openai-curated-remote`；v7.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+
+#### 可用未安装（742）
+
+- 100Hires ATS — `app-6a11b7030b68819195ec29decef8cf63@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- 1Social — `app-6a6eeddc84a08191af3e632007e03ba3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- 20Tabs — `app-6a188532dd6081919de7700c94a74be2@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- 4Degrees — `app-69f1d288a5ac8191b3d018228d81d9fd@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- 4Degrees - KSA — `app-6a4550f862ac81919d6e217374b62b0a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- A4B CMMS — `app-69fce78ea9a48191af1a9f23dbe06314@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Abacor — `app-69f8c657dc2c81918f352ea2a29130e8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Abency — `app-6a7b2e44dbf48191a30e7f8098a4c94e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Able SEO by VibeSEO — `app-6a1606dfad8c819190800c65ba5b56c4@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ABRAMS Trade Intelligence — `app-6a57d911a27c819191fd055a4766db46@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AccuRanker Search Intelligence — `app-69a0434204f88191955fec3cb23d55dd@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ActiveCampaign — `app-6a4fb1116fe4819198f372bd1dc45baf@openai-curated-remote`；v2.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Actively — `actively@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AdAnalyze — `app-694d6cc09b28819186423ac4a5f9cb3d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ADECI — `app-6a915dc70c788191a0cf6ff9dd3ea8d6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AdKit - Ads Manager — `app-6a1e848decdc8191a4974b315c51661f@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Adobe Experience Manager — `app-6a35d3c1258081919c084a1fd22cd02d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Adobe Marketing Agent — `app-69c1aef8ec908191b4c537b94a0b6d56@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Adobe Workfront — `app-6a35d9631804819187d5dc2045184e56@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AdPage — `app-69f8bee9065881919bb63c49e7d4858d@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- adplane — `app-6a89243b262481918a189c2ecc2773d5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Adspirer — `app-69461dc91ee48191ae4a14eb9bde1c21@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Adthena — `app-69fc68c5091c81919fccb6b6e7c8cd30@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Advanced Web Ranking — `app-69455f2179708191b32dba4f9e15d014@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Affinity — `app-69f3d73626a48191bbd357acfd04db55@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AgentGrid.io - Shared Drive — `app-6a747c2caadc8191acf784bd04153268@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- agentView — `app-69efda3b3efc8191bca4f8709c2cd046@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Agree Zone — `app-69b0b3d19240819199df11e97559d1d6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Ahrefs — `app-6966958473488191b775fdb667c52eab@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AI Business Plan by PrometAI — `app-6a01e3c3e164819195d356a107ec4c12@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AI Dispatcher by FieldCamp — `app-6a45ef86fd088191bdd64fdab9d879eb@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AI Leads Scout — `app-6a5e601e83bc81918acb4d7e37aee1f4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AI Proposal Maker — `app-6a2ea4d58190819195f5e8b78735ba97@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AI Vibe Prospecting — `app-6947c583d8308191844af6213ceabe16@openai-curated-remote`；v7.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AIMS360 Fashion & Consumer ERP — `app-6a05b91596008191a90c4df0dc10a65c@openai-curated-remote`；v2.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Aira — `app-6a18c052aaa881919f0066e4e62f3a79@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- airfocus — `app-6a44187249388191abc1297197b6273c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Aivie — `app-6a21425b116881918fd7a0095ecc3092@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Alhena AI — `app-69f3c4ef2ac48191bfe9d5b287ac5bd8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Alvamitra — `app-6a798f8aa8e881918789ce83aa60912b@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- AmbitionBox — `app-698c7b3350e881919af205c1652a4503@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Amperity — `app-6a908cd7176081919717ffa210436393@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Amplemarket — `app-699d70a4f4588191822e8eb29f9900b3@openai-curated-remote`；v2.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Anagram — `app-6a591c46b82481918971a18a2a88e212@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Apartments.com — `app-6a6a8fe3c4948191b45865bfa0b64626@openai-curated-remote`；v2.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- APiM Galaxy — `app-6a7006800afc8191a35f4df45d11cc41@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Apollo.io — `apollo@openai-curated-remote`；v4.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Appbot — `app-6a1538e350d48191bbb05e1bfd27b43e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AppReviewBot — `app-694aab17c65081918723e889602e2d0b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Arcade — `app-69f1473ac6f08191ad6e06a442832d0c@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Arcads — `app-6aa01081c414819196e58fc42ab585a6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Archive — `app-6a96c1047b588191a793c17bad2a672b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Arez — `app-6a7b22a8eaa881918ffc0a2f427d2bbf@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Aris - Digital Consultant — `app-69d7cd7bb2e4819182084400fd66875d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Arne Kellmann — `app-6a9f450b7ba881919aa6afa675c37d74@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Articulate — `app-6a4433c154488191afd8a203123f7d2b@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Articulate EU — `app-6a624053cb888191bfae15932880426c@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- ArtPax — сайты и продвижение — `artpax-web-growth@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Asanify — `app-69788e70bfd48191a516b4bc2f0a104b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Asbie — `app-6a328e39e59081919fb819551d72b9ff@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Ashby — `app-6a33192d4f9481919b05403bdae08b95@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ASPR — `app-6a847b0c5918819192e86e680b4a2222@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Asva AI — `app-69e61e570bbc81919560929ba8c13ba8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AthenaHQ — `app-6a4da6c4bcfc81919397faceada2af69@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Atria — `app-6a28d089f0cc8191b65dff43933d0adb@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Attio — `attio@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Audiense Insights — `app-69cd3f0794c48191ba22b38bd4f22f0b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AuntBird Practice Management — `app-6a84bc11f12c81919dcfddbc8c36f5bf@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AuthorityPrompt — `app-6a2e8f9294e4819194ecf25e8d8dd941@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Automatika Connect — `app-69f4cf3b35d48191959d2dcc4a3b89d6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Autumn — `app-69ebc72986588191ac730ef7cb49677c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AWeber — `app-6973948b122081919e8ef74f237e0182@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Badger Maps (Advanced) — `app-6a70ac2559fc8191b40206113d1fe903@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Ballpark — `app-699f484972148191b81d7bb4b16a405f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Bark AI — `app-69fdd26fdcfc8191b38fe55815846708@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- base.com — `app-6a997b8a0f3c8191a388dcac906a74d7@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Baukosten-Cockpit — `app-6a6f3e05f74081919e121de532fc692b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Baxo — `app-6a35a8e9a2648191868a4fab080f710e@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Beacons — `app-6a8697eb37b88191b37b57cdf2ad4127@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Beamtrace — `app-6a79a62ffec081918338dda668ace8d8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Beat Breeze — `app-6a7c4981f5b08191a42856620c46562b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Beentry — `app-6a6749b0e04481918abb50fea286ae42@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- beglaubigt.de — `app-6a59233e54a88191bdd16a43ae7f2d4b@openai-curated-remote`；v0.2.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- BencinaMCP — `app-6a06586802bc81919a1859a41eade139@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Best Lawyers — `app-699893175c08819192759ab4dc160abf@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- BetterMenu — `app-6aa06c4c57508191afa23e90541b12f6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Bidaya — `app-6a7cb4fedca481919d3b8c22d7639b87@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- BidPrime — `app-69f383f76bfc81918dd2dcc2f2394c27@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Billy Grace Insights — `app-6a7ade915c948191b65965ee1e866ded@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Blinq — `app-6a34c29a32948191809c0946ca1fe7ad@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Bloom Profit Analytics — `app-6a55de20f190819190ec84f7337a262f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- BlueConic Solutions Finder — `app-69bbbede4e3c81919e2c93c541533463@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- BlueSuite — `app-69bc6ec1082881919e4ecd80a79de3bd@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Brainerce — `app-6a914a0cdf9481919be3610f9c2e7ecf@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Brand24 — `brand24@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Brandi AI — `app-6a5756397cc48191b256c69f3c9766fb@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Brava — `app-6a6951e506b4819188cce0f9400184e9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Breakcold — `app-6a4d9bd0fafc8191b5efa77658d3e46b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Brief — `app-69e1134e88008191bf1198105b2b5292@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- BrightEdge — `app-6a10828962c4819182e4fb78fc7ae44b@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- BrightSite — `app-69fe16bb7a048191af54574d5986aab2@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Brokly — `app-6a4e99088f048191a18415e08be2fddf@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- BROSH AI CRM — `app-6a286d326c3c8191acfa27fdfcdc2841@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- BubblaV AI Chatbot — `app-69c3e9a175b481919947b413dee0979f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- BuildBetter.ai — `app-699e3e4e050881919b373090d3059dc5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Buildfire — `app-69d48aaed0088191a26c17e4af244597@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Business Helper — `app-695241ece6188191bd089752364b596a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Business Strategy Builder — `app-6975f7792ec08191934df92968f7d804@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Butterfly — `app-6a520ee3bba081919875384763aaf9ee@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Bynn — `app-6a4ac2b699748191a0a9dca256998604@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CalcForms — `app-6a6f98aa999c819186ebb24ce0c78afb@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Calendesk — `app-69b111b3d72c81918128da7afb1318a3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Campaign Requirement Extractor — `app-6a265d1e6ce0819188839b54a0f63d88@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CampusThreads — `app-6a134cb486308191b4cc0ad3f279a09e@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Candidate Time Extractor — `app-6a1e83d5e44481919b58672417355d95@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Canny — `app-69813e58fbf8819183685137c1baf306@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Canonical Company Search — `app-6a1ed22d523481918b6f6d8ab74b8052@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Caretta — `app-6a0b917cef048191b0dcb52920aa014a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Carta CRM — `carta-crm@openai-curated-remote`；v2.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Catalog CLI Pro — `app-6a2b2659cd308191a61526e4a4cf799e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CE Cosmos Deep Dive — `app-6a631f1b9dc88191a576ad6f8251cde4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CE Cosmos Signal — `app-6a63356dad8c8191b47c8e64b0874325@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CedarAI Data Depot — `app-6a724418341c8191a0f1c485e16aa97f@openai-curated-remote`；v1.0.4；auth=`ON_INSTALL`；visibility=`LISTED`
+- Certifier — `app-69ce440db9d4819188bec0d04496486b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ChatGPT Ads Manager — `ads-manager@openai-curated-remote`；v0.1.20；auth=`ON_INSTALL`；visibility=`LISTED`
+- Checkin — `app-6a3e959828ac819180d8a47806576d3c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ChristianaCare Careers — `app-69e8978a7ff4819191a26ed3606dc6df@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Cirra AI — `app-69b49f00fa588191a42cea6cce1d4519@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Civic Marketplace — `app-6a5755a423e48191b6180f13e23ef5c6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Clarify — `app-69a558e4555c81919e5072d2be32ba34@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Clay — `clay@openai-curated-remote`；v7.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ClearBounce — `app-6a7e0dd98e0481919510faaf5940dfc1@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ClearPolicy — `app-69eee2d237b881918747780ab313427d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Clearskies — `app-6a5a6880b6dc8191897d607c3256652d@openai-curated-remote`；v1.0.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- CLEATUS — `app-69f3e1945be08191add113f3e4e7cb78@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Clerky — `app-6a7789c062a08191b641e58db4c33b88@openai-curated-remote`；v0.1.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Click Segurança — `app-69feb07d19708191a895ebe81eefd428@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ClickFunnels — `app-6a651d2231b8819196603325d82298ba@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Clootrack — `app-69d5e4b962808191823878d16eeb87de@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Close — `close@openai-curated-remote`；v2.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- CloudX — `app-69f227909e6081919c843b7ba15ddc3d@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Clozd — `app-6a21fad5ea7c8191b1744979e1267035@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Clutch.co — `app-694417d9e4b08191a8ae13c391c70a0f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Cobot Coworking Software — `app-6a7b25e114888191ba9bcda998502f4f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Coconut — `app-6a073d3730e08191b398175c801bc714@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Coevera — `app-6a05acaf22a481918028b9e56459b6e4@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- COLA Cloud — `app-6a1a5221c3c8819193bf4a7a9041ea14@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Company Dossier — `app-6a385fa6ea3881918bfcfce6751184a1@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Compoundio Technology Cloud — `app-6a82edc63c4c81918a5fbcd8f8aaf8e4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Comscore — `app-69f21afac8fc819181ffb6e6653cb296@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Comuro — `app-6a3c02baca808191a44853a7f3ba70a6@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Conductor — `conductor@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`；source=`plugin_asdk_app_69bc9080866081919c3b70ce64e1db0d`
+- Conductor — `app-6a6a413007988191a083457966e3ff4f@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Conduit — `app-6a695f24399c819190e2f3b413ff6052@openai-curated-remote`；v1.0.3；auth=`ON_INSTALL`；visibility=`LISTED`
+- Connhex — `app-6a215c73b5e881918cc8b3df6920ca1c@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Constant Contact — `app-69dff98d3f78819180890780108a737d@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Consultant.dev — `app-69ea56e748ac819192dd2f40d48eb23a@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Conterminal Shipments — `app-6a611aed0b4c81919f6816967f5656f8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Conversion — `app-69fd23d860388191accf2862db3e65ea@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Cookiedeal — `app-6a3f166baef08191b076c723e8dd5de8@openai-curated-remote`；v3.2.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Cooperly — `app-6a2b0e8207ec81918363c2eb43362e44@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Corporate Weather — `app-6a203f40f5148191abe930f995f56b3f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CorpusIQ — `app-6960fd049e0c8191b41c11239f520df6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Counter — `app-6a6914e2ba6c81918f8dc37ae5f4fd31@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- cowork24 — `app-6a634c50a9a08191b8322f9404848551@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Crayon — `app-69d57096313881918d69103a741af5c1@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Crisphive — `app-6a68bab4bdcc8191bc64c15e238cf7ce@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Crossbeam — `app-69e16040591081918edae0e43224aa17@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Cryotos — `app-6a840b4bf4cc8191a12c333a0b1dc596@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Customer.io — `app-6a2735ff6f588191b522c287d10fe15a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Cvent — `app-694c26fa63748191aed23a471a462eb2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- DashThis — `app-6a7e00f905a88191a46f1d211beeafd0@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Data Bloo — `app-6a3a620414088191b8c685ba8b344a7a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Data247 — `app-6a39af10a3a08191a83911e49bcab40c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- DataForB2B — `app-69beb572b93081918c8dbd97c7f6ae7e@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- DataGlass — `app-6a3038eec05081919256a864b5c1e904@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- DATAHILL — `app-6a748ba24ba481918f64a2986d6030a4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Datasite — `datasite@openai-curated-remote`；v1.2.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Dathent — `app-6a6172c418e481918bf3817aa288e3f0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- DayOneLead — `app-6a9db5734ed88191af65710b9889ee73@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Dcipher Analytics — `app-6a96c88693588191aaaaccd13902a4f7@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Deel — `app-695d0a81f29c8191be9fcd0c203ba23a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Delivra — `app-6a837b2723388191a2a22f2ecdad4e58@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Demand from the File — `demand-from-the-file@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Demandbase — `demandbase@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Demodesk — `app-6a06eda2229081919a360ae62c80861d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Denon & Doyle Event Planner — `app-69f7d76b824881918030d26af9b05116@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- DigiTrust Evidence Assistant — `app-6a47df86d9c8819189c7b9d6ab4a97bf@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- DiligenceSquared — `app-6a889b580ea48191b9a86635a6306573@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- DirectCase Legal Research — `app-6a70e92a01c88191b79571e76ed19ad8@openai-curated-remote`；v1.3.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Disney Careers — `app-6a0c7d8ab08c8191b881c80f10897ee5@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- DisputeChat — `app-6a7145dacf4481918c673d3db236c4cc@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Dobby Ads — `app-6a020f360ec881919a0ee02b633b965f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Dockflow — `app-696779b8a08c8191878932b84b3a41fe@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Domotz – Network Monitoring — `app-6a062a8cb7a4819184437cdd33b8aad4@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- doola — `app-6a01b63be1288191990be7ceb5e001a9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Dover — `app-6a4d629a6d208191ae050b699e821285@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Dowaba AI Configuration — `app-6a66e2084f3c819181cd8bdd41b4dbcd@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Dreambooth Studio — `app-6a7afe588ab08191833eda9ff7fd59a1@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- DriveTime Careers — `app-6a072ea4483c81919db2ea1d20666d10@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Dropshipping Product Scout — `app-6a771fa2bae48191af8e607f90d4ceed@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Duckhub QR Menu — `app-6a6a6625092c81919a597a7c394a1514@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Dukkani — `app-6a8c1e266fb081918caa3ab7e70e9602@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Dynamoi — `app-69ceb0e849788191aa3fd4d416204a9d@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Easy BeeZy — `app-6a7ccad6e7dc81918d0a4c9fae5c6312@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ecoExperten Energieausweis — `app-6a48cc28fd6881918b950cd57bc7fd2a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- eCommerce Studio - CBE 파트너 — `app-69dcfce78a7481918afc2031c3d68b52@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- egp · งานประมูลภาครัฐ — `app-6a7d8137b85c81918591c11cba37ab98@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- El Tasador - Soluna — `app-6a80c45aef3081919adc7a50184d5d39@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- enercity — `app-69aabde2ca288191831b72d800b89da6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Energy Aspects — `app-6a32c44c7bc4819182e04e401d3eb0c9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Energy-Data.io Degree Days — `app-6a34c510354c8191b8a065fa13230bb6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Enginy — `app-6a672c7aa740819188b2138f730487b5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- EquipDash — `app-69c508cb54088191b45c164c70f307a0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- eSignatures.com — `app-6a6d64e293e081918e221d70f6494897@openai-curated-remote`；v1.0.3；auth=`ON_INSTALL`；visibility=`LISTED`
+- EULER — `app-6a7f45f24c5c8191984b37a06b389aeb@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- European Union Tender Search — `app-6a626c71d66481919cf83d4d7f05a791@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- EventHex — `app-6a40990507688191998eb06419bfbad7@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Events Match — `app-6a7b24cde5c88191a9b34f7e9d845e2e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Evertrace — `app-69ef2ddef5b08191a33266316ca6b75d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Every AI — `app-69cc46b541008191b4bbe9dfe091afe5@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Expertise Live Chatbot — `app-6a5ea285e2cc819195ac4d643b7dcb9d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Exportlab — `app-6a772c40a5fc8191bb80bc33a8ec6d8c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Extole — `app-6a1759b87f7081918467a4341e3d8548@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- EZFlow Pro — `app-6a7b9a597ef48191a3c6d05168fcd8fd@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Faida Load Check — `app-6a0cbf1c3c0c8191a5e6130cf74b055e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Faire Wholesale — `app-699f0262e45c8191ba7faa3e889db906@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Famulor — `app-6a8a46791ed08191a79aa4c98f34d772@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Faraday — `app-6a26fa5eebf88191ba9a5da1180efff4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Feedbk.ai Survey Agent — `app-6a27c48823a081918a735de7e689cad2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- FeedClaw — `app-69c89b0e3df08191bb005c578b645776@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Feedspace — `app-69b7c295191c81918c2a9b250198fe37@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Field Control — `app-69b872640c2081919023ef1a1679a5a8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- FieldCamp — `app-6a855c92f26c8191a68d5a80bf10be6a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Fielmo — `app-6a20cd7897b48191b68366068282f4af@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- FileAssist — `app-69e917d8fc2881919dec30cb76180290@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Fintech Explainer — `app-69e1fe1aff308191a3c3838f72809fe0@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Firmable — `app-6a472e17233c8191a0674e5aab41b4a4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- First FMCG — `app-6a4f758777dc8191ad51a88d6c4866a7@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- FirstTouch — `app-6a8c88cc224c8191ab9759b9cd6a5276@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Flameco group — `app-6a058bdd30448191b2570c854e4730ce@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Fleetkeep — `app-6a93e6116f1081918c0ab0c91604de45@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Flodesk — `app-69fac627e8748191a94900f458bb04b9@openai-curated-remote`；v0.5.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Flowlity Co-planner — `app-69de79ad66fc8191b9ada28b0dbbe2be@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Flyweel — `app-69707479f54081919cceb84b1088baf4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Forj — `app-6a6c41d2bd8c8191a2ff96f820cd15a2@openai-curated-remote`；v1.0.4；auth=`ON_INSTALL`；visibility=`LISTED`
+- FormEdge — `app-6a5d95a205988191bf8e9f7ae3f808ff@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Formfacade — `app-6951364345348191b2cbf9ee0449650e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Founder Pulse — `founder-pulse@openai-curated-remote`；v0.3.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Fresenius Medical Care Careers — `app-69f33c2520548191a48712c1b406b774@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Fritto Time Tracker — `app-699d6721939c81918024e25c4d283da8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- FullEnrich — `app-69c3f942260c8191b27411bd57ece14d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Furgonetka — `app-6a200eb8da448191a933aa91155795a0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- G2 MCP — `app-6998622475e081918795d4f4c5e42df4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- GadgetOS — `app-6a99ed098c7481919d72739eaa9a4cec@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Gastrosync — `app-6a49663b95708191bf141d94dabd8f7b@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Gateway Tariff Calculator — `app-6a754e3ed8b48191aa0e6761af6cd872@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- GC AI — `app-6a57ec753e988191bcba94f5507329a2@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Gem — `app-6a7a4cc905ec819183df5c4473f2cf85@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Gemba — `app-6a2ab57980b48191aaae2de40f06dcba@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Geo Content Engineering — `geo-content-engineering@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- GetMeDesign — `app-69bbcab1ccd08191a6df676440fa37af@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- GetPaidX LastRevision.pro — `app-6a7407868b448191bbdd13bb02fef585@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- GETWAB Federal Procurement AI — `app-6a95a6871f108191b6846e59cc4d3a9c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Givebutter — `app-698d3d89f25c8191b5fc0737e2b61408@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Gleap — `app-6a84539026a88191aa8c1db752eec1c6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- GLG — `app-6a5922fc7f10819181f41752979eb0a2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- GoCodes — `app-6a944d2cdfac8191b5fd3fea573398ef@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- GoDaddy — `app-697b9ea0c7f0819183c54233b42cd3a6@openai-curated-remote`；v6.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Gojiberry — `app-6a9c0425ee3881919abb338060ba86ec@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- GoodBarber — `app-6a16d2ac52508191887344ea891be616@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Govly — `app-6a721e772d348191a32472b4ccbb2bac@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- GovTribe — `govtribe@openai-curated-remote`；v7.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- GPH Healthcare Vendor Finder — `app-6a39b5729098819191fab4dff3c67907@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Grata — `app-6a5fe1eea0c88191b659d8dcf7f39459@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Great Clips Jobs — `app-69e22ccb83548191b07f9d0cfc20efa7@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- GrowPilot — `app-6a3391001f40819187c448d6490dd1e4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- growthroles — `app-6a79f98d23588191bd90a35b1c766629@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- GST Invoice Maker — `app-6a568445c1d48191b42d9a2117721bc9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Gusto — `app-69375d9f172c8191b23d73be4107128a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Gusto — `app-6941e1d349208191b984b93cb344be5b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Hadaly — `app-6a43eac512e88191a2321ef1c1387af1@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- HAVN AI Real Estate — `app-6a46611fe1d88191af0dfb49267aa1e2@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Heatseeker — `app-6a02a878ee9c81919b4f72eb498c3b94@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Hebbia — `hebbia@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Heepsy Influencer Search — `app-6952b88e296c81918d9b956c88ae19d2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Hellowork — `app-6a01ab92a89881919b46e570b5fa48ac@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- HelpYouSponsor — `app-6a157e10a9a48191be370607e8a94987@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- HighLevel — `highlevel@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Highspot — `app-69f0ffe2c6008191aaf507e1d354b284@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- HITCLICKS Marketing Assistant — `hitclicks@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- HomePins — `app-6a8344d3677081919f12c9b8bd82f11d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- HoneyBook — `app-6a7c329c161c8191a8df623446a34000@openai-curated-remote`；v1.2.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- HubSpot — `hubspot@openai-curated-remote`；v6.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Humantic AI — `app-6a69afebc7dc81919260c3ae00281a54@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Hunter — `app-6943c7d34d94819182a0b9acdc1ee952@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- HYPD AI - Paid Ads & Analytics — `app-6a3170ea7fc88191be6c0b9ff250a4b4@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Icebreaker — `app-69fb97f35d08819181973c6151b2cd75@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Iceflower — `app-6a6dd7cedf5481918b01fb86407d6335@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Ideals — `app-69ef8d8082c08191bfa97afe1cf1a361@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Ignition — `app-6a28cc1510688191a9b19d0c29b23a4b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Immopix — `app-6a948144b3508191b8ad48ea756f6fd2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- inblog — `app-6a70011aad888191a16b54fe094a0512@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- IncorpFlow Copilot — `app-6a1d38c4f36081919f1b1e1af310f74d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- InfiniteWatch — `app-6a464beb0c308191818e2723d933b485@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Influencer Hero — `app-6a688e43e01c819196eb2cac27785e20@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Infojobs Brasil — `app-6a04298104988191839e5512d77ad957@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Inistate — `app-69f9ad1e0abc819193c9f1bbfe8ed040@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Inntally — `app-6a81bc5a01608191ae2ff2e7ae0bf0dd@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- inSitu Sales — `app-6a7ca3b899bc81918a6ab1af007a82d6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Instantly.ai — `app-6a0c111db3e081918e05f333267f98ef@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Insurance GPT — `app-69aad7b5a4b8819190e174c77a58ff3f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- IntelCue — `app-6a6dc91907c08191b8634b76a0f844b1@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Intelligo — `app-6a29789ca628819184deddfa6379f8c6@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Intellistrata — `app-6a55df0728f081919ea4075fd792a748@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Interview Feedback Extractor — `app-6a1fdd66c9fc81919bf49f27278aa5f6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Intevie — `app-698bfe3e1d248191a34d4085a79e145e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Introw PRM — `app-69f48b88c8e081918d23136b35a0b9eb@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Intuit Mailchimp — `app-693b20fccbac8191bdc178bb493de3e5@openai-curated-remote`；v7.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- IQRush — `app-6a70e2487aac8191b2403901fefc4c74@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- IRIS AI — `app-6a26f50be0a4819192d2b41a57d790a4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Ironclad Contracts — `app-69f0f2e2c7708191b18a9940856fa450@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Itcons.app Work Reports — `app-69e608274ea4819184d0815dbfd3e657@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- iubenda — `app-6a62159630d881919ab1101759de4943@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- iZap — `app-6a259d81ab048191b479aaddf47d0276@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- JARS LT — `app-6970929b31588191b077d96fcfbc6fba@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Jeep — `app-6a98207a9a948191ba15725862d2141d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- JhaCommerce — `app-6aa0e2ccd38481919a8e2b998a345f5c@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Jiminny — `app-6a6096b051c081919a0cc023674f86a0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- JobPhoning — `app-6a14183a803c8191be1e856c6d568894@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- JobTread — `app-6a6a5d2ec54c81918f1d2f585a9f2f4b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Johns Hopkins Careers — `app-69aab5c615308191bdbd99fd75732775@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Johns Hopkins Careers — `app-69eb62b6d5d08191b07759e1d987c92c@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Jooble — `app-694a7a6bdf1881918a8f015f21f376ce@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Juicebox — `app-6a7686afe360819196fa3d81dd681aa9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- JUNE — `app-6a6759afdd20819185b27e68d2eccbad@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Just Domain — `app-6a26ac048ee08191b990cc290964f851@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Justworks — `app-6a63cb7da5008191af5de951c65dd536@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Kactus — `app-69987038dee08191a69f9b89b2b74448@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Kangaroo Rewards — `app-6a7254c1d0e48191aeb2eff9eef7988a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Keyword.com — `app-6a0733f6c6b08191a7b2a5bf2d930999@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Kinevo — `app-6a0e2379604c819198f14c6787ca5e2b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Kitchen Agent — `app-6a5e7a3d083081919006613d85fb4d0c@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Knak — `app-6a2a10cffb408191a98d7d0c632dad57@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Knowify — `app-6a24717a0e1c81919f412edcd82eccf0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- KODE.link — `app-69a08cfdba308191aad780ed68a5bd13@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Kometrics — `app-6a81f7d8bb3c8191a1d8b91c6c31f651@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Komplyt Zero — `app-6a4270cd76a88191a7d27b2ddba3d0c6@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Kontainer — `app-6a041a7113b481919c70c234956a863a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Kpler — `app-6a574e3e6b888191847bdbe51a4712dd@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Kreel — `app-6a6318aaee888191a823829387f922a5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- L Message（エルメ） — `app-69b266168488819199dab47b2ab2e4a7@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- La Pyme — `app-69f8dd9dc044819194166c2e5c799013@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- LandingRabbit — `app-6a69ee35a5808191bc7d060091cb9e4d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Lattice — `app-6a27216254c88191b7b96690c296a550@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Lawstronaut — `app-6a395511e810819193dd9398cb0fbfe0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- LawVu — `app-6a30b1f424848191a5bcb8dece90e208@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Leadfeeder — `app-6a3cee9650608191918a0a4773e892b1@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- LegalZoom — `app-6994f3546cec819184a464f0089ca8d6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- LegisGraph — `app-6a6a218b6d8c81918cbc5424c5d77f7f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- LegisRatio — `app-694970d3cbf4819197e9878f5ae7953a@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Leni — `app-6a8a488e2d708191a0bd6abcb1b9ac06@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- LetsBot — `app-694d5d79a9c481918305d9446a0f0d21@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Levanta — `app-6a0ccaff422c819196086a362692908f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- LevelUp — `app-6a7b9baf757081918ac4ab6fcbdb2639@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Levitate — `app-69f8dcf5fa448191b05aff9d3e6e389e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- LicitaLAB — `app-69aa1c0bff9c8191a188ab4da805b5db@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Life Analytics Mail — `app-6a308dad2ce0819183ce91535aa20884@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Lightbringer — `app-6a43e4284a708191b2b6b4540a53e1f9@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Lightmeter — `app-6a22f26cef0c81919770a9717af3f9b2@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Lightning Leads — `app-6a7119769ea8819190990bbb04e6d804@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Lily Apple Ads — `app-6a5495cc8ca48191b45381939794838d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- LinkedIn Ads — `app-69cdf9990c90819185974d8727ef9d73@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Links Connect — `app-6a0147bfff8c819184c7505d9b8af6aa@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Linktree — `app-694340ec31b48191bc2606abc58af373@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- LinkupAPI — `app-6a87063fff388191b3e8a564a2e6158e@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Listen Labs — `app-6a0765f330f08191a2e5d95f075948a9@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ListingForgeAI — `app-6995a07bbe688191bc797be4f559f578@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- LLM Pulse — `app-6a4251cdb9208191895d75b16b97e536@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Lloyd by The L Suite — `app-6a302d66c90c8191911800010290bf8e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- LoomaScale — `app-6a6a442345f88191b23be1e01237d551@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Loop AI — `app-6a0453db29a48191b06e9b3ac1c53c0e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Lumini — `app-6a4ada3917f881918da853b7e4c34d16@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Lusca — `app-6a2d9a84fc2481918d43aeb91176737e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Lusha — `app-69e5f69b54d8819185e1638e73c15e3b@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- LZ Virtual Mail — `app-6a706dc692d08191a3a1aa5e52a34c12@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Made In Show — `app-6a8b5dbaf2b881918d86b6b10f49e0ba@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Maersk — `app-69b2b5a768d4819190d3a86c5f12e6d9@openai-curated-remote`；v12.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- magicplan — `app-6a4bb46596648191a84d189c4731246e@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Magnetly — `app-69e63299c5e48191a99883c542441da4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- magnews — `app-69f0a9b3c7508191a0f4af7131da7de8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Magnus — `app-6a6cf7506ec88191b19e91e11afe0436@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- MailerLite — `app-6a6b2a7035c08191914a7c6ead20af80@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Mailrith — `app-6a667faef58c8191a6b73a0cb0cf1bc6@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- MailSenpai — `app-6a03a3be33648191aef497e780854dcd@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Management Consulting — `management-consulting@openai-curated-remote`；v2.2.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Manatal — `app-6a86e63a115481919e1692b9e96a72c6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Marketing Council — `marketing-council@openai-curated-remote`；v1.5.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Marketing Swarm — `marketing-swarm@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Markifact - Ads & Analytics — `app-69e795096e888191b3908a4dd48a323d@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Masha — `app-6a7b8619ab348191a773e0fb830c31cc@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- MCP Server For WordPress — `app-6a312802286c8191bad0a7278a4e53ef@openai-curated-remote`；v2.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Meistron — `app-6a77161fdca48191a4a48bcff84e510f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Meltwater — `app-6a39cd00e5b48191b07ae39cca3b4dd9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Mentionlytics — `app-6a314bdb9f708191b77d80151d681a12@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Menu Integrado — `app-6a7de4f28dfc8191babd11c98abe9111@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Mergado — `app-69e233392df88191b50d0847abed7c76@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Metaview — `app-6a06321dcb688191b070094cd1112a7e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Meteomatics Weather — `app-6a280ee9aaa48191bca62433e707b675@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Meticulate — `meticulate@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Meu Rastreio — `app-6a319c4d3b188191b44bbbb3eeb87a3a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Mextic — `app-6a6b9ba227408191a9b71ea02651d532@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Midlyr — `app-69ea54920a0c819189177367cf5aa38f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- MimikFlow — `app-6a65bf81c31c81918cf1f3d1d5137041@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Mindola — `app-6a5f6a2e8f7c81918a0d27d19760fdbd@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Mixmax — `app-69cd5af478a88191bc20af347bac19b2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Modem — `app-6aa301615af48191a59c3febcdef6ec2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Monask — `app-69893af74b808191a27cf931802c3c37@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Monster Job Search — `app-6a75c25329c88191989f792e75b59181@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- MopMob — `app-6a0e4cb3ce8c81919f11e6274839aaf3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Motive Admin — `app-6a5104583be08191a0f29f096fe1aca6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Muninx — `app-6a392a4bbc4c8191bc3411515720bc4e@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- MVP Adviser — `app-69feec9028fc81919d28fd903c166cb0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- MyCarTracks — `app-69f096ddcdb48191b90a6c698088749a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- mydeetz — `app-694b324e45ac8191aacfd79d8deb1043@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Namify — `app-6a0346f97e5881919b8b5f87513cf533@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Nas.com — `app-6a4d01b190608191b26f3345fffec191@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Nashville Real Estate AI — `app-69912bb07c888191bf0301a6c334830e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Naukri — `app-697b04cd95b48191ad45b6a2d5f2b8d6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Naukri — `app-6960e27ea6488191898f73e8b20a30d7@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Neartail — `app-6995f5172f088191b89b2b9ed48b1b5a@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Needle — `app-699652da05808191891ee313009645ca@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- neimo. — `app-6a0bd21a7f888191a2c78cb2056f0ce8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Neria — `app-69fcdf4878748191b4ce3678822c4c7e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Nesha — `app-694889287454819185d67a822c97f628@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- NETAQ — `app-6a639452476481919136cb04815275bb@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- NetSuite — `app-69d954576c8081919b329f17e38e67a6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- NetSuite AI Companion — `netsuite-ai-companion@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- NetSuite Finance Analyst — `netsuite-finance-analyst@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Never86'd Marketplace Audit — `app-6a77f11ddc388191bdbe560997dfba6e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- New York LLC Publication — `app-699634bbd95881918fb3c3815c6eb240@openai-curated-remote`；v1.0.3；auth=`ON_INSTALL`；visibility=`LISTED`
+- NewHomeSource — `app-6a2708b98248819188dd31f3c904b00c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Nexoya — `app-6a1d9e570188819180e6b571fadb3173@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- NexTrade360 — `app-6a8e013e0bdc8191a08a349e0f38a0fb@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Nexvio AI — `app-69a098f7ace081919526e1cc9baf7c6f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Nifty — `app-6a73e4d5bcf0819198829ebfccd0b014@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Nike — `app-6a6ba15c341c8191a6681d3f7daf110c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Ninjo — `app-6a3317442fc8819193f6cb06ef619a67@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Nitrosend - AI Native Email — `app-69c236abbea481918d9180a100abd6b0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- NoClutterCRM — `app-6a88196d8d8881918165cea2fb420153@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Northwest Registered Agent — `app-69bc243a6d5c8191a2d69b6be17360da@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Notifly — `app-6a152f6c51c081919f83f5c17ebd6e72@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- NovaSupplier — `app-6a8e16b8d0fc81918124cf0910c602e5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Nowlun Tracking — `app-6a9d4f410b908191a43c5d180b02af12@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- nowo Immobilien — `app-6a71ebe0200c8191bda1264a60ea290a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Nuboo — `app-6a449de9da948191b44f8566d49eb16a@openai-curated-remote`；v1.0.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- Nutshell CRM — `app-6a2a8e538fe48191a2081f2e3e8b5fa4@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Obratec — `app-6a4379cd0d488191808333227e6882c1@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Ocoya — `app-6a54afce16f0819181c79836ec0c701c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Off Plan AI — `app-6a491fb9c4f881918137021c4c30fc4d@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Ofia Doc Maker — `app-6a687c4b79848191bb197c3b33df25f1@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Omnisend — `app-69ce67bdd5308191a2840b993cf325e5@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- OnePageCRM — `app-6a0311e2fa788191a2f4ed717d855663@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- OneUp Today — `app-6a6832de8c088191b69cafaf13466258@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- OpsBack — `app-6a820678bcd08191991c6ad96c2f51da@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- OriginalVoices — `app-6952abb0d70881919c298489ca08208a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Outreach — `outreach@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pace — `app-6a5e7101271481918388b69db853c70f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PaidSync — `app-6a2da571f8f88191a20309aa4d11fdfc@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Partner.io — `app-6a5df14bd1708191ae93920224894638@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Partnership Leaders Research — `app-6a83176bebfc819187076994aba78396@openai-curated-remote`；v2.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Patlytics — `app-6a84b1b40d3481919f11600f4c79320c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pattern Intelligence — `app-6a0636db199c819183b328bcb24aed18@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PDF Editor by PDF net — `app-6a1d92a960208191a307a35c35722eec@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Peach for WhatsApp Business — `app-6a683d9ba010819192fad99cfc06a589@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pendo — `app-69976e01c1ac8191aeb96b4bfbd34905@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pepper Cloud — `app-6a884f07320c81919c231f5c61755db2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Perdoo — `app-69ea45f692e88191ab134d2d74d86dd7@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Perk — `app-6a3e93300218819184f841f1310838d6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Perseuss — `app-695c454751788191855df06b05a62ad5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pet Project Co-Founder AI — `app-696cff9a48cc8191b5c0e3c7c8f8c740@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pheedback — `app-6a0c915e1fd0819189731ca484a78ea9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pi by Placer.ai — `app-6a7b5a0c6f5c8191978777f40f445540@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pierview — `app-69b5dffe14dc819187191fde7cb79a56@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pingpong — `app-6a514ab9645881918c20535bafab4033@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pipeline Claims — `app-6a59bd0d15088191b2fbe54e2cf2cf40@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pixelesq — `app-69aa7fb2be7c81918e959e47b49cd4c6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PKB Immobilien — `app-6a8c361886e88191a4704eed6fe6c3ec@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Planable — `app-6a1574e90fc081918d40eca0fac88821@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Planning Center — `app-6a31848e72408191abad3ee216d63940@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- POCKET CFO — `app-6a91607682b08191b200a21148c7ed77@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Point Topic — `app-6a8ec36d1e6481919b5908716d5e3c4e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Policy Doctor — `app-6a3a676e22a88191b790ad055bb3567b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Popl — `app-6a582d6eaba881919f5a84069a0556f3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Postbeam — `app-6a288e8ae66881919a04a60709232317@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Posthive — `app-6a544a77f92c8191980bdff28db2c1a7@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Postify — `app-6a7ae2565a148191802be85a9bf06ab2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PracticPro — `app-69dfe3803970819187d8db35d1082ea1@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PredictLeads — `app-6a57f0e928fc8191b6eee8f1f0c008b6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PrePilot Lite — `prepilot-for-marketing@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Presuo — `app-6a0ff4affa0c8191bb7a875b5f55ec11@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Process Documentation AI — `app-6a02832083a48191929828b6c48d4ee9@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Profit.co — `app-69ba714e376481918b8bc66c1d986871@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ProjectBase Beta — `app-6a4b9c8e385c819184ddbf8b27d02bcb@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Promptwatch — `app-6a61f14e3acc8191832b04c7f76ba528@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Proprietio — `app-6a1c27238bbc81918a142ba902208173@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Prox — `app-6a4bdc4f16848191a320684d2c6d5f9b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PublisherChamp — `app-6a5f3f54fdf0819185993dea52e7cd45@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PuraFi Expenses — `app-6a5fd24c21a08191a71ebc8099bb99b8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Purrify Cat Litter Shopping — `app-6a8d185457e08191a4aeb511b49ccc45@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pylon — `pylon@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Qminder — `app-695b8d2700f48191a180a205ba0194b9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- QR Tracker — `app-6a781b13f5708191baf045c44bfbe5cb@openai-curated-remote`；v2.0.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- Qualisend — `app-6a7eb386661081918aaf06a7e097d51f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Quickchat AI — `app-6a4656c688748191be4c5247fb0d5dfc@openai-curated-remote`；v2.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Quilia — `app-6a1df115ed9481918e3f8d406b5fa967@openai-curated-remote`；v2026.8.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Quo — `app-69e6af3297d88191b4925772c50df286@openai-curated-remote`；v6.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- QuoteCraft AI — `app-69d2ab5058c08191b7134f3398932476@openai-curated-remote`；v2.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Quotient — `app-6a70ca16fd8c81919b5cf5fd3d615267@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Qwikyo — `app-6a96e832461c81919cb43fb6c718d03a@openai-curated-remote`；v1.0.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- RAMMP — `app-69fa8eea4c9081919175171bbb73064e@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Rapid Wombat — `app-6a22e8488f9c81919a9dce090d6614cb@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Ratiba — `app-6a88c3210b008191bf24084e96ab3508@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Ray Arceneaux — `app-69aa70e213a8819197fe9fb53fa23eb6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Reacher — `app-6a963448b0cc8191ab6f111554522f89@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- realLaw AI — `app-6a6a493a24a88191a8ed75b4ae8f9f3b@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Reckon — `app-699cb7173ba48191ae4148a2ebb71aaa@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Recooty — `app-69a6a66ebefc8191821c07cd372b4e46@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Recruiter Roles — `app-6a19594d066c819188c6c988a0a1817b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Recruta — `app-6a3bb4a7778c81918d0f8917361851bf@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Redo — `app-69d3db37c62881918eb27710f8189593@openai-curated-remote`；v3.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Relay — `app-6a6b067b5d108191a0e00ea8e0f42e85@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Relay Tow — `app-6a7ce40db94c8191a0b42121e25f5691@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Remesh — `app-6a4d000b41648191bde8e9b2e5532f16@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Replo — `app-6a70d49bbd808191856702565c3be463@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Reply.io — `app-6a70a06970d481919fd0c767532cd69b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ReportFlow — `app-6a3524a05ad08191ab01c81c5fd5593f@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Resimplifi Agent — `app-69f4e096af108191a28bce7711bbc4af@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Retell AI — `app-695b101534508191a313998a4a5badc0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Review Buddy- draft AI replies — `app-6a605cbc508481918272ea7e7efdb5e7@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Reviewbird — `app-6a69fda9e6c08191b079adaff337aa51@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Rhythm Systems — `app-6a5e5256e6088191af09d4672c7964ee@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Rhythms — `app-69f9511a65a08191aed1b7825d52f930@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Ribbon — `app-69c8382913f48191a8aa5448e1fba132@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Rings AI — `app-6a32575772f481918f88503de126c411@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Rinkta — `app-6a4b7e8520908191bc4efe766383ce02@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Rntor — `app-6a877c804f9881918cfbc5764d71aab7@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- RoadOps — `app-69dfe2c0be7081918ff1989b77524247@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- RocketReach — `app-6a468a78894081919919e148c11638cf@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ROCKEYE TMS — `app-6a01cc0774a88191998ff6e79daaa47b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Roe — `app-6a7cdfd4dbac81918c9bb8636b303498@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Rubikc — `app-6a8be2a160108191b888193c5346d393@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Runrun.it — `app-69b1dc84cf40819193050bc2269b186a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SAIRYŌ — `app-69c97dfccdac819182320df39e3d5db4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sales — `sales@openai-curated-remote`；v1.1.0-alpha.2；auth=`ON_USE`；visibility=`LISTED`
+- Sales Compass by Luzmo — `app-6a462e4ab8cc81918db7b4fceadbe527@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SalesBreaker GTM — `app-6a275064e2ac8191a720d9adf63889b7@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SalesEQ — `app-69d72da114fc8191bf725a82d6d42a9a@openai-curated-remote`；v2.0.6；auth=`ON_INSTALL`；visibility=`LISTED`
+- Salesflare — `app-6a3a5a6b3690819184360c132a630e03@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SaltWOD Admin — `app-6aa3e13c8b208191b1e40917b29fe76a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SAMWAD — `app-6a5f46c9b7808191bc2455f6778d114d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sanity — `app-69ceae6d8d78819192e59f76b8e170b5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SciLeads — `app-6a4badb6c9b88191936eadfa0e515176@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- SCOUT for Federal Contracting — `app-69c828dcff308191a3e9b51677363af5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Scoutee — `app-6aa2e363f35c81919fd7006e2cb3cc97@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Scribble — `app-6a7e6d2b2834819187023eba680e405f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Scribe — `app-6a511673beb08191964b117ec2730e24@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SE Ranking — `app-6a0b262d5c0c8191953dd94ba05412e2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Searchable — `app-6a75d75faf1081919cf020e992f581ad@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SearchFit — `app-6a77e3320e108191b0955377b387accf@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SeedLegals — `app-6a57a4774c9881919600a0e708f76da9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SeekOut — `app-69f8dfd382048191829f4025e39c853e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Seismic — `app-69dd1d0f73b48191ac4fadf206ad9aed@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SeldonFrame — `app-6a3bc9df52f88191ab3a89189e00be7d@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sellergoo — `app-6a73449598d0819188d577a5951109da@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Semji — `app-6a8868f97220819184b8720e65456634@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SEO with Distribb — `app-6a9725e18a5c8191a4281dc65e477bc6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- seoClarity ArcAI — `app-69e0285a0acc8191a0164999249c22a9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SEOcrawl AI — `app-6a25e53c4a1c8191bc59f203ee0520c8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ServiceM8 — `app-6a02b5f3d34c819197c6049d0263ac89@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Shallon CSP — `app-6a563c8d0e6081919ccce1303865155d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Shopify — `shopify@openai-curated-remote`；v4.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- SHVL — `app-6a9331942a3881918c4f63f10b00883b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SignalHire — `app-6a5767e1ef9c8191988380c6c1025d30@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SignalSumo — `app-6a7f4ef3e5908191b52d6ff60c59e5eb@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SignatureAPI — `app-6a22fd04115c81919308bc2d873a1df9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Simera — `app-698e5bce93308191ae4dc537ec86db4f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Simmie — `app-6a8740483cb88191b8a807621317cf60@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SiteGuru — `app-6a463643f0ac8191828c01f481e1d3ea@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Skylar — `app-6a09a2fba77081919028669a899e3a77@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Slipa — `app-6a92db284554819196a3d77aec4a0be6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SmartFlow Portal — `app-6a9586f0e6d081918e32b97360796504@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Smartling — `app-6a7da2b1c32881919265c2a68e2e6a1c@openai-curated-remote`；v1.2.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SmartMarketingSuites — `app-6a07e1cb5ebc8191a74424cb58eee03a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SmartTalks.ai — `app-6a160e62327c81918919ee5f8f72537a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Social Bee by HYVE — `app-6a5764fbddb88191affa7fda7b398f57@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Socialstats — `app-6a7345a889a88191b24ccdf61be7042e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Songstats — `app-6a67827c2ec481919f58308e03e3fb03@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SonicJobs — `app-6944822094cc8191a43d2762bd707107@openai-curated-remote`；v6.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SORACOM Query — `app-6a8e9c5426588191ae1b09125dd36e5a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SourceFlag — `app-6a2f0c125ef8819199422086ea0edcf0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Spacebring — `app-698cc2d00acc8191aff29c7911ac7517@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SparkToro — `app-69f57526ae808191b4b1a6aed91b0e68@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Specter — `app-6a159fe3f6e48191acf2de280494e10a@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Spectrum Careers — `app-69ea1d46ca648191aeb20b9727df0e9f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Spiffy — `app-69e285311b7081918c03df40735ea4c1@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Spinify — `app-69cdd011ebf481919fa1698d7b9530e1@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sponja — `app-6a3261b7cdfc81919a864e7a3c4a303d@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Spot2 — `app-695480aba9a081918530a3061f993749@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Spott — `app-6a9932474b4c81919e5e1b73a0cb5380@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sprinto — `app-69ddb745e08c81919cb6d5180d2cac71@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sprouts Data Intelligence — `app-69665c07e3f08191bbaf2b83e40df761@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Stabile: Loyalty Rewards Agent — `app-697198292e2881918e3535fb8173bd82@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- STACK — `app-6a6b58be0398819182d203d30a4f6df6@openai-curated-remote`；v1.0.13；auth=`ON_INSTALL`；visibility=`LISTED`
+- staff.am — `app-6a1ff7d7653c8191889aa8c8246b9370@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Startup Name Generator — `app-6a87202d337881918118c72a097f397f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- StoreAdOps — `app-6a7aa85ae1f08191a5fc842ec1369b8c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- StoreInspect — `app-6a48eadcdc448191927ae71963bdcd2f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Stratws — `app-6a57c4cc72508191ad0192ed8b302b1c@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Stratyfix — `app-6a75e3594c608191acf0f48ad95403ee@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Streak — `streak@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Strella — `app-69bd87a9820081919a9bdbbac64c05ba@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Strety — `app-6a394c40dfd8819184fb454831d65dd3@openai-curated-remote`；v2.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SubscriptionFlow — `app-69819864b94481918d513d9b43b7bfcf@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Success.co — `app-69987ba54fec819199a41838df0cca17@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sumble — `app-69d6aed609708191a384fb6b59438690@openai-curated-remote`；v8.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sumsub — `app-6a2a81a02bb88191b90bbecdf780591e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sunwise — `app-69441f80bdd48191893e52c604c60bd7@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Supademo — `app-6a53f7d79b5c81919a02e9814eb9f070@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Supermetrics — `app-69a1247fceb88191a0fde719fd50920d@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Supovia helpdesk chat — `app-6a61ec70d0a081918d24183cebdaf560@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SurveySparrow: Forms & Surveys — `app-69ef3e92e16c81918e81d5597ced8441@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sweescape — `app-6a2acc5bb3a48191a2e3eb3575e224b0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sweetspot — `app-6944d8892db481918e8cf6f87d389d71@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Swyft Filings — `app-69a99b73e60c819182e6d598073646db@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Syncee AI Dropship & Wholesale — `app-6a06f0d924b081918013900062d4c0af@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SyncERP for Softone — `app-6a33e5b7ed208191b24263c41e5dd7ee@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SyncMe — `app-6a3107ddeab881919166170384ed59df@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Syntheia — `app-6a98163f30548191864ee5e6188b09f6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Systeme.io — `app-6a0c437e5d248191a8b1781ca535713d@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Tailwind — `app-6a6a4c69950c8191b9ae80cbe1ab5e00@openai-curated-remote`；v0.2.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Tariff Code Compliance — `app-6a735dca81108191a9ee80ebfd3866c8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Taverity — `app-6a4d9025b880819184f1000b53b39f5e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Teamspective — `app-69690af05a74819189e671dc6ef00e2f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Teamtailor — `app-6a211a11248081918af1b295078b7a19@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Telon Erasure Triage — `telon-erasure-triage@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- TenderLead — `app-6a931892b2748191a2fcc64789c66933@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Terac — `app-699562017464819186082ec0bff33f17@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Testlify — `app-6a1944c0789c8191a0b574c7045cfc38@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Text — `app-6a68c8f8a14081919fe12159d3193541@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- The Org — `app-6a7b3f14c6f0819186479d4ef141f1f6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- THINK School AI Capture Team — `capture-team@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- THINK School AI Proposal Team — `proposal-team@openai-curated-remote`；v1.1.3；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- ThoughtfulBits Skills — `thoughtfulbits-skills@openai-curated-remote`；v1.4.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Threpoly — `app-6a1ffc3469cc819189ff090ebcfe87b4@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Ticketgrid — `app-6a9a90209a308191bb0d7416a0e0070e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Tolstoy — `app-6a5f249573388191bc636a69226029c5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Tool4seller — `app-6a16d85dc80c819188101f703216b7da@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TopCounsel — `app-6a2145dc4a0c8191b680935f4edc2efb@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Tough Tongue AI — `app-6a60a89a6bec81918b6155f03f66681a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Townline — `app-6a6571881dd881918fdacf3353134f07@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Trademark Dashboard — `app-6a22d678e12481918c0813ef7387d279@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Trademark Engine — `app-69de2da6d11c81918b8d2dd6bfe64d98@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Translations Universe — `app-6a8995196b748191825408d52a71bbbd@openai-curated-remote`；v0.2.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Trendata Market Intelligence — `app-69cd2c4e26ac8191add6d0cc6559b3f8@openai-curated-remote`；v5.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Triple Whale — `app-6a7c7cfea0348191bacb17dbe8f98c5e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Trooth Network — `app-6a9361d2ee7481919a8c706c3ff5388f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Tropic — `app-69680cd25f3c81918d933557ca79d8fa@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- trumpet.app — `app-6a033efc2dd88191a996aa3ee554d7b4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Trussi AI — `app-6a3c3057bc8481918c64e253f30ed770@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TrustMRR — `app-6a601f47420081919575cc64306b7a54@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TruthScan — `app-6a75d6552bd88191b4be4a472c15803b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Twenty — `app-6a0ac8d7e28c8191a58ea65bb0ca3d5c@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- U.S. Secret Service Careers — `app-69b205070d0c8191aeefe2b39229fb53@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Ubersuggest — `app-69457f8444848191918f7c00fea68076@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Umamy — `app-6a0211bf00a08191ad24dfa899949d4b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- UMT-CAR Assistent — `app-6a57cac4f4808191a9108ee8f0664e94@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Underboss — `app-6972fff5fafc819195cc8173e44c36ab@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Unthread — `app-6a5e3b8129508191902f07fa394831a3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Upload-Post — `app-6a1fed02ff5c8191b4060c5807221f26@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- upword — `app-69d437c65f948191a5293783bc5528e3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Upwork — `app-6a75165ed2d8819182548553aa4cb6d5@openai-curated-remote`；v11.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Userback — `app-69a7ae128414819195bbbadb09dd3b14@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- V7 Go (EU) — `app-6a3c0c4590148191bc33e5587bd0b719@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- V7 Go (US) — `app-6a68cd6462348191ace58fdd6639c13b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Valuecase — `app-6a4c0124dce4819180dd36a67ad256d4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ValveRide Flow — `app-6a7220b2e21081919348e9f9334473ba@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- VectorGov — `app-69c10dfe436081919f21300958d1231f@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Vedetta — `app-6a514a1300308191925ae607c0cb0d2d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Velaris Basic — `app-6a3a3f4a5f708191a14ef4153c87513b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Velaris Intelligence — `app-6a22a537c4ec8191b4849c4ee2806961@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Ventor — `app-6a343f0d5c048191aa3ebd840ab4c555@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Venturu — `app-69c270fef8088191b28fe11b34077dfb@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- VeraDial — `app-6a61c3dd9f2081918c672e813fb7345e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- VerticalResponse — `app-6a3e675683ec81918e7ac0cfdd9abf99@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Vettara — `app-6a42d608995481919c044c15dc1f482b@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- vidIQ — `app-69dd11f3e50c8191b1ca48d03cf7e2ad@openai-curated-remote`；v8.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Voluum — `app-6a675b135fc481918e75661fa0e286a4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- VSI AI Automation — `app-6a0613ac10588191a487c5ad35a83b4c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- VybeOS — `app-6a5fdb53f80481919825ce6f18a95009@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- WareMatch — `app-69e5a923cf8081918792a1adac699d13@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- webfaCeMEdia — `app-6a2ceefe790c8191afd71e3d5e62429e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Webflow — `app-6a0783a98c4c8191841404d786d4a4b9@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Wednesday.app — `app-694964a4157c819182d54ad82353d717@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Whatagraph — `app-6a0db03032d081918aa53b131d9ee9ff@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Wheelbase — `app-6a7e60236788819188285a3d9c7a8f72@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Whoovia — `app-69fd83a393388191a0df056248d0b546@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Wialon — `app-6a22c7a4ffe08191a19866c3f76fb0c7@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Wialon Platform — `app-6a50d0e816488191ae1f3f8ea4c47ad5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Windsor.ai — `windsor-ai@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Windsor.ai FB Ads — `app-6a4252575f388191b53f59b232cd07be@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Windsor.ai GBP — `app-6a79804c02b881918c6e6cb35a6374f8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Windsor.ai Google Ads — `app-6a566480e04081918043d497d3680a74@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Windsor.ai Instagram — `app-6a572fb267d88191b53eed4e605710eb@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Windsor.ai Search Console — `app-6a5739bd6f2481919731e4986c928868@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Windsor.ai TikTok Ads — `app-6a798064b7108191af56a1cbc622e65c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Wingify — `app-6a0be6aabee88191abe591539e0ff272@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Within — `app-6a70db6625dc81918816c51b90d7d051@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Workable MCP Server — `app-6a2158d8212c8191a6183eb83b8f9b46@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Worke — `app-6a9590b58d6c8191b478733713b9c151@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Workleap AI — `app-69a99d242ec08191925371d3f11a062a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- WorkStory — `app-6a764168f2848191903981b0acf509fc@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- XAPP Analyst — `app-69fc98bbd57c8191af97c7fce043570f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- XFA — `app-6a8b773e20f081919e62335c5071ef82@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- YesIQ — `app-6a70545f5ac481919feb4bb158511df3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Yohn Wallet Card — `app-6a72f7de38488191ba54c92ee184029d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Yolando — `app-6a4fd30f370c8191b16dde784049a1f3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Youanai Social — `app-6a0578dc37b481919548cc6813b87d33@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- YouEx.ai — `app-69e14f539b588191867451cd665419d9@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Youtrust — `app-6a1d59e6cb5c8191b74e77c5de224837@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Yuqi 视频看房 Video Home Tour — `app-6a47003a496881918cfafaca080ae108@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Zeck — `app-6a59184994a88191af200cf54e62eb34@openai-curated-remote`；v0.1.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Zendesk (Beta) — `zendesk@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Zendrop — `app-69c5b2ccfe248191a3d511fe8dbd8d08@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ZeroBounce — `app-69cb793cea0c8191ae8781e11beb2848@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ZINT — `app-6a1579363d5881919c7f849a3ce7ad5f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Znajdź Przetargi — `app-69dd66e263c48191bc366788af31855c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Zoho CRM — `zoho@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Zoom Revenue Accelerator — `app-6a1406641678819185c31e8ebd379a62@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ZoomInfo — `zoominfo@openai-curated-remote`；v6.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- エルグラム — `app-6a142346ef9c81918a5dde9f77fb742e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- 企業分析ちゃん｜IR・同業他社比較 — `kigyo-bunseki-chan@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+
+#### 管理员不可用（6）
+
+- ChatGPT Admin — `admin-console@openai-curated-remote`；v0.1.13；auth=`ON_INSTALL`；visibility=`LISTED`
+- D&B Commercial Graph — `app-6a676277173481918e47d2bfc6fbf364@openai-curated-remote`；v1.0.0-6b3927081bed；auth=`ON_INSTALL`；visibility=`LISTED`
+- Freshservice — `app-6a9a6497080c819190c7bd27d8e54397@openai-curated-remote`；v1.0.0-6b3927081bed；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pigment — `app-6a69a1fd1a3c81919924cbac1cb59d63@openai-curated-remote`；v1.0.0-6b3927081bed；auth=`ON_INSTALL`；visibility=`LISTED`
+- Salesforce — `salesforce@openai-curated-remote`；v0.1.9；auth=`ON_INSTALL`；visibility=`LISTED`
+- Zuora MCP — `app-6a7d5db2c6908191823eb922653c93a7@openai-curated-remote`；v0.175.0-6b3927081bed；auth=`ON_INSTALL`；visibility=`LISTED`
+
+### Productivity
+
+#### 已安装并启用（9）
+
+- Codex Advisor — `advisor@openai-curated-remote`；v1.4.4；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Codex Material Themes — `codex-material-themes@openai-curated-remote`；v1.0.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- codex-sdlc — `codex-sdlc@openai-curated-remote`；v0.5.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- ELI5 — `codex-eli5@openai-curated-remote`；v0.2.6；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Enhancv — `app-69b9670d4e9881919c1a3f1d2a3cc5d5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Metricool — `app-69d73fc8aa5c8191bec1583760b130c7@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Prompt Perfect — `app-69436ea745608191a97211829fea7efa@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Resume Builder — `app-698be8fbe10481919ab1df169cc86def@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TickTick:To-Do List & Calendar — `app-69ddbaba3fb48191a825f22c21b0599d@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+
+#### 可用未安装（917）
+
+- 1-2-3-List — `app-6985dfc09de88191acde51ff45121169@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- 1to1 Mate — `app-69fa6610711c8191bffd677557adee04@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- 2+2 Calculator — `app-6952983fa5948191b986f6b93c9e80bd@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- 24/7 Calendar — `app-69b03224c5a8819199b40e6b47789f5e@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- 30 Minute Timer — `app-6a2420b57e388191a16f2f65fe21191c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- 6sense — `app-6a359a5795888191bde97b25438f9f67@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- 6X6 — `6x6@openai-curated-remote`；v1.0.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- 8gnc — Brand Growth Diagnostic — `8gnc@openai-curated-remote`；v0.2.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- 99Tables — `app-69d8ee40846c8191ac1886b0a620302e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- A Seat Awaits — `app-6a249314988081918303d57be81fec6a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- A-Z Links — `app-6985e5ad62908191ad013449cab57d02@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- A.I. Slides by Brightdeck — `app-6a090196cf008191b1333063eea54038@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AAC Card Maker — `aac-card-maker@openai-curated-remote`；v0.3.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- AB Projects — `app-6a03edda077081918b92a9349232020d@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Acceptance Criteria Extractor — `app-6a5477eb75ac8191b7a99e4acdc9d4bc@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Accurate Translation — `yaps-translation@openai-curated-remote`；v0.1.12；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- AccurateScribe.ai – Transcribe — `app-6944c9ea44b081919da6f28d284380ce@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Adagio — `app-6a73ee9b82508191aafa04c3bf5f20b2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Adaptive Task Routing — `adaptive-task-routing@openai-curated-remote`；v0.5.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Adobe Acrobat — `app-6938a7d323f48191aeabaf579802bf45@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Adszy — `app-6a667d5d9f0881918d77cea47cc30370@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Adzviser — `app-6949dd4e2608819189e651a8086079cb@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Aerion — `app-6a3407353ab48191bd8f5ba551172873@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Agent Calendars — `agent-calendars@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Agent Parley — `agent-parley@openai-curated-remote`；v0.9.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- agent.spot — `app-6a72bb4b429c819194c2224163be8a0f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AgentBroko — `agentbroko@openai-curated-remote`；v1.4.6；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Agentic Search by Liner — `app-6a2a608b8e308191b0b0725ea27ddb60@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Agentic Slides by SlidesGPT — `app-695bd06f20d88191b873f501a7dd6620@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AgentMail — `app-6a4ea51b44c48191b49f0b14c7c83897@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AI App Readiness Checker — `app-6a55f49ac05c8191a670672609195cb8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AI Attorney — `app-6a3a264ac530819183680874eede08f1@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AI Codex Usage — `ai-codex-usage@openai-curated-remote`；v0.1.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- AI Delivery Evidence Checker — `app-6a5894ccc7e48191b5e8e6547e1d43fd@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AI DevKit — `ai-devkit@openai-curated-remote`；v0.62.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- AI Meta Ads by Coach Adam — `ai-meta-ads-coach-adam@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- AI Note Maker — `app-6a5f8d6c47708191b8a7e459d9f775d2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AI Passport — `app-6a5ef37e26008191be1a3c34110adc86@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AI Psychiatry — `ai-psychiatry@openai-curated-remote`；v0.5.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- AI Review Skills — `ai-review-skills@openai-curated-remote`；v0.3.2+codex.20260909134907；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- AI Router — `ai-router@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- AI Whisper Voice Note Taker — `app-6a3db83ca7788191879e09d0faf50604@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AI Wisebase — `app-6948b1ccbef881919744614875f97c3f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AI 백서 — `ai-vexer@openai-curated-remote`；v0.3.0；auth=`ON_INSTALL`；visibility=`UNLISTED`；source=`plugins_6a8f5fcd06a08191aa410d894f424c15`
+- AI 백서 — `ai-vexer@openai-curated-remote`；v0.5.7；auth=`ON_INSTALL`；visibility=`UNLISTED`；source=`plugins_6aa19b887c048191866ce27bf1b9e22d`
+- Aide Calendar: AI Planner — `app-6a4667f9d30c8191a5ad48d358cb8aba@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- AIOProductOS — `app-6a761d6dd7ec8191baae5b3ebe63f7e3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Airepoto — `app-6a682b3e30ec819188a1d9120a4c592d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AirPal Pilot — `airpal-pilot@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- AirPrompter — `app-6a30ab89b10081919f808589e24e08ac@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Airtable — `airtable@openai-curated-remote`；v6.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Aivana Database Engineer — `aivana-database-engineer@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Aivana Dataverse App Architect — `aivana-dv-architect@openai-curated-remote`；v1.4.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Akinator — `akinator@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Algolia Productivity — `app-6a73992894c88191a5a78bf914748ee4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Alteryx Insights — `app-6a1d03aa7ef08191913180379e087737@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Ambiguous Workspace — `app-6a97beba62e081919b408aea013b8f3d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Anarlog — `anarlog@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Anchor — `app-6a206df34f6c8191a125958d061edd74@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Andexnite Shopping — `andexnite-shopping@openai-curated-remote`；v0.1.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- AnyConversion- Imperial/Metric — `app-6a43c6c6e10c8191a2970373c77ec0de@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AnyPDF - Your PDF Converter — `app-69849384749c819188af29a10b81b50d@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AnyQR — `app-69eb5805dfd8819199af656b161c9b91@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Aphex — `app-6a6c053ea1108191b09fe1ff47be1129@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Apilio — `app-69b0786ff14081918e976447c90edeac@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Aplicativos Fonocenter — `fonocenter-sites@openai-curated-remote`；v1.0.0+codex.20260827165507；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- App Atlas — `app-6a75e1cf7d3081918e406f96ee02f4f9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- App Design Research — `app-design-research@openai-curated-remote`；v0.1.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- App Submission Process Tracker — `app-6a73a9e1d43c8191bd280ff0d5436795@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ApplyArc — `app-6a243e484d088191bdcf9544a2e21098@openai-curated-remote`；v2.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Arabic DOCX RTL — `arabic-word-production@openai-curated-remote`；v0.1.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Archivist AI — `app-6a1f503a86fc81919ca18a936cdd06f2@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Arkon Vault — `app-6a693b82b1e081919e6433b6ea9d8390@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ArtifactBridge — `app-6a86fd41b29c8191baa0d0e51c410d4e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Artist Growth — `app-6a29d3adc2d08191ac5a917969846f7f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Asana — `asana@openai-curated-remote`；v7.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Astral Orchestrator — `astral-orchestrator@openai-curated-remote`；v3.11.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Astro Jyotish — `app-6a92f6e83390819192c331e47c29900e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Atlas AI Agent — `app-6a6aaa5d13bc8191bd7384e05b710b99@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Atlas Red — `app-6a869455f9348191a74170c508182c55@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Atlassian Rovo — `app-6a83901dde988191b3f3cefdcc19acfa@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Atlassian Rovo (Legacy) — `atlassian-rovo@openai-curated-remote`；v1.0.7；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Atlassian Teamwork Graph CLI — `twg@openai-curated-remote`；v1.0.5；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Atoll — `app-6a7e6c058c508191a6ab7c6b2076c6e8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Auto Preference Learner — `auto-optimize-codex-agents-md@openai-curated-remote`；v1.0.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Autocalls AI — `app-6a26e0a517488191b80afa0ee2902386@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AutoRFP.ai — `app-6a01a83bdf6c81918e9699f9721d17d0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Avoid AI Writing — `avoid-ai-writing@openai-curated-remote`；v3.29.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Awesome Record (voice + sound) — `app-69b40a2508288191b34eb1a143bb222e@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Awesome Slides — `app-6944fb902e588191a8d2c78c59057984@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- awork — `app-6a282ceae17c81918e70b24363651eb3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Axiomyx Mobile — `app-6a9b407e485c8191b20ab5b332b6c463@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Axiomyx Personal — `app-6a97897257b0819197b65568662e06c5@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Axis — `app-6a91bcf1b1d88191a5ece3a0c2e2890d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- B&A: Diagrams — `app-69456127541c81919578c130c117094d@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- B2 Portal — `app-6a9058df6e808191af08f772c00f5bf2@openai-curated-remote`；v1.1.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- B2B Messaging Workshop — `messaging-workshop-b2b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Backstory — `app-6a0c823633748191bdeb80219fdce871@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Basic Memory Cloud — `app-6a49590bf6348191a16c0b87ca6b01b4@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Baton Pass — `baton-pass-netheremp@openai-curated-remote`；v0.8.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Better Plans, Better Life — `better-plans@openai-curated-remote`；v0.1.3；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- BIA Edge — `app-6a50f19176988191ab824e13460821fe@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- BidBuilder — `bidbuilder@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Bill se Khata — `bill-se-khata@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Bitmovin — `app-69ea134ec95081919ca504910c93915e@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Blog Generator — `blog-generator@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- BluTranslate — `app-6970ff6fa5b08191b55facf19c351371@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- BodhiKit — `bodhikit@openai-curated-remote`；v1.21.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Book with Schedulo — `app-6a75919021808191bc0ad4dc5831394e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Botlab — `app-697201acb2508191bd063d1dfc5c3db1@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Box — `box@openai-curated-remote`；v0.0.8；auth=`ON_INSTALL`；visibility=`LISTED`
+- BrainOrder — `app-6a9205e2dcd081919c2488190c31f700@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Bravos AI — `app-6a72ff3452c48191849926bcdff07ed4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Breeze — `app-6a5ef4bbceb88191bf6030d2be971ef1@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- BrightHire — `brighthire@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Brokerage Screenshot Parser — `brokerage-screenshot-parser@openai-curated-remote`；v0.1.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Browser Use — `app-6a9a3581fe6c8191b68b1b2d38f37dfd@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- bryny — `app-6a5a641cfd6c81918d82e67471f9d6a6@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Build Steward — `build-steward@openai-curated-remote`；v0.1.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Buildory — `app-6a79b5d7eb88819199b23bce6507a605@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Butiksoft — `app-6a8572bac76c8191b501bb649ea989bd@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ButlerBrain — `app-69d990b0230c81919efce81df4e4bac9@openai-curated-remote`；v2.0.3；auth=`ON_INSTALL`；visibility=`LISTED`
+- Cache Stats — `cache-stats@openai-curated-remote`；v0.4.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Caipi — `app-6a30fe8c7da88191a4d5feacb465e3a2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Calendly — `calendly@openai-curated-remote`；v2.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Call Me — `app-6a7afefe32d88191bb6c2d4f1477c628@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CALL-E — `app-6985b1b1d23081919592a355865b08c2@openai-curated-remote`；v7.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Cambiante: Content Manager — `app-6a476c754fb88191b0f53b1764d0b032@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CamScanner — `app-69645b8c8f0c8191b5d2281e2d22dc1c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Camtasia — `app-69f3b47a700c8191b66f048b7c7ba3cd@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Canvs.io whiteboard — `app-6989ee369df08191bd330f96a070f652@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Capacities — `app-69d68bc1583481919f72c9f8c9344bf3@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CapMind — `app-6a44d109dddc81919a832d4690c8b4f3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Career Adapter — `app-6a2432ff1a688191b169018245375da2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Career Centre — `career-command-centre@openai-curated-remote`；v4.0.0-beta.4；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Career Command Center — `career-command-center@openai-curated-remote`；v1.3.0+codex.20260715213050；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Carly — `app-6a67a26316b88191860222f918d4ec54@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CarMax Careers — `app-6a7b4cb74cc48191b19566472f1c46a3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Carryo — `app-6a0c1f321c648191b559d12c6ab1626f@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CarVault — `app-6a6a1134d6d4819195cdf0c9f78d5919@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Centennial Arts Email — `app-6a8c82f556d48191b66c7046ff5fec32@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Channel99 — `channel99@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Chat2Doc — `app-694a4cde0c0881918c8d6b33d1cf2e9a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ChatData Sync — `app-6a260ccbce68819189d814e03106a38a@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CherryDrop — `app-6a50c534586c81918ee275283d28f4f4@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CI HUB — `app-69b8123ab5388191987b778bb07d2466@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Cinch — `app-6a4959f170e08191b08d7563529ff7ce@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Circleback — `circleback@openai-curated-remote`；v2.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- CiteLaw — `app-6a6fa68253a481918b4349a0dc901615@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Clara — `clara@openai-curated-remote`；v0.1.208；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Clarier — `app-6a7b1d0c291c819181d8597796830449@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Claus Argos Skill OS — `claus-argos-skill-os@openai-curated-remote`；v1.16.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Clean Harbors Careers — `app-6a5e1288d06081918f37ecb4e2f1f0ff@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Cleared Colorado Jobs — `app-6a56fbe111e881918ee02ee4b8d332cb@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Cleverfy — `app-6a395be8b6a481919a19f451c8553530@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ClickUp — `clickup@openai-curated-remote`；v1.0.3；auth=`ON_INSTALL`；visibility=`LISTED`
+- Clipform — `app-6a43bf2f9c408191848ba04d13a3b40d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CloudConvert — `app-6a5767a72d2881919c2f45a7d6206298@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CloudMindMaps — `app-6a54cbce3f9081918c3ff9f5b12c206c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CoachPilot — `app-6a80cc8edfb48191b895cbaecd19b642@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Coda — `app-69bd90ac5acc8191ba9dcd990ef07b84@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CodeQR - Link and QR Analytics — `app-6a76984525848191901ac2d21834803e@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CodeWords — `app-6a7449c8406c81919fd7446dd525be72@openai-curated-remote`；v1.0.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- Codex Coordinator — `codex-coordinator@openai-curated-remote`；v0.4.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Codex Cost — `codex-cost@openai-curated-remote`；v0.1.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Codex Dev Workflows — `codex-dev-workflows@openai-curated-remote`；v0.4.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Codex Replay — `codex-replay@openai-curated-remote`；v1.0.128；auth=`ON_INSTALL`；visibility=`LISTED`
+- Codex Tasks (Internal/CCA) — `codex-tasks@openai-curated-remote`；v0.1.0；auth=`ON_USE`；visibility=`LISTED`
+- Codex Usage — `codex-usage@openai-curated-remote`；v0.1.0+codex.20260914144610；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- CoDiscover — `app-6a5b0e4378bc8191983964c24e065d20@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Cognito MCP — `app-69ef9cc43ab08191b57469d92a92fb27@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Compare Text — `app-6947371809048191bec85a12dfa57a36@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Compound Writing — `compound-writing@openai-curated-remote`；v2.4.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Concept Workspace — `app-6a12344900f48191bfc5294f7e5792d6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Conductor — `conductor@openai-curated-remote`；v1.6.6；auth=`ON_INSTALL`；visibility=`UNLISTED`；source=`plugins_6a8622285ecc8191b9b6766e46fc26b6`
+- Constructable — `app-6a10b761b5c081919958e281f32ff7e9@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Consult with Roy — `app-6a4fd2c344b481919340e841c1e2848a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Content Brief Extractor — `app-6a2627e8dd008191bd2677adb12151b9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Contentful — `app-6a3150b48fc48191bada02772af0e616@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Context Handoff — `context-handoff@openai-curated-remote`；v0.3.4；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Context Link — `app-6943a31d7bb08191816ba15d2f88846c@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Contextick — `app-6a5c830b0fe48191a605e9795f6d9f4b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Contextli — `app-6a3aee29d9c48191885b42ba1f89a108@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Continuity — `app-6aa083e470a08191b8c23569866f7897@openai-curated-remote`；v0.5.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Continuum — `continuum@openai-curated-remote`；v0.5.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Contract Information Extractor — `app-6a59eb4a6a10819188bef4c7b824ad29@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Controlled Czech — `controlled-czech@openai-curated-remote`；v0.1.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- ConvertAPI — `app-6a17fa4d3fb88191b6883b3ea98dd68f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Convy — `app-6a1c1178e4288191bf10bbe0ccc74581@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CopyCharm — `app-6a267cdfb48081919a4c5b8e611d1e9e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- COR — `app-69d3e09a334c81918adbbe5a97c15df4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CorretorIA — `app-69f4fa1d34fc819198abee096cfaa4aa@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Coveo — `coveo@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Cox Careers — `app-6a57f338c2848191a85397a6dc769c11@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Craft — `app-6973544cd0908191b63b0f566a23edb7@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CraftNote — `app-6a1858220eb8819198dde9492c794b2f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Creator Publish Package — `creator-publish-package@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Creator Workspace — `creator-workbench@openai-curated-remote`；v0.3.3；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Cribly — `app-6a5a121f97c88191966d505f94848338@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CrowdHum — `app-6a49a14aed008191bf0deedabfb6639a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CUAR — `codex-usage-and-resets@openai-curated-remote`；v0.1.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Curaiz Remote Jobs — `app-6a8cd3d6adfc8191b7e01f6fc439da30@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Customer Info Validator — `app-6a537b730fcc8191bfd45c1ade32243a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CVpop - Resume & CV Builder — `app-696b9494d7048191bb236cd0c7153985@openai-curated-remote`；v2.0.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- D-Tools Cloud — `app-6a4d49b423d881918f06d8525dc0c5c8@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- DailyHero — `app-6a40dcfefd3c8191a2692b60bedada82@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Dayalogs — `app-6a32e6bb349c8191858ce2ca77104214@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- DealKeep — `app-6a761f3e12008191814f6de594ce93d2@openai-curated-remote`；v1.0.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- decisionpoint.io — `app-69d5925bcec48191bf76d70c7c3a97b5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- DeckCraft Slides — `app-69fe308f713c8191a0161307ef19510e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Decktopus AI — `app-6a6868824f28819199d2706917a897fe@openai-curated-remote`；v2.0.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- DeeplyClear — `app-6a571a2e0e7c819184208e1c2d6e8062@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Delivery Report Extractor — `app-6a532a1716348191b25a2b80979e30cc@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Dell Tech Careers — `app-6a47a7d270ec81919cf225b009c734b0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Design Arc — `design-arc@openai-curated-remote`；v1.5.5；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Design Partner — `design-partner@openai-curated-remote`；v0.1.5；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- DevRecap — `devrecap@openai-curated-remote`；v0.3.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Dex — `app-69a79848c5708191b157a64ff93bc799@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Dijin Memory — `app-6a356315517081919bedfdd515ab8848@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Diretor de Títulos Sell Pro — `diretor-de-criacao-de-titulos-seo-sell-pro@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Discipline Rewards (D/R) — `app-6a35ffa426c081919e10b714c72cb713@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Dispersão de Gases - ABPIP — `abpip-dispersao-gases@openai-curated-remote`；v1.0.0-rc.9；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Diverge — `app-6a3a720fb438819190ce1ede054b36cb@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- DNS Doctor — `app-6a60c62613808191b41e39b40625b99f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- dochost.io — `app-6a36afbab6388191b1e224d0da281351@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- DocHub — `app-6a6cad1642d081919a2fb58e044633f7@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Docket — `docket@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- DocketDrafter — `app-6a8f47ec3f448191beec060d6206597b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Docs AI — `app-6a9188de900081918f7b17f4db2bf774@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Document360 — `app-6a27d8c19cd0819192c024710ccd05fc@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- DocuSeal — `app-69aaf6dd80188191837a63290ed3a9b2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Docusign — `docusign@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Domotz (Preview) — `domotz-preview@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Domus - Homeowners Ai — `app-6a6abbf918688191ae5c9097bd69082c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Dossaro — `dossaro@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- DotSpark — `app-6a3baa683dc4819189b77175a073cd98@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Dovetail — `dovetail@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Dovetail Regulatory — `app-6a564014c8108191a85a7ca4bcf52938@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- draftmend — `app-6a14f4e1362881918ef25e3d1784e036@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Dropbox — `app-69b31dc2110c8191b8b47dc98fe5a052@openai-curated-remote`；v6.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Dropbox Dash — `app-69ca45719b948191999f401a2108740b@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Drum Notation Importer — `drum-notation-importer@openai-curated-remote`；v0.2.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- DSIR GHO Health Data Skill — `dsir-gho@openai-curated-remote`；v0.1.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Dunzo - Task Assistant — `app-6962cc9b20348191b23009f84bd90445@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Dyslex.ai — `dyslex-ai@openai-curated-remote`；v0.3.7；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Edito-Pdf — `app-6a2290ba9f308191b49369b96c230b3b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Eggshell — `eggshell@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Egnyte — `egnyte@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- eIgreja — `app-6a5ebcb956c88191af6b675e5022fd74@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ElevenLabs — `app-6a8d784b60cc81919aeafbfaeda5fbcf@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Ellie — `app-6a8a87a4ce28819195c40cc80e8ea8de@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Elodus — `app-6a56947a067c8191a761f172d387c2e1@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Empire LLM for Codex — `empire-llm-codex@openai-curated-remote`；v1.7.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Empirical — `app-699db5f04b788191a4f9ee070d3e5d67@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Employee Surveys & eNPS — `app-6a61d9779594819182a16b6440682acc@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Endlss — `app-6a18b61a91708191a01e7578e63bc803@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Engineering Project OS — `engineering-project-os@openai-curated-remote`；v2.1.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Enterprise Infra Orchestrator — `infra-orchestrator@openai-curated-remote`；v1.3.4；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Eraser — `app-6a2b2378d5d08191a60062007d30f178@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Esment — `app-6a7b123636108191b0953874d2821fe2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Europacific Tracking — `app-6a3ce3992c248191b6113ac1731ab060@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- EW AI Flowchart — `ew-ai-flowchart@openai-curated-remote`；v0.1.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- EW_knowledge_forge — `ew-obsidian-knowledge-forge@openai-curated-remote`；v0.4.1+codex.logo-fix-20260905；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- ewePro — `app-6a80957fecfc8191bdfeaea2eac099a5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- eworker — `eworker@openai-curated-remote`；v0.4.0+codex.20260827192958；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- F-AI Contract Template Finder — `app-6a8dcfe4cc7081919b1e49ca5e7dfb86@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- F-AI: Contract Review — `app-6a99d9b8882c8191b1c1b4d59af32542@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- fairw.ai — `app-6a2beb4b4cf081918fdfa0dbf7d88da2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- FamilyWise HQ — `app-6a5e92fb8c94819186abdd5ea25f74b2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Fashion Wardrobe — `fashion-wardrobe@openai-curated-remote`；v1.1.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Fathom — `app-69d88b99c5c481918e8da9225737e1e9@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Fattura24 — `app-69be2ad795e8819199fff411aa96743f@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- FeedBoss — `app-6a8138f4b028819199d1e6a4892249ae@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Fibery — `app-6a2ab6b4009c8191b74cb3b2c70025e3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Fieldy — `app-6a734e45d6ec8191bd6425b6eccea3d1@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Figr — `app-6a2156acc3408191b26c1afdcad8d3ed@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- FilesAnywhere — `app-697b6a3d751c81918fbd1d7419eca9b2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Find Your Great — `app-6a0227574dd4819184a0fa29651e71b0@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- FindIp — `app-6a27873d0b8081919e13b246970e4de9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Finrun — `finrun@openai-curated-remote`；v0.5.0-preview.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Fireflies — `fireflies@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- firestorage.ai — `app-6a740ab82d5c8191a2946bb5fff44316@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Fixture and Finish — `app-6a98a1a5db00819184610cec7f8e5b9e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- FlagStat — `app-6a3440a72ea08191bc090c418efefe76@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Flaim Fantasy — `app-69a8f78087e081919e52cacacf00ff36@openai-curated-remote`；v2.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Flatre — `app-6a3941529248819187322ac590899e91@openai-curated-remote`；v2.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Floaro — `app-6a7b87fe3238819184aac81c1eed5a1a@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Flourish — `app-6a3265ca9104819181dd46e6ce0a15b6@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- FlowSavvy — `app-6a1e09238104819184e6a56e55551f37@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Fontis — `app-6a6568ab4eec8191b8d73a96d592c9b0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ForgeMind — `forgemind@openai-curated-remote`；v1.47.0+codex.20260828063918；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Form Field Extractor — `app-6a2f8d084db08191aec15ef7735968f1@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Formbyte — `app-694440f62cd88191a8658badff69126a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- FormHug — `app-6a0d57fd4ad0819185fdac9300e2beef@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Formly — `app-6a49fb4aa53881918a7c4c5f83a90431@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Forms AI — `app-6a846ee396988191a281898183c093fe@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Formspry — `app-6a64b244b06c81919f7f042a7e21fe1f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Formula Genius — `app-69c8990ea8e08191b6e03a3e332b48f8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- FORTVISION — `app-6a8041755d8c8191834f987a924e80ad@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- FoundRole Jobs — `app-6a21bbefe8bc81919d395e1b9e90b91d@openai-curated-remote`；v2.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Foxit PDF Editor — `app-69702a4db1ac8191b628c26d8f4e83eb@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Fraghab — `app-6a818ab42f908191a5576692eb3183d5@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Frasma — `app-6a9220dcd4f881918ad9732a62a12e24@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Free Marathi Biodata Maker — `app-6a59d2b6b85c8191980cd1a3e60814cf@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Frontier Infra — `frontier-infra@openai-curated-remote`；v0.3.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- FunkyTime — `app-6a6b752dc3388191acc125e3307f5aec@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Funnel — `app-6a2bc16567548191832b2be64604745b@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Fyrebox — `app-6a362167b9b88191ba28ae960b85efb1@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Gabriel Operator — `gabriel-operator@openai-curated-remote`；v1.5.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Gauntlet — `gauntlet@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Generate Runbook — `generate-runbook@openai-curated-remote`；v0.3.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Genesys — `app-6a5a92a75f0c8191bd481042916a6f7d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Genra Video Editor — `genra-video-editor@openai-curated-remote`；v0.2.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Gestão Ágil 2.0 — `gestao-agil-2@openai-curated-remote`；v0.2.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- GigHQ.ai — `app-69f4f32f6c90819189c4e591859d3ab8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- GINA CodeRabbit Curator — `gina-coderabbit-learnings-curator@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Giraffe — `app-6a8ca8d6219081918006f3915eeecfca@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Global Database — `app-696f807d21a481918a1ed1f43d719ce9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- GOC Creation — `goc-creation@openai-curated-remote`；v0.1.0+codex.20260819081850；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- GoFloaters — `app-6a33867ef8fc8191af9fd662d6e41d33@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- GoLinks — `app-6a2c9f4e240c8191b5ae7c28b0dde153@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Gong — `app-6a589d56de588191a5023a243c7bcfd4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Goodnotes — `app-6948e9c87b448191b3cb7d8c0851e0b7@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Google Calendar — `google-calendar@openai-curated-remote`；v1.2.7；auth=`ON_INSTALL`；visibility=`LISTED`
+- Google Comment Responder — `google-comment-responder@openai-curated-remote`；v0.1.1+git.8090cd8；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Google Contacts — `google-contacts@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Google Drive — `google-drive@openai-curated-remote`；v0.1.16；auth=`ON_INSTALL`；visibility=`LISTED`
+- GoSearch — `app-6a0cd408b54081919ff287c7eccdccfe@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- GPS-Ortung24 — `app-6a357e7b9394819189616f4fe44d5d40@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Grain — `app-6a025f63da4081918e377c25a7481614@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Granola — `granola@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Graph Mode — `graph-mode@openai-curated-remote`；v0.1.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Grok Bot Control — `grok-bot-control@openai-curated-remote`；v0.3.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Groundwork — `groundwork@openai-curated-remote`；v0.5.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- GTD Brain: Getting Things Done — `app-6a573f5f6a3c819183adbe1c22f3e70a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Guides — `app-6a2bf6e828548191a57e254ff333c6ea@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- GulfPulse News Images — `gulfpulse-news-images@openai-curated-remote`；v1.0.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Gumnut Photos — `app-6a7d02182da08191b45a4918188532f3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- HA Interaction Audit — `ha-interaction-audit@openai-curated-remote`；v1.0.1+codex.20260910130500；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- HaitiDocs — `app-6a1cd1bb8a3081918181372ca4bdb60e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- HALCYON INFINITE — `halcyon-infinite@openai-curated-remote`；v1.0.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Happenstance — `happenstance@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- HappyScribe — `app-694a8009f86481918b118a4a86bebc8c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Hardline — `app-6a515a744090819182cc3a287c66bcbe@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Havi — `app-69b9154609d481919f0ce339c6ac315d@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Health Connect America Careers — `app-6a7cc011cadc819189e4b52e61bb27fd@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Hemelion — `app-6a6085d57098819184dcf8e2ba5cf40d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Heptabase — `app-6a8df1b568f08191af42b4e26e012044@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Hero by Vivun — `app-6a58cedb3f008191afee175c2a2e7937@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Hevy — `app-6a47ca602a648191b777ecea734e4b9d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- HG Insights - RGI — `hg-insights@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Hive — `app-6a873f48a4b8819195d7c53209f0ddf3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Hjarni Notes — `app-69c3058914bc81919b807c176a7c106c@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Hoaster — `app-6a4004d3e7508191917a2d64e116f3da@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Hold Your Voice — `hold-your-voice@openai-curated-remote`；v4.0.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- HomeOps — `homeops-public@openai-curated-remote`；v0.3.3；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Hoteler Log — `hoteler-log@openai-curated-remote`；v0.1.6；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- HOUSE ’N’ STARS — `app-6a3919bc5fb08191b7602962b0db268f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- HSCBot — `hindu-succession-calculator@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Human Writing — `human-writing@openai-curated-remote`；v1.0.1+codex.20260823021142；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Humanização de Texto — `humanizacao-de-texto@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- HumanWriting — `humanwriting@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- HUMMBL Operations — `hummbl-operations@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Hydrosight — `app-6a796c2ded988191ab8fe02fcb36e98c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Hype Design Production — `hype-design-production@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Hypothèques en ligne — `app-6a4b75d7d9e08191b5d641c260c10215@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- IAJUS — `app-6a876536e4bc81918b012c71f6887315@openai-curated-remote`；v2.6.6；auth=`ON_INSTALL`；visibility=`LISTED`
+- Idea To Prototype Beta — `app-6a340a8e49b8819192e0fcca74e82e5d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Ideaflow — `app-6a6c52a8e1688191bf2eb06d0d345c49@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- IHate.ai Humanaizer — `app-6a4ce756c15c81918c3cf913626fb944@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- iLovePDF — `app-6a845baf5fb88191a0ddd23a38550254@openai-curated-remote`；v1.0.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- IMEI Checker by Kelpom — `app-6a3d3f6367748191a2b064ddb41a7cea@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Incident Investigator — `incident-investigator@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Ingest Labs — `app-6a83d22b8af881918961525e760b0278@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Instant Website — `app-6a2812bba58881918be83ba2581fd93f@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Instrumentl — `app-6a6b9b76fa78819187d0e58b56fa6d20@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Investment OS Analysis — `investment-os-analysis@openai-curated-remote`；v1.2.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- InvoiceCraft AI — `app-69f60c0bac548191b9782333ea1cbe2e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- IQLand — `app-6a3bfcb949948191a2016f5cd5235b59@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Is It Down? Availability Check — `app-6a4d0a2713b8819190c1b0859af479d8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- iScanner — `app-6945225ed2ac8191af0797f089642e79@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- item — `app-6a59217663bc8191a9f4c742e98b4326@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Izifete — `app-6a7380d05fac8191b6082b0a30b278fc@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Jackpot — `app-6a737a96b5f081918d4fd1b5ecd75b16@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Jade Email — `app-6a85fc2856348191a597b910e7b057c9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Jade Note — `app-6a2a7f2cbb948191a603f3b9dea8e0f0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Jaggle — `app-6a7173079374819184004e5ed24787f9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Jao Universal Creative Studio — `jao-universal-creative-studio@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Jessie Script Director — `app-6a989832312c81918e790d7a5dbcfa64@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Jibble — `app-6a95b4984de08191aa2aea2a3aef1dce@openai-curated-remote`；v1.25.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Jicoo — `app-6a3020fd4b8881919d47b26f5eadf8eb@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- JobIQ Jobsuche — `app-6a99592a78708191998a04c9dbace9ff@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- joblet.ai - AI Job Search — `app-6a674503929481918bbe6d0953e53f8e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- JobLoop — `app-6a5a878dafa08191a7bd052d33760846@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- JobsPipe — `jobspipe@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- JoinLayer — `app-6a991b83501081919222f57ef395adef@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Joinways — `app-6a03408fb03c8191a640fa3e87276e5f@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Jotform — `app-6940945609248191a4986e5d23cb2529@openai-curated-remote`；v6.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Jotform Apps — `app-6a3a752557d08191aa6d2aa4442db6ad@openai-curated-remote`；v6.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Jotform Sign — `app-6a3d24829b348191a5008f051aff66a4@openai-curated-remote`；v6.2.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Jotter — `app-6a659686fea081918d13823ff0e869ec@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Juridata — `app-6a3ba5ef1c448191a4c89868b2688b7e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- K9ΞZ6·N3◇R8_X7§M2 — `journal-match-agent@openai-curated-remote`；v1.2.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- KaiCalls — `app-6a39991eaf2c8191b140983518666545@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Kalender Sync — `app-6a789d2ee20c8191a7abd7c3736a7c2c@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Kamai — `app-6a513c881f9881919ee9565ba1cef6e6@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- KaoJai.ai — `app-6a46aa0aeffc819187ddfc9060077bd1@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Kata — `kata@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- KDAN PDF — `app-6a791f6dcabc8191b124c6b1a5027028@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Keypup — `app-6a33b63268508191a1f39c64c26a7973@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Kickresume — `app-694469d564bc819188f93aa7b728bb94@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- KinicMemory — `app-69e7230364048191a098c91724d350b3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Klaviyo — `app-694421e60cc88191a1e5bb4aa79950e4@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Klee — `app-6a87e1a49a448191aebe58f043b8934a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Kong — `app-6a0f193e2b8c8191948bd73e0e0958af@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Krisp — `app-69a82336989c8191b4635a75dfa1456e@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Kumbukum — `app-6a1f2ae9c4588191ab18953c2c5420f8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Ladder Pick — `app-69a458eba9d881918f637d6cfd510564@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Laioutr — `app-6a5dea444b64819196ef2031b34ee90c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- LandGoose Advertorial Studio — `app-6a841f9402848191a1a68253e3ba1414@openai-curated-remote`；v1.0.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- LASEC — `app-6a34660a8ad48191a604e3d79ab4aa01@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Lawve AI — `app-6a07517af0d48191bde4ae526305f831@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- LegalQuants Litigation — `legalquants-litigation@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- LegalQuants Transactional — `legalquants-transactional@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- LegalScout — `app-6a878ecf07688191adaa18fde65ca1c6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Letsfind — `app-6a912ab4b59c819184fa4ed6f09b423b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- LIAM — `app-6a57946a7e008191a57e77c8398f960b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Lians Memory — `app-6a79d28c7db081918edf750e10922114@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- LibreJustice — `app-6a053194fe5c81918e1a3b98ab1f4d63@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Lifespace Communities — `app-6a7caff245a081919a14b4f24782d226@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Linchpin — `linchpin@openai-curated-remote`；v0.6.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Linear — `linear@openai-curated-remote`；v5.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- LinkedIn Animated Infographics — `linkedin-animated-infographics@openai-curated-remote`；v3.7.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- LinkedIn Text Styler — `linkedin-text-styler@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Linkly URL Shortener — `app-69536057b5048191a73aa81ab1e35cdb@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Linko — `app-6a01a9838c108191bab2425df5c3c7fc@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Listen Later — `app-6a4992e0e0908191a899677acc3c6860@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- LivingMeeting — `app-6a5948827e348191b507e237836a9305@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- LlamaParse — `app-6a8c892f334c8191a56023560ed46b4b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- LLGP Workflows — `llgp-workflows@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Lnk.Bio — `app-69d76949d91c81918ab25512aacbabb3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Loops — `app-6a76060a3cbc81919eaaca7e37e830fe@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- LS Doctor — `ls-doctor@openai-curated-remote`；v1.0.3；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- LUCI — `luci@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Lucia — `lucia@openai-curated-remote`；v0.1.50；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Lucid — `app-69c597eebdd4819194fd9c4d03acedb6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Luvus — `luvus@openai-curated-remote`；v0.4.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Lyssna — `app-6a61b02bec60819197f5ee5a427ff8a3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- M9ΞX3◇R7·V8_N4§K2 — `qrs-aap-fv@openai-curated-remote`；v1.2.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Maeve Lite — `maeve-lite@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Make — `app-6a57aad5bca88191832de71371ae411c@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Mallary — `app-6a712cb183048191994564060b91ef43@openai-curated-remote`；v1.0.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- Manus — `app-694e289261b08191b244259e30ce0836@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Mapify — `app-694b9ff58c4081918629c070f1611ea7@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- MarcoPolo — `marcopolo@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Markdown by mdedit.ai — `app-6a172ed01fd4819188c0cbd26e01ced6@openai-curated-remote`；v0.1.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Marketing Compass — `marketing-compass@openai-curated-remote`；v1.1.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Markup AI — `app-69aabb9fed388191a27178a825825f4d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Mary — `app-6a9a2170e1a4819191915a584e07f8cb@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Master Change Guard — `master-change-guard@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Matchbox — `app-6a2abc00cdcc81919fc869fb8087ea08@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Mavixx Forge — `mavixx-forge@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- MECE → OpenCode — `mece-opencode@openai-curated-remote`；v1.0.8；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- MeetGeek — `app-69734448e32081918d2dc65d46db7706@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Meeting Mate — `app-6a33481f1f4081918f931bd9da5e021e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Meeting Summarizer — `app-6a74e64b42088191857cdd5ca6f30d77@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Meetly — `app-6a8ac73629e0819183058d1c50b4be06@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Mem — `mem@openai-curated-remote`；v4.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Memco Shared Memory — `app-6a7da66a64d081919863d575e4c1026a@openai-curated-remote`；v0.3.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Memocore — `app-6a73df7df2f88191ae1cfff9baea750f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Memoket — `app-6a41d583489c8191829686cddaf53172@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- memorystore.in — `app-69e5d4869c148191aa5cf405cdbd0fc6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Memova.ai — `app-6a1bf0c36ea8819192770944990d8b72@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Menti — `app-6a7b08b34cac8191813fecc5282f0d1d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- mfloow — `app-6a5729b1c8708191bf68d3ff1daad8e9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- MightShape — `mightshape@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- MindMap — `app-69e1ea6c505c81918d6c8f0258a64906@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- MindMap AI — `app-6a718a8815ec8191bdf4853e449f8853@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Miro — `app-6a392799cb58819185f82dc01ac13dad@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Miyo — `app-6a1cc0f90fac81919d384d26eb706fad@openai-curated-remote`；v2.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- MockFlow — `mockflow@openai-curated-remote`；v0.3.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Model Compass — `model-compass@openai-curated-remote`；v0.2.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Moknah — `app-6a58bb03727c8191a4607c78a18be2c6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- monday.com — `monday-com@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Mosaiq Labs — `app-69f89797a8c48191b83a290ba4ca1120@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- MotionHub — `app-69ce7b449dcc8191a8ef19126603c239@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- MoveMate: Gym Workout Tracker — `app-6a7b250ad83c8191a519b763350af4e9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Mums! — `app-6a93f45669548191b723f250b5f08d6f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Music as Code — `music-as-code@openai-curated-remote`；v0.2.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- MusicBook Pro — `app-6a60d84f01dc819183ec9fd36fd44139@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- My AskAI — `app-6a8492a8d4c0819180a193338a4102e6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- MyAreaReport — `app-6a1036f7cb9c81918792889c321869ce@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Mygentic — `app-6a3bb7f0f6208191883a03a92782d2a3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- mytesla.io — `app-6a591c6c9e8c8191a04f6d0f21abd4cf@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- N7§Q2·Z9◇M4_V8∆X6 — `qrs-abp-fv@openai-curated-remote`；v1.2.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Namp — `app-6a267f9c28d8819181dc04450486ef5a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Native Soil — `app-6a3c0c69e2dc81918636e2510c30dc12@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Natural writing — `natural-writing@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Navan — `navan-browser@openai-curated-remote`；v0.1.2；auth=`ON_USE`；visibility=`LISTED`
+- Negotiation Adviser — `negotiation-adviser@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- NeoSapien — `app-6a61d1d9a5a481918fb86e13d48423dd@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Network Solutions — `network-solutions@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Neurnav — `app-6957a9916c0c8191a1e69ca34c8c67ff@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Newsmind — RSS for your AI — `app-6a54d4795cf4819196a5ad36280475c8@openai-curated-remote`；v1.56.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- NewsTune Studio — `app-6a58673988ac8191abcdf00db9c98fc3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- NewTwos — `app-6a2417c2d8348191863b4f7b6065048e@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- NexoRush — `app-6a8d0d4520188191935462c6897c426e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- NextClip — `app-6a8177464f048191bf661ed8265647ac@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Nifty — `app-6a427db505bc81918a7a9d9a0d51b7de@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Nightshift — `nightshift@openai-curated-remote`；v0.22.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- NivaDesk — `app-6a39221273d88191b7d51b4b81b65819@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- No AI Slop — `no-ai-slop@openai-curated-remote`；v1.0.6；auth=`ON_INSTALL`；visibility=`UNLISTED`；source=`plugins_6a6694f6da748191ae9544fa5d1b4d7f`
+- NoClick — `app-698cc70ed4048191af62942353547f57@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Nomad Helper — `app-6a69087747f0819196e81bc695901a83@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Norton — `app-699dc623e5488191955863d8c4a7ad19@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- note Studio mini｜ROGNALIA — `rognalia-note-studio@openai-curated-remote`；v0.2.14；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- note Workspace｜ROGNALIA — `rognalia-note-workspace@openai-curated-remote`；v0.1.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- NoteItHub — `app-6963160dabc081919ea88a9a39df4977@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Notion — `notion@openai-curated-remote`；v0.1.8；auth=`ON_INSTALL`；visibility=`LISTED`
+- Notit — `app-6a98c8e9655c8191a96bd866456058e6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- NoveLand — `app-6a50b512751081918251e323e8de566f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Novelist — `novelist@openai-curated-remote`；v0.2.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Núcleo Estratégico Atomic — `offer-strategic-core-atomic@openai-curated-remote`；v3.1.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Nudges — `app-6a48ad108c5c8191bdb66f845876a685@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- NugIt — `app-6a8afb49a09881919d1e4ba40efb5687@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Nuwa — `app-69ced86bd8308191b4ad344d6703fc73@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- OBI Image Creation — `obi-image-creation@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Octen — `app-6a97e3308a148191b5c0ba8f01fda918@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- OctoEverywhere — `app-6a6399c9bc848191a2f28f30593f9b5f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Octopad — `app-6a1e8ef9486081919612885f617e3b80@openai-curated-remote`；v1.6.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Octopus.do — `app-6a5e27365db881919a72170f6ddb019b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Oi — `app-69dd66aac05c8191889aa3a18250dee6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- okrdev — `okrdev@openai-curated-remote`；v0.8.4；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Olie Flow AI — `app-6a31dd76881c8191964e8f46ba95c8c6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- omi — `app-6a1490df4c588191b9339ae21978c873@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Onboarding Wins — `onboarding-wins@openai-curated-remote`；v0.1.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- OnceHub — `app-6a100439469c8191a5bbfc749a479c81@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- OneNote (Beta) — `onenote@openai-curated-remote`；v0.1.4；auth=`ON_INSTALL`；visibility=`LISTED`
+- OneSignal — `app-6a3d93b924488191bdb7eb40fc4219e6@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Onplana — `app-6a27130db8348191a67935d531be4d2d@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Open Context — `app-696c1b3261d88191b98fc70125826939@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- OpenCompare — `opencompare@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Opera Browser Connector — `app-69d669e1d5c88191957786fbcd38b411@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Operator Powers — `app-6a605b4283948191831f5f8c9b59fbd9@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Oracle Analytics — `oracle-bi@openai-curated-remote`；v0.1.3；auth=`ON_USE`；visibility=`LISTED`
+- Orbit Secretary — `orbit-secretary@openai-curated-remote`；v0.2.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Orchestrator Lite Cloud — `orchestrator-lite-cloud@openai-curated-remote`；v0.1.5；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- OSuite.ai — `app-6a13e34004448191a3d689bf5b356065@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Otter.ai — `otter-ai@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Outliner — `app-6944b58290148191ae970160f3078cf4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Outlook Calendar — `outlook-calendar@openai-curated-remote`；v0.1.9；auth=`ON_INSTALL`；visibility=`LISTED`
+- Owll — `app-6a61e6c523c48191b68f446e6e0e55d6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- OWOX Data Marts — `app-6a3e81be8f8481918e1e2cd1d7ea09c4@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Oximy Reality Checks — `oximy-reality-checks@openai-curated-remote`；v0.1.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- PACO Concierge — `app-6a8fe09964008191b143655d67903e4c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Page2AI — `app-6a94ee278a70819185e417020a0450f6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PandaDoc — `app-69821d5975e48191a19511a42f937496@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Partoska — `app-69732efbec4c8191b922536df9857357@openai-curated-remote`；v1.2.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- patrik-adhd — `patrik-adhd@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Patsnap Patent Paper Search — `app-6a69949cfa40819183b8e7cc09329d96@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- PDF Editor PRO by Playgram — `app-694a7093b8308191ae6592025c7ba8e2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PDF Reader Pro — `app-6a46236573c88191bee8842836b0aa7e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PDF to Editable PowerPoint — `pdf-to-editable-pptx@openai-curated-remote`；v1.0.3；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- PDF Translator — `app-6948b56084f88191b0c86f77d7f59dce@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PDF4me — `app-69bb9bf59d108191ae696e64feb3a965@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pelaris — `app-69c1bd716c0481919770261d08d8d610@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PeopleRun AI v.2 — `app-6a14edf3d1148191ae9e60a93c79f8d9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Personal Control Plane — `personal-control-plane@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- PiggyTask — `app-6a5d193da3688191ac49e79b08d3d876@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PingPrompt — `app-6a3605b0d07c81919327aa6c29b3af96@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Plain English — `plain-english@openai-curated-remote`；v0.6.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Plain Language — `natural-language@openai-curated-remote`；v1.0.4；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Planday — `app-6a84157cb71081918007c01486399eda@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Plane — `app-6a969a0d0e808191b67e75d6eefae803@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Plate — `app-6a25adb4ed6881919eb1f9f08ce9e53f@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PlatoForms — `app-6a7da30673a481918a1f6867aaf0ec06@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Plaud — `app-69f3c30d68288191bbd428a394a78407@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PMC — `project-memory-core@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Pocket AI — `app-6a3d93e966b8819198c93780c2577383@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pocket Bartender — `app-6a9fface7f348191ad40e90a6f9b4133@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pocket Informant — `app-6a58d9e01d9881918c71ba10b1ec6b95@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PomoDial — `app-6a6b175c1a08819193cf7d8472ad4e69@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Portable Mind Maps — `portable-mindmaps@openai-curated-remote`；v2.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- post bridge — `app-6a6a109fe5ac8191a5329c53684f11e8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Post Metadata Extractor — `app-6a2778c220848191856aa589f026800f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PostFast — `app-6a5cb08939488191b11c6c5648be95b9@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Postly — `app-6a6e0cc8938c8191865c123590a8539a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PostSyncer — `app-6a632759aaf08191bf66f22649ac22cd@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- PR Completion — `pr-completion@openai-curated-remote`；v0.3.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Presentation Generator — `presentation-generator@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Presentations Craft — `app-6945ac50c5e08191a653f9a2fdb5523e@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Presenton — `presenton@openai-curated-remote`；v1.0.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Prezi Craft — `app-6a6b8f6b1c048191af7d01f2dd5dab8b@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Primitive Email — `app-6a25e1d409008191a30d80366aaad5e5@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Priority Guardian — `app-69b7b4b8c9288191898267ebbce9dab1@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Private PDF Tools — `app-6a8bf1514eb8819189449527cb5f696c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Product Idea Pack — `product-idea-pack@openai-curated-remote`；v0.1.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Product Listing Validator — `app-6a51a55fdda48191a825ee818aa7ec61@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Product Support Investigator — `product-support-investigator@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Productive — `app-69f8aba82de0819193c016bb8a5611bc@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Progress Percent Plans — `progress-percent-plans@openai-curated-remote`；v1.0.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Project Kickoff Pack — `app-6a77ef8fec208191a11d118e9ff70cac@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Prompt Optimizer — `prompt-optimizer@openai-curated-remote`；v0.1.9；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Prompt Pie — `prompt-pie@openai-curated-remote`；v0.1.5；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Promptbanken — `app-6a7623de3ab881918f64ee87cd6a86b4@openai-curated-remote`；v1.2.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- Proofline — `proofline@openai-curated-remote`；v2.0.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Q8∆Z4·X7◇N2_K9✦V6 — `qrs-amp-td@openai-curated-remote`；v1.3.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Qarera — `app-6a303b5f71d8819194e8aaee1092dee4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Qflow — `app-69a457dc77a481919e64008e2c4c5fb4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Qlynk Agent Builder — `qlynk-agent-builder@openai-curated-remote`；v1.1.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- QRCM — `app-6946f5b66ebc8191bdd23a0e71a3dd67@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- QRStuff — `app-6a38d367714c8191861dfc6d970620c7@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Qu Review — `app-699f1bb1c5ac819182dfee0b2d2ed99f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- QuarryFi R&D Tracker — `quarryfi-time-tracker@openai-curated-remote`；v0.4.7；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Questi Geo — `questi-geo@openai-curated-remote`；v1.0.3；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- R8∆V3◇K6·X9_Q2§Z7 — `qrs-abp-td@openai-curated-remote`；v1.3.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- RAGOps — `ragops@openai-curated-remote`；v2.0.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- RaidRunner — `app-6a3c5ffc48548191a27313057aae1de6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Ranked AI — `ranked-ai@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Raytheon Careers — `app-6a4669e30f388191b0b6f7b345db7b2a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Read AI — `read-ai@openai-curated-remote`；v3.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Readplace — `app-6a7c5944b14c8191ac9a1582ba78348a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- RealtyAds — `app-6a7dfa70a3f88191837965c3a70d93fe@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Rebarly — `app-6a360288ef548191955bf7572a4ef981@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Reclaim.ai — `app-69b4620162f48191a05cc9fcc172e5f1@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Recordo — `app-696ccf3ce720819197969581ed8f425b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Redacción natural en español — `redaccion-natural-es@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Reed.co.uk — `app-6a3a4f1a2870819190ffdc45d120ae3e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Reflect — `app-6a3965fea3048191b9045df1ced95f1a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Release Notes Coverage Checker — `app-6a5de9822aa48191851c41e1a4bbe049@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Remember — `remember@openai-curated-remote`；v0.31.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- RemindMeIQ — `app-69c991514d148191b4d47d358450eac0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Remote Job Search — RVC — `rvc-job-search@openai-curated-remote`；v0.1.0+codex.20260826193845；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Repo Scout — `repo-scout@openai-curated-remote`；v0.1.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Reportei — `app-699df4cdb8b48191858bc621ce9df10e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- RescueTime — `app-6a9051cd5014819188709e4adad2839e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Research Methodology — `research-plugin@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Responsive — `responsive@openai-curated-remote`；v3.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Resume.io — `app-69e22b4f3c4c8191839afb9f6e02f6ab@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ResumeBoost — `app-69cfdceca0d48191afc196036dbfca5a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Revenue Summary Format — `revenue-summary-format@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- revenue-kun — `revenue-kun@openai-curated-remote`；v0.5.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Revise — `app-6a3eed981b50819180cbb53c6e8504ce@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- RewriteLy Humanizer — `app-695fee383efc819190bc18e9d20289e3@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Rezi Resume Builder — `app-6a8d2d18e7c8819195ab593d685d7eed@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- RFP Response Checker — `app-6a5d6a3e65108191bbfde785e6fccfc8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Rig — `rig@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Rig — `app-6aa6109c1cac8191a3f204d8e0fe80b9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Riido — `app-69d4975d64808191974ecb88ccd48549@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- RiverScript — `app-6a7e2518fdf88191bcfab1b7aeac0494@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Riverside — `app-6a7c90343f80819194c6cc6dac6e1fae@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Rize — `app-6a16d57ac7a08191b504fc3c66540693@openai-curated-remote`；v1.0.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- Roam Research — `app-6a32c0c428388191912577d648a44ba4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Rohas Legal AI: Advisory — `advisory@openai-curated-remote`；v0.2.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Rohas Legal AI: Arbitration — `arbitration@openai-curated-remote`；v0.2.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Rohas Legal AI: Conciliation — `conciliation@openai-curated-remote`；v0.2.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Rohas Legal AI: Consumer — `consumer@openai-curated-remote`；v0.2.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Rohas Legal AI: Contracts — `contracts@openai-curated-remote`；v0.2.4；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Rohas Legal AI: Corporate — `corporate@openai-curated-remote`；v0.2.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Rohas Legal AI: Criminal — `criminal@openai-curated-remote`；v0.2.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Rohas Legal AI: Employment — `employment@openai-curated-remote`；v0.2.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Rohas Legal AI: Family — `family@openai-curated-remote`；v0.2.3；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Rohas Legal AI: Finance — `finance@openai-curated-remote`；v0.2.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Rohas Legal AI: Insolvency — `insolvency@openai-curated-remote`；v0.2.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Rohas Legal AI: Investigations — `investigations@openai-curated-remote`；v0.2.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Rohas Legal AI: IP — `ip@openai-curated-remote`；v0.2.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Rohas Legal AI: Litigation — `litigation@openai-curated-remote`；v0.3.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Rohas Legal AI: Mediation — `mediation@openai-curated-remote`；v0.2.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Rohas Legal AI: Navigator — `navigator@openai-curated-remote`；v0.1.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Rohas Legal AI: Practice — `practice@openai-curated-remote`；v0.2.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Rohas Legal AI: Privacy — `privacy@openai-curated-remote`；v0.2.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Rohas Legal AI: Property — `property@openai-curated-remote`；v0.2.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Rohas Legal AI: Public — `public@openai-curated-remote`；v0.2.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Rohas Legal AI: Regulatory — `regulatory@openai-curated-remote`；v0.2.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Rohas Legal AI: Research — `research@openai-curated-remote`；v0.2.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Rohas Legal AI: Startup — `startup@openai-curated-remote`；v0.2.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Rohas Legal AI: Tax — `tax@openai-curated-remote`；v0.2.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Rohas Legal AI: Verify — `verify@openai-curated-remote`；v0.2.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Rosetta — `app-6a1356b2f5a88191aa343ace5a72f61f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Roux — `app-6a580ac3db6c8191a0196a68da49bca3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Rox — `rox@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ru-text — `ru-text@openai-curated-remote`；v2.3.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- RuleFoundry — `app-6a5cc3a722c08191a8d64f1ef30047d5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- RUMBO Agent Reliability — `rumbo-coding-agent-reliability@openai-curated-remote`；v0.1.6；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- RUMO — Clareza e Ação — `rumo@openai-curated-remote`；v0.1.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Runa — `app-6a5e2aae582c8191be16b7d4d2615cd5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Safe Haven Careers — `app-6a79e87798408191b749d00ed9ed24eb@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sally AI — `app-6a204bc10d2c8191bb73a11cf94b65b7@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Savantis Memory — `app-6a882d31d2888191a9635f8529c3108b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SavedIt — `app-6a598a82752c819184971ffbaa72bb52@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ScalperIntel AI — `app-6a6f4df5ecf48191b639df6a9afefcc6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Schemon — `app-6a806c9f29ec8191a41f972de056fb72@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Schwab Jobs — `app-6a1067abf9148191b1090022e55e756d@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Screenshot Action Inbox — `screenshot-action-inbox@openai-curated-remote`；v1.0.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Seamless — `app-69ea3021c77c8191b2032276f2e266db@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Selective Intelligence — `selective-intelligence@openai-curated-remote`；v1.0.5；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Semantic SEO Evidence — `semantic-seo-evidence@openai-curated-remote`；v1.0.0-rc.5；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Semrush — `semrush@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SentLines — `sentlines@openai-curated-remote`；v0.1.0+codex.20260914130845；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Sermon Scribe — `sermon-scribe@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Session Chronicle — `session-chronicle@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Session Exporter — `session-exporter@openai-curated-remote`；v0.1.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- SharePoint — `sharepoint@openai-curated-remote`；v0.1.8；auth=`ON_INSTALL`；visibility=`LISTED`
+- ShareWatch — `app-6a7935f095cc81918a9072e26c1c4f98@openai-curated-remote`；v1.42.794；auth=`ON_INSTALL`；visibility=`LISTED`
+- Shchebitka AI Planner — `app-6a36e0883cf08191ba2f61e0548eb531@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ShipFrame — `shipframe@openai-curated-remote`；v0.4.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Shippo — `app-6a3be8ce7d0c81918cb8bcc8f6d0008e@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Short Circuit — `short-circuit-codex@openai-curated-remote`；v0.2.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Sider Recorder & Transcriber — `app-6969943d2eec8191bb90275500e9d5bb@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sign.com — `app-6980c94756fc8191b05b1971945afd80@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Signeasy — `app-6a66f6d1a7908191ba406b2d6ebc48a6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SignNow — `signnow@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SimplePost — `app-69f882652190819192ab1c88f1218795@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Simpliciter AI — `app-6a4284a796448191888965e9d0e7c6de@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Simplified — `app-6a1ea93307208191b5fe82494caf73a8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Simply-Useful — `app-6a863239273081919a3bc45de35edb30@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Singapore WSH Status Checker — `singapore-wsh-status-checker@openai-curated-remote`；v0.1.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Sitemate — `app-696f2f3f51a08191a78ce6b15ddfa118@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sive.Host Domain Finder — `app-6a23eb6bcb5c8191a6beaebbd76dfc29@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Skylar — `app-6a8feec073888191a85e75397ea6049f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SlideForge — `app-6a39286d7d5c8191b30bafc49a25e52a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Slidely — `app-6a956f7183648191a0954c2da143a0aa@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Slides AI — `app-69eba611751c819182a7476b3acfe9fa@openai-curated-remote`；v2.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- SlideSpeak — `app-6a7bc59b410481918fc3ee872c135dc6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Slop Curator — `no-ai-slop@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`UNLISTED`；source=`plugins_6a891ce942648191994f57393f2e765b`
+- Smallpdf — `app-6949525febe08191a6ff3c728571eb57@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Smart Model Router — `codex-smart-router@openai-curated-remote`；v0.2.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Smart Planner AI — `app-6a2cc03c95908191ba38c71b185699ee@openai-curated-remote`；v1.0.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- smarts.bio: AI for biology — `app-6a2e3ae94af4819190469f3503a97d9c@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Smartsheet AU — `app-6a2a65ef74648191a4400fe2965f50fb@openai-curated-remote`；v12.2.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Smartsheet EU — `app-6a296e1300a88191b60b1cde1b450afe@openai-curated-remote`；v12.2.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Smartsheet US — `app-6a1ed9b99f888191aac2020e4cb301ff@openai-curated-remote`；v11.2.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- smry — `app-6a65e0626a008191b1fcc4ee06f7c017@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Snagajob — `app-6a68ce6c898c8191ab4611085714af85@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Social Post Previewer — `app-69457f83763881918ea06cc67fc9b6b0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Social-Media-Storyboard — `social-media-storyboard@openai-curated-remote`；v0.1.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- SocialHub — `app-69fcbb4ebdfc8191b623b0885d5fa7fd@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sociality.io for social media — `app-6a2fd66dea448191989fe9b347da2f36@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Socra Cortex — `app-6a76351f23588191a3a3f5681f601042@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sonjapgo — `app-6a79f28dddf081918fc60a0e15359e9a@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SourcePRD — `app-6a83289f4e3c8191acbcc015c06d9763@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SousAI — `app-6a635b2cddc08191b54fa8a31b190f59@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SpeakApp — `app-6a61008250d881918f8eb6f7a596c7c3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Speechdub — `app-6a64dbf73b2081919451bd855439099c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Speechify — `app-694bc5ee1fb88191b40710e2bda75a27@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Spend Management Analysis — `spend-management-analysis@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Spinach AI — `app-69f257f67ec88191a23b0ff4bebe8ad5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Spkr - Chat to Podcast Episode — `app-6a1f0e8961a8819193e0503384bafd6d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Spoki — `app-6a43eec9c9048191a5ee6fd0b7cbbfa8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Spreadsheet Human UX — `spreadsheet-human-ux@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Squish — `app-6a520264a5cc81918fc007191c901f9f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Stable Baseline — `app-69cf378964308191aafb2dfac6472779@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- StarryKit — `app-6a7ad0afe3ec819188809d7760d8bc2a@openai-curated-remote`；v0.4.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Startup Financing Readiness — `ecvc-financing-readiness@openai-curated-remote`；v0.3.5；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- STATEC Explorer — `statec-explorer@openai-curated-remote`；v0.1.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Steady — `app-6a174c28cf9081918afb5bbe8f35bbe8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- StepCue — `app-6a1350577c708191a90ae7a55ca4d8d1@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- StewAI — `app-6a8f2681f7ec8191957fe2883676c9d2@openai-curated-remote`；v1.0.3；auth=`ON_INSTALL`；visibility=`LISTED`
+- stierproducts — `app-6a836e56e4dc8191bbc1b86d3c84f0b6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- StorageChain — `app-6a75fe41f71c8191933f6478462422d4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- STORM Brains4Ai — `app-69e9f0e9d5cc81919a09c6a893c2884d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- StoryChief — `app-69451aea5b6c819181bfadcabc1a675a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Storydoc — `app-6a8297e1099c8191904137b0102a35bf@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Stratta — `app-6a958f23ec408191a845944d93e24925@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Structured — `app-69df87e6e6748191aca3ebded268f03b@openai-curated-remote`；v2.2.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Success Academy Careers — `app-6a5e657d56a48191a81597e6b0695cb9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sugra API — `sugra-api@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Sunate — `app-6a7c8752a3788191bf8727704e7dfa5b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sunsama — `app-69bb03d45bf48191b64f80acc33cad49@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Super Carl — `app-6a26e97eb2fc8191b15ee022314a29f3@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Superhuman Docs — `app-6a4c1c427c6c819196fc5e83835d5feb@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SuperMCP — `app-6a83795db1e48191be5a38ce59cd2c0b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SuperPrompter — `app-6a67234f23448191be9c4bc312600f4d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Support Ticket Validator — `app-6a52268982b081919d26887c12f67a2c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SurveyMonkey — `app-6a5f95d1580c819191b8c4201be3630f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sydium — `app-6a6878cb30988191a59fb5abfdb286a8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Symbol — `app-69ccd4e364008191a3904dc4e762fef7@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Synaply — `app-6a8dd66c04248191b4789008fa77db0a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- table — `app-6a5b7332e2bc8191bf1dc7cefb0e30b1@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Tako — `app-69fb789923988191a03797de71aa0cc2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Talamus Memory — `talamus-memory@openai-curated-remote`；v1.1.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Tally — `app-69d66f1e2abc8191b041e1dd10105a3e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Tallyfy Workflow Automation — `app-69f4b69414a8819189c3ddd446cfbb40@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Talonic — `app-6a2050b4a4288191a5773ec014900068@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Tap26 — `app-6a81a440d02c8191b6ea9d3d51fc7845@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Task ETA Tracker — `task-eta-tracker@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Task Plan AI — `taskplanner@openai-curated-remote`；v2.1.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Taskaid AI — `app-6a15c812a48c8191a0676030e4447bee@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TaskNotify — `app-6a54e4fb251081919c813b534af63ddf@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TasksBoard — `app-6a5ee36eff388191a1be7e377009e4bc@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TaskView — `app-6a980d96eca881919b3027aeba94a366@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TEAM 30 — AI Company OS — `app-6a70e840f45081918875db7570793590@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Tech With Tam — `app-6a666cb3f92c8191a7a36f4a1f61ae92@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Tela — `app-6a22ce5f60dc8191a56bf3f66890b1cf@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Teleprompter.com — `app-6a84511f5db88191906baf1ef2d977c7@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Templafy — `app-6a2ab750d2788191ba2f32a602fabe29@openai-curated-remote`；v1.4.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- Temponia — `app-6a0100e531548191b53db8ed0aec4946@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Tenet Careers — `app-6a7ae3e0851c8191aef2899e2de3586a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Tenzo AI MCP — `app-6a330848fe108191856054fc0c867954@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Testkube Skills — `testkube-skills@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- TextExpander — `app-6a7b8b9fd0b881918176d1a723ccfe14@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Textxt — `app-69f937e1b1348191a625b280777e4c6d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- the brand id — `app-69f7bbf8df888191bcdbb1369675484b@openai-curated-remote`；v3.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- The Business Engineer — `the-business-engineer@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- The LegalQuants Companion — `legalquants-companion@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Thriveworks Jobs — `app-6a79e491384c8191adf3a123faa3f223@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TidyGuardian — `tidyguardian@openai-curated-remote`；v2.0.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Tight Studio — `tight-studio@openai-curated-remote`；v0.2.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Timebook — `app-6a00269ef3bc8191b4238be56cffcbaa@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TimerTime — `app-6985bc6832e08191a84d52138b4716cd@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Timezone Buddy — `app-6a2adfdc7bc48191972e53f28dd04f69@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- timr — `app-6a83149af7a4819182bacb9834d67563@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- tldv — `app-69bca4c1b4f48191b616c7ab063eb17a@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- tochi-satei-kun — `tochi-satei-kun@openai-curated-remote`；v1.5.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- todo mate — `app-69c2c740824081919148e08a86fca182@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Todoist: To Do List & Calendar — `app-6943b73823548191a9f9216c6790c453@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- toflow.ai — `app-6a4b65affb0081918f6568db8aacb41f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Tolstoy Library — `app-6a073fe5399c8191846079475eae7de2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ToolMatch — `app-6a54e74781e48191aaf2688915a856d1@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TPNote Trip Planner — `tpnote-trip-planner@openai-curated-remote`；v1.2.9；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- TrackTogether — `app-6a5247f0cf6c8191849dd2e3fe0f5e2b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Trackunit IrisX — `app-69e1dfe13f3c8191aedf1ddb8d60f186@openai-curated-remote`；v5.0.5；auth=`ON_INSTALL`；visibility=`LISTED`
+- TracX Logis — `app-6a601eb637a081919a66a094e99d38d4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Traspion — `app-6a78ba71aebc8191b32c1120db0b16d4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Trellis — `trellis@openai-curated-remote`；v0.5.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Trello — `app-6a20b18a639081918c1b438f8381b27e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TRIGGERcmd — `app-694c84d39cb881918c6d181ae69e33fc@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Trilogy Health Services Jobs — `app-6a7c918c526c8191805eccb2305b2e50@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Trinity — `trinity-capture@openai-curated-remote`；v0.3.4；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Truffle Journal — `app-699eb35b0f808191b597c5171627de5d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- tugesto — `app-6a8c201d65fc8191bcedc714780fab1a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Tweek — `app-6a54e87a39f08191a2ae0a00582bd063@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TwinMind — `app-6a270c13971481919912d877b5b32fc6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Twistly AI Presentation Maker — `app-6a578a625b448191ac23be681cda949b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Unabyss — `app-6a11e118ab748191a479f91ce9e172ad@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- UNC Health Careers — `app-6a479350b34c81919872f39126f96485@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Unicycle — `unicycle@openai-curated-remote`；v0.1.0+codex.20260906230521；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- United Rentals — `united-rentals@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Unpack AI — `app-6954a5c3344c81918a3ea41182018d3a@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Upfluence — `app-6a315470ce608191b84918b58a3bbfb5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Upplai — `app-69619c97f3288191ad90f579d3fd6352@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Usage — `usage-checker@openai-curated-remote`；v0.3.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- UseMyContext.ai — `app-6a62cbc0ff488191890ba6370456e73e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Userbrain — `app-6a4648c1ac9c8191bcd3226a7215cbfa@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Userflow — `app-6a42b1a21e3c8191a436847ae17e527f@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- UserTold — `app-6a8759c2dba48191b391f3915cc0ee5f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- VaDa Genius — `app-6a403a26e8ac8191b2f29f7922d7909b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Vasara — `app-6a622afd72888191947664789b57069f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- VATES — `app-6a6060344af88191ad021ea9d7eb529d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- VaultSage — `app-6a163f33d9cc81918158459e63792cdc@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Vera — `vera@openai-curated-remote`；v0.1.258；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Vertical Bar Agent — `app-6a9b8a78c3b881919a1bffad07113bfb@openai-curated-remote`；v0.13.4；auth=`ON_INSTALL`；visibility=`LISTED`
+- VesselTwin — `app-6a75663fc39c81919f9034be362c5d4a@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Vibe AI — `app-6a2214c0c00081919df26e22cbff07c0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Visual Truth — `visual-truth@openai-curated-remote`；v1.3.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Visualping — `app-69497cc4f0e481919268b8b28ae6e790@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Voarq — `app-6a6f2eec69188191a9b1ad9618f6db81@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Vocci — `app-6a397893291481918adcefadf6d9ae1c@openai-curated-remote`；v2.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- VoiceCursor Dictionary — `app-6a828957773081918f27a9987cf74d63@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Voicenotes — `app-6a06dbad4000819193c82d0a81cc1e65@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- VΞ7·N4◇K9_R2✦M8§F6 — `qrs-amp-fv@openai-curated-remote`；v1.2.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Walla — `app-6a546b49885c819190fa2806412b2bf2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Wave AI Note Taker — `app-6a728ff9a378819195f095fdd162cc22@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Wazu — `app-697dc9c3886c8191891f7bf9fa5af80e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Weave — `app-6a592ef9f34c8191bd68809b9a3ff17b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Weavely Forms & Surveys — `app-69d8ee14eae48191995000e8c31ba648@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- WebMCP Enable — `webmcp-enable@openai-curated-remote`；v1.0.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Website Deploy Toolkit — `website-deploy-toolkit@openai-curated-remote`；v0.1.0+codex.20260909042744；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- WebsitePublisher — `app-69cf85d94d588191a19d7f1411ccc2ac@openai-curated-remote`；v2.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Weekloop — `app-6a6f9d6f64608191aee084e620ce2825@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Weft — `app-6a03afdf3120819195026f6a6a355a3a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Werify — `app-6a70acb6aae4819199d90bb175f2c227@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- WeTransfer — `app-6a607cd96ecc8191a496fcd98e6d42ce@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Whalesync — `app-6a8db5955114819183be4fea4322f628@openai-curated-remote`；v1.2.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Whimsical — `app-69c6561277188191a1beac515a4b2ea4@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Whisper Transcribe AI — `app-6a0c77810940819192a99b63e1c3561a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Whitespace Reentry — `whitespace-reentry@openai-curated-remote`；v0.2.3；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- wiserwork — `app-6a63606fdbe8819193bd9329ec048595@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Wispr Flow — `app-6a5ae9736be0819199d06d61ac171080@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Wistia — `app-69bbf84283c88191a617487b95f3a895@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- withPICA — `app-69e8b6ea372c8191b97e6821a75f4bc3@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Wolfee — `app-6a187f5bcacc819183df0b79957b8c0c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Wordy- Highlight+Annotate Text — `app-69a462cfa7c0819183ea57039fc99a10@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Workjournal — `app-6a0bd62edd488191a87e1232e514aad0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- WP Agent — `app-6a47b1df9be0819181a971e713e2d2b1@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- WPWriter — `app-69d57a067de88191a2dee16c9d78e18c@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Wrike — `app-69df5cd50c68819189d47543ff2279e1@openai-curated-remote`；v3.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Write Like Me — Voice Pattern — `write-like-me@openai-curated-remote`；v1.0.0-rc.7+codex.20260831154635；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Writer — `writer@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- WSH Risk Assessment — `wsh-risk-assessment@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- X4◇M8§Q7·V3_Z9∆K6 — `auto-submit-ojs@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- XMemo — `app-6a112deb1d4881919bde555b7c16b24b@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Xmind — `app-694bab6f53688191b99579d8cd4f2ae5@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- xPlant — `app-6a513571293481918fc78db6bf762ab4@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- xpost — `app-6aa28dd99818819199cd84335f8ba7b4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- xTiles — `app-6a3b8c2a7a508191b2e6059a77fdfcc0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Yaps Dictation — `yaps-dictation@openai-curated-remote`；v0.1.11；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Yaps Meeting Transcription — `yaps-meeting-transcription@openai-curated-remote`；v0.1.10；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Yaps Memory — `yaps-memory@openai-curated-remote`；v0.2.14；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Yaps Subtitle Generator — `yaps-srt-generator@openai-curated-remote`；v0.1.11；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Yaps Text to Speech — `yaps-text-to-speech@openai-curated-remote`；v0.1.11；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Yaps Transcription — `yaps-transcription@openai-curated-remote`；v0.1.11；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Yaps Video to Audio — `yaps-video-to-audio@openai-curated-remote`；v0.1.10；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- YouTube Conversation — `youtube-conversation@openai-curated-remote`；v0.2.18；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Z4◇K8∆V2·Q7_X9§N3 — `qrs-aap-td@openai-curated-remote`；v1.3.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Zeiko Agents — `app-6a7c4f7243c4819183375158ff94fbad@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Zentrik — `app-6a51ef5c6e648191b549bff1c57bfdd6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Zite — `app-6a0dfddea830819180d3eaf355793e42@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- 티에이치스터디 — `app-6a1c1dd908a4819184b43b373c0ccbb8@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- 한결 개인 도구함 — `hangy-personal-toolkit@openai-curated-remote`；v0.2.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- こころぐ — `app-6a572835d4648191b2f880de8ca67113@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- パスタ作ったお前 — `pasta-tsukutta-omae-ni@openai-curated-remote`；v0.4.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- 思考を整理する7段の階段 — `thinking-staircase@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- 滴答清单: To-Do List & Calendar — `app-6a87b30329908191837da812ccda47b6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- 立地診断 mini｜ROGNALIA — `rognalia-location-diagnosis-mini@openai-curated-remote`；v0.5.14；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- 補助金検索AI — `subsidy-search@openai-curated-remote`；v1.3.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- 重調クン — 重説調査支援 — `jucho-kun@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+
+#### 默认项未启用（1）
+
+- Task Tool — `task-tool@openai-curated-remote`；v0.1.2；auth=`ON_USE`；visibility=`LISTED`
+
+#### 管理员不可用（5）
+
+- Aha! — `app-6a75de1e29a081919a00e5aaa57568d6@openai-curated-remote`；v1.0.0-6b3927081bed；auth=`ON_INSTALL`；visibility=`LISTED`
+- Company Knowledge — `company-knowledge@openai-curated-remote`；v0.1.7；auth=`ON_USE`；visibility=`LISTED`
+- Glean — `app-6a29c565fdd4819194f27e26218cd95a@openai-curated-remote`；v1.0.0-6b3927081bed；auth=`ON_INSTALL`；visibility=`LISTED`
+- Synthflow — `app-6a8d61e3eb088191a6116aa249be72cd@openai-curated-remote`；v1.0.0-6b3927081bed；auth=`ON_INSTALL`；visibility=`LISTED`
+- YouTrack — `app-6a79a15442ac8191893c3593a38dadff@openai-curated-remote`；v1.0.1-6b3927081bed；auth=`ON_INSTALL`；visibility=`LISTED`
+
+### Communication
+
+#### 可用未安装（37）
+
+- AI Roleplay Chat Simulator — `app-69b184a609e881919dea5be720cd7933@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AT&T — `app-69cd81e0f90c8191812ac45be244d9ab@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Breakreach — `app-6a8aaf3384cc819180960e9c69f0b483@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Brevo — `app-6a8d9699480c8191b355912591c99178@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- EasyReply — `app-6a5df0fa4a808191ab4fce77f8c348dc@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- flow - AI Collaboration tool — `app-6a17e2e56b3c819185564b85173300f6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Fyxer — `fyxer@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Geekbot — `app-69d36228525881918696e45540ca153b@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- GigaMail — `gigamail@openai-curated-remote`；v0.3.3；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Gmail — `gmail@openai-curated-remote`；v0.1.10；auth=`ON_INSTALL`；visibility=`LISTED`
+- Hostinger Mail — `app-6a323a8a890c819190480c9044395170@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- House of Prayer by Melorna — `app-6a5f75b10fe0819194a3431f9ebb086d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Inkbox — `app-6a6bc49c188481918455b61154ce3963@openai-curated-remote`；v1.0.3；auth=`ON_INSTALL`；visibility=`LISTED`
+- Inline — `app-6a660963e7b481918e10c08dd1e0430f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Kepler — `app-69edd82715588191b446100d64d68e7d@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Klaxoon — `app-6a0ef77980ec8191bddba4b5c76c5436@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- LinkedIn Headline Rewriter — `app-6a54a248a92c81919dc9a4f2e808c48a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- LMGram — `app-6a34146ad96c81918708bb6d4e4e6bba@openai-curated-remote`；v1.0.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- Mailopoly Inbox — `app-6a2e4ae9228881919b13aeb3f87ca03e@openai-curated-remote`；v2.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- NoPressure — `app-6a844c160294819182f94c6f137ff780@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Orbismo — `app-6a3afee66ea481919b2a45ae6e623b3a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Outlook Email — `outlook-email@openai-curated-remote`；v0.1.8；auth=`ON_INSTALL`；visibility=`LISTED`
+- PlaybookUX — `app-6a5696cd39f88191bcc3822e110f292e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Publora — `app-6a7074e91c008191942479b885fb0d9b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Rhythm AI Personality Tuner — `app-6a5a888639c88191bdce50fdcf90c1b5@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- RingCentral Chat — `app-6a86209c4a088191bf0b16e16fd7db94@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- RingCentral Phone — `app-6a5163accce48191ab3fac53d63cb197@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Send Postcard — `app-6a313a923fc4819181da310cc03c4166@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Slack — `slack@openai-curated-remote`；v0.1.8；auth=`ON_INSTALL`；visibility=`LISTED`
+- Speko — `app-6a88aa7070e88191b5825453492c5cf5@openai-curated-remote`；v2.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Superhuman Mail — `superhuman@openai-curated-remote`；v2.3.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Teams — `teams@openai-curated-remote`；v0.1.9；auth=`ON_INSTALL`；visibility=`LISTED`
+- Textmagic — `app-6a6890cadc048191ba10ea8321a90e3d@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- TIM Brasil — `app-6a209ccc3df881919c7046091d790d8e@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Turnfeed — `app-69f121f489748191a86a5a4f1dbe27b2@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- UNIFIELD — `app-6a42a564c2988191b1f7bcbc14a1fdf9@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Zoom — `zoom@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+
+### Creativity
+
+#### 已安装并启用（9）
+
+- AI Voice Generator — `app-698f531bfb808191933a0dedad26a8c7@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Beautiful.ai — `app-69433d565fa8819193c333c261b7d8a2@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Creative Production — `creative-production@openai-curated-remote`；v0.1.25；auth=`ON_USE`；visibility=`LISTED`
+- invideo — `app-6943c531f50c8191b40bcd2ca978c780@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Kopi - Shopify Email Creator — `app-694a08558d688191b976152fe32311a9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Mobbin — `app-69fdb9081018819193707354f21b366e@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Product Design — `product-design@openai-curated-remote`；v0.1.55；auth=`ON_USE`；visibility=`LISTED`
+- Runway — `app-6a05e3b201788191be12b590b43e6ce3@openai-curated-remote`；v1.3.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Whiteboard by Athena AI — `app-6948cdcd2ad8819196c54ca89bab6cf9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+
+#### 可用未安装（171）
+
+- 01 Superdesign — `superdesign@openai-curated-remote`；v0.6.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- 123 Piano — `app-69b9470f766c8191bec961ec81a54b96@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- 12ui Design — `12ui-design@openai-curated-remote`；v0.2.65；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Adobe — `app-69312da8e4dc81919370cb86fd172b6c@openai-curated-remote`；v8.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Adobe Express — `app-699d522f170c81919c824678c7c03732@openai-curated-remote`；v6.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Aholo Lux3D — `aholo-lux3d@openai-curated-remote`；v0.1.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- AI Color Picker - Design Tool — `app-695d100ea2e881918c922c735a9784c8@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AI Graphic Design — `ai-graphic-design@openai-curated-remote`；v0.1.3；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- AI Humanizer — `app-69494bc0260481919dcbef67b7160608@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AI Icon Studio — `ai-icon-studio@openai-curated-remote`；v0.1.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- AI Music Maker — `app-6a568082e3048191989e69beac2e4a59@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AI Video Maker — `app-6a1f42809af88191ae3055304a69523a@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Air — `app-6a7201527fa48191af83141ef896370a@openai-curated-remote`；v0.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Alpix — `app-6a0dcc1413f88191ba2dd68c73cb841e@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Amazing Drawing — `app-69b3fa2f8680819187f5a6029f0b11fc@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Apixel — `app-6945133e20cc8191be09a0b3692ed5f3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Appllama — `app-6a8fef0864e88191b4eeb977b085f371@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Arrayco Crew Hub — `app-6a8fbca58d8c8191a311039816580420@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Astria — `astria@openai-curated-remote`；v1.5.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Autodesk Product Help — `app-6a2bbff65e5081919f78f51d2f79e3d7@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- B&A: Draw Sketches — `app-69b974da13c4819185aa6084db225d10@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- B&A: Sketch — `app-6a285e1ce2dc81918d964b54242c8255@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- B12 Website Generator — `app-694361dfee78819186aabf41a657510e@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- BioRender — `biorender@openai-curated-remote`；v2.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- BlitzReels — `app-6952ccb1c6a48191a9d2d07eedb46ad1@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Bloom — `app-6a7b6d9097748191a28ad0c8d6b25b3c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- BrandKit — `engineering-suite-brand-kit@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Canva — `canva@openai-curated-remote`；v15.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Change.org: Start a Petition — `app-6a20a8fd8acc819193b3864e24f7793d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ChatCut — `chatcut-desktop@openai-curated-remote`；v1.10.12；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Color Designer - Palette Maker — `app-696e890a45388191b24c4a36d2177201@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Content Lab — `app-6a8ebb85ec6481919ef3ac022ff48fc4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Conversational Narrative — `conversational-narrative@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Creative Claw — `app-6a2528e2c49c8191a8015ba5475f177e@openai-curated-remote`；v5.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Dazzly — `app-698d462b7cdc81919f262bb8c55f3483@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Deep Art AI — `app-6a764f4cfd008191b7fe46c6f581921b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Depositphotos — `app-69a1cf9421d081919ce806c97034e6b8@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Descript — `app-69f0dc45f6048191876c14c1016fe778@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Designer — `designer@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Designly — `designly@openai-curated-remote`；v4.4.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- DesignSystem — `engineering-suite-design-system@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- DevMotion — `app-6aa447d9c0a48191bf71b8ae5a573d39@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Dramatica — `app-6a8deeac5f748191be22cc2500ce771e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- DropTrack — `app-6a717dd3f15c819195cf3288aec0207f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Email Love — `email-love@openai-curated-remote`；v4.11.3；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Faces — `app-6a28acadcc2c81919bc0fd34b245d094@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- fal — `fal@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- FashionTrendAI — `app-6969334d50c081919de6597e024c2983@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Figma — `figma@openai-curated-remote`；v2.0.21；auth=`ON_INSTALL`；visibility=`LISTED`
+- Flatma — `app-694f3a712f688191a8a64cb5d8390e92@openai-curated-remote`；v2.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Flav.IA — Fotos de Imóveis — `flavia-fotos-imoveis@openai-curated-remote`；v0.3.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Flipbook - Publuu — `app-69f09e4602088191bb5322f4bec4b6e9@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Flipsnack — `app-6a04224b8cec81919f0c397fd7664c57@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Flixly — `app-6a810e6e217481918fa8634e8898d603@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Font Pairing: Design & Brands — `app-6a605ef150fc819190b151f4a38329d9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Gamma — `app-698a098735908191989f5788d7ee317e@openai-curated-remote`；v6.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Genspark AI Slides — `app-694d313cc67c8191804aee33eeb7dfec@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Glinded for Birthday Videos — `app-69fd9641d8f481919205e2a41e8bc658@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Glinded for Memorial Videos — `app-69a937558b8081918b8b5d01ae1572c1@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Gradient Maker - Linear Color — `app-6a610f58f8348191bf98761a288c1f03@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Grapes Studio — `app-69dd38930d64819196c02d0f9db061b5@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- HardenUI — `engineering-suite-harden-ui@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Hen Screenshots — `hen-screenshots@openai-curated-remote`；v0.2.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- HeyGen — `heygen@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Heywa — `app-6a0320f532b48191aa2a5d57ea995767@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Higgsfield — `app-6a3293e129088191abf0875820e839da@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Hook Layer — `app-6a563ea6fb7c819199eab25c995fd2c7@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Human Prose Editor — `human-prose-editor@openai-curated-remote`；v0.1.4；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- HyperFrames by HeyGen — `hyperframes@openai-curated-remote`；v0.1.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- Hypernatural — `app-6a723768ae0c81918d33f061486de9c6@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- HZplan — `app-6a23e2a3a95c819190fe9324aed7c0bc@openai-curated-remote`；v2.0.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- Idea Generator — `idea-generator@openai-curated-remote`；v1.0.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Image Generator — `image-generator@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- ImageToCode — `engineering-suite-image-to-code@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- ImagineArt — `app-6a97af93ebc88191961039f177688fa9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Impeccable — `impeccable@openai-curated-remote`；v4.3.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Incarn — `app-6a8afd5306748191882d0fcfa02a03b4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Infographic Artist — `app-6a695eda913881919ef52582023f0ca2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Insta Website Builder — `app-69fe1a6d07648191b4763a0c4a813594@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Instant Website — `app-694ae02d15d4819184a0dd83b23fffb7@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Instavar Remotion Templates — `app-6a6b1dfc6aa08191a2ea114f5560b7d3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Interior Company — `app-6a7ead58b7388191ae4d48a3d09018ce@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Jimdo — `app-69457f1c95f88191b86a51118646f8ce@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- kernelCAD — `app-6a2fcd20e8008191b0c688ca1bc7abb5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Kive — `app-6a5f329f776c819185906fea7ed52e9d@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Kling AI — `kling-ai-cli@openai-curated-remote`；v1.0.5；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Kolbo.AI — `app-6a7e9e61390881919b9a61916e84756c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Krea — `app-6a456b312b388191823141ebd1b0f461@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Krikey AI Animation — `app-6997f8d1d2b881918b3df37416e95c2b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Logo Generator — `logo-generator@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- LogoGenic Image Generator — `app-697248cb2b7c819185ed882ecee6b3ef@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Magnific — `app-6a1f227d5a848191ae3317c66947b440@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Make A Viz — `app-69463c3af6a48191aef5c21055cd32bf@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- MangaBoom — `app-694515f686a88191abd2f9c020d4bc06@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Martini — `app-6a1f03a5003481919a9dc301fed29ac4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Maze — `app-6a3a4dbd763081919117ce18a0a90093@openai-curated-remote`；v1.2.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Meshy — `meshy-openai-plugin@openai-curated-remote`；v0.4.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Midify — `app-69660db2b5148191915ac64053ab93ae@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Mirelo — `app-6a79d86a50308191b1232da432e63c9e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- MobileMockup — `engineering-suite-mobile-mockup@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Montage — `app-6a61e06bd2d08191ab2faa84dfd37b96@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Morphed — `app-6a78e5ad35508191b3ec2b72eac80aff@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Morphix — `app-6a60fb8e06048191b7bb1c7e88bbc0b4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- MotionDesign — `engineering-suite-motion-design@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- MyFonts — `app-697b4f3e714c8191a274be3ece643759@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- OEG AI Studio — `app-6a89aa0da4fc8191b88349c6913687a7@openai-curated-remote`；v0.3.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Open Design — `open-design@openai-curated-remote`；v0.5.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- OpenArt — `app-6a42dbbe74c081918a592a0aad65ca26@openai-curated-remote`；v1.2.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Orshot — `app-6a79affedd808191b69f2e62014b8235@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pablooo.club Benchmark library — `app-6a257dbabf308191b12c45cad8b33c0f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pexafy — `app-6a837089eb1c8191b29a0d126a54f770@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Photo9 — `app-69a9672828108191921bcc98f29ba3db@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Picsart — `app-6a18d4c190a0819186e6b129a09e931e@openai-curated-remote`；v2.0.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pixelixe — `app-69de42bea5608191a000f5b296b53668@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pixlie — `app-6a363d9805ac8191b0970c5104c8845a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PixVerse — `pixverse@openai-curated-remote`；v1.2.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Polish — `engineering-suite-polish@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Pollo AI — `app-6a851a2552d08191a3c1cbb2e04c49d5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PoolVisionIA — `app-6a3e551c05508191a16761178e5f3ada@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Poster Maker — `app-6a5f6cd1de288191a59184a231a6db7c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PostNitro — `app-6a673b3d27848191af9b47a6c7980351@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Presentations.AI — `app-6a0c45498a2081918ddff7597086fa59@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Press Print — `press-print@openai-curated-remote`；v2.0.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Printify — `app-69735ab95b788191831330f0f1859628@openai-curated-remote`；v5.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PrintTiler — `app-6a1313e18cf88191b042ce5f8fb01671@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Redesign — `engineering-suite-redesign@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Refero — `app-6a72258e6f18819183e5c4d8a56b78d9@openai-curated-remote`；v1.0.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- Remotion — `remotion@openai-curated-remote`；v1.0.7；auth=`ON_INSTALL`；visibility=`LISTED`
+- Screel — `app-6a6375f9e5288191b1f6ad81ba4253e3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sequel.io — `app-698ba2c7026481918f4964301badc655@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ShapeUI — `engineering-suite-shape-ui@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Shutterstock — `shutterstock@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Simple SoapCalc — `app-695ab324dd4c8191b76be9a4a233d3c8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SSHOW — `app-6a9a9af423b0819195523f55515febd0@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- StitchDesign — `engineering-suite-stitch-design@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Subdivide — `app-69458f632eb08191bae869ab77f1cb34@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Supericons — `app-6a1ac4817a6081919b271261c0c96277@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TalkGen — `app-694512e480fc819189f037dea53d26a4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Taste — `engineering-suite-taste@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- The Altiora Codex Oracle — `app-6a666bbee318819198aa3e17cf99e389@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- to3D — `app-6954f3d85c7881918ea8bc9cb482342b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Topview — `app-6a9fb9b1df58819183cf46812fc795df@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Tripo 3D — `tripo-3d@openai-curated-remote`；v0.2.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- UIAudit — `engineering-suite-ui-audit@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Unsplash — `app-6a58b60da8748191ae396fa9275c812a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- UX Pilot — `app-6972419c9f1c8191be56dadf73a9cbb7@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- UXCritique — `engineering-suite-ux-critique@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Uxia — `app-6a43db2d6e5881919880245922bbfa58@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- VEED Video Generator — `app-69445b148f08819187525b8c34b00175@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- VideoZero — `app-69764b4dee2081919eec8a58395a9c30@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Viewmax — `app-6a7196b289e081919f53f36a387d971a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Visla Video Maker — `app-69474d7e29408191ba6fd0af7001ac9c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- VisualSong — `app-6a56812802748191b94e94a3647e9192@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- VIXNODE — `app-69b4222b08148191a1473ac4c9170ad9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Vocuno — `app-6a86b5e7683c81918848cb55aaa3ed92@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- VoiceLabs — `app-6a7ae345f2dc8191bd52864d8358632a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Voicepanel — `app-69ec465134088191977792a5d4f50c8f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Vulca — `app-69f500f58fa8819180ade6416b6b86b0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- WalkMyPlan — Floor Plans in 3D — `app-6a5563300db881918aa0eff31d9a6679@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- WebMockup — `engineering-suite-web-mockup@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Wixel — `app-6a12aae311d8819191625c2e688b153f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- WonderWhy — `wonderwhy@openai-curated-remote`；v0.1.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Worldkeep — `worldkeep@openai-curated-remote`；v0.3.3；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Yaps Audio Cleaner — `yaps-audio-cleaner@openai-curated-remote`；v0.1.10；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Yaps Background Remover — `yaps-background-removal@openai-curated-remote`；v0.1.11；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Yaps Video Captions — `yaps-auto-captions@openai-curated-remote`；v0.1.11；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Yaps Video Clipping — `yaps-video-clipping@openai-curated-remote`；v0.1.5；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- YouCam (beta) — `app-6a4778774ff88191b1c87186d5269a99@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- 굿새김 Goodsaegim — `app-6a8c69d0604081918a66243afc724bfb@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ドールラインβ — `doll-line-beta@openai-curated-remote`；v0.1.3；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- 中文口播智能粗剪 — `mandarin-talking-head-rough-cut@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+
+### Education & Research
+
+#### 可用未安装（238）
+
+- A-Z Daily Word — `app-69bd3c483c008191beb1e4cc0ce87b24@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- A-Z Dictionary — `app-6960e92ebfa481918f4ccff0c8b219db@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AbS — `app-6a0c3e3a030c81918ad6f4c40bcfdc82@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Academic Writing Toolkit — `app-6a04f88a5fbc8191b8679c1ae31f2779@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Ace Flashcard Maker — `app-6944fba8fe988191b930017fbb118364@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Ace Knowledge Graph — `app-6944f7c806d0819195abf0177e5ff78a@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Ace Quiz Maker — `app-6948b604f2388191b8c2b99c44f583a1@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Açık Silivri Havadis — `app-6a236c381540819182bacc9779a31b97@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Acumen by Talarion — `app-6a0bcefe6dbc8191acf88ce22e2eef3a@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Admit Coach University Finder — `app-6a87ca840518819182839113624f3059@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ADTraining — `app-69fb7147ea6c8191aca92d8b25860946@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Agent Consent Patterns — `agent-consent-patterns@openai-curated-remote`；v0.1.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Agent Kunjani — `app-6a4f4f994e30819188b4a626f1f63fe4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Agentic Course Redesign — `agentic-course-redesign@openai-curated-remote`；v0.2.5；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Agora — `app-69cc8b7ce1c881919fdfef350241dd91@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AhaMotion — `app-6944ee6b0e388191874b78d9b0548944@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AI Voor Leerlingen — `app-6a8899de32e881918f2ebdabb55c98c2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AI4F Japanese Study — `app-6a51029e110081919e69d0f4200e9b49@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AL WAKEELO — `app-6a5599c512688191b3d5ac9900069b26@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AliXAi — `app-6a686d5a59cc819187cf336a68e8ad58@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- alphaXiv — `app-6a69834b831c8191a0281d6aca1722f0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Amass — `app-69fdb4eb74f08191a3deeac63eb3a0f6@openai-curated-remote`；v5.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Analytics Brain — `app-6a96bb69e4f881919427797cd98392b8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Any Fact Widget — `app-69986f3853a88191b04485ad9d95ddd1@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AnyLessonPlan for Teachers — `app-69de37c2a3d48191bd7a046bd9dd7ee8@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- API Lessons — `app-69b0872f174481918af53845782b80f4@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ApplyBoard — `app-698a66e4227c8191b75dd67742387dcf@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Arrowgram — `arrowgram@openai-curated-remote`；v0.1.0+codex.20260806033509；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Article Galaxy — `app-6a5009fb05248191bccf5611822d08f7@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Assessment Generator — `app-69625c96e1f08191a60ff1ac06800a31@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Audioscrape — `app-6a59f09745e481918959f434e0d6bee8@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Beast Academy - All Ten — `app-69a66c553c248191b2b2bc556373335b@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Bee Spelling — `app-69d642b6515c81918a1d61bf2467a088@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- BestColleges.com — `app-6970e5fa955c819195ad047fb9430ddd@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Bible — `app-69865a0b673c81919482f6da6fa1684b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Blossom — `app-6947ba7a05108191bfc8005e75e87d3a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Bodhaka Virtual Labs — `app-6a2179fe7c4081918732886bdebb8a15@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Boluda — `app-6a7da84b7d6481918bada583c31ecbab@openai-curated-remote`；v1.2.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Brisk Teaching — `app-6a3d73a6ddc08191890755103dbfd572@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CAIRO Medicines — `app-6a7b22d4be108191a7061610bc259841@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Chegg Study — `app-69ddd0bf3e408191b3c2372e20d6458c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Chessvia Openings — `app-694f251e7cf081918d5c87bc784f943e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Chymia — `app-69c1fea9df4c8191bac927f2c3f7d884@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Circular Frame Simulator — `trauma-frame-planner@openai-curated-remote`；v0.1.0+codex.20260909220255；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- CiteCheck — `app-6a56967af9c48191aa929457b25c85a4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ClassWise School & District — `app-6a8f5480712881918e27a32cb1590424@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Cody Reading — `app-6a3d5296dac08191940324e1c0a68767@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- College Vidya — `app-6a215e2f7fa481918c335bd517e4ca01@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Common Room — `common-room@openai-curated-remote`；v4.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Complete Military Benefits — `complete-veteran-benefits@openai-curated-remote`；v2.1.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Consensus — `app-6943e6f4a928819195962de16fb9ffe4@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Contact Center AI Association — `app-6a038587d00481918c689d63105c58a7@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CoreStepPrep — `app-6a1501c985a08191b98745ae356e2db4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Course Studio — `app-695e8966b1c88191b4c12531e765e476@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Coursera — `app-68e01e8c1c2081918b4567a0b959d3ff@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CourtListener — `app-6a393898430881918250b54d31c8799b@openai-curated-remote`；v1.2.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- curso.ai — `curso-ai@openai-curated-remote`；v1.0.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- DataCamp — `app-694554ff18b881919f022f6dc96dc038@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Dentovio Exam Sources — `app-6a98665d4cd8819190df181676ec6ac5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Der erste Notenpunkt — `der-erste-notenpunkt@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Descrybe Legal Engine — `app-6a3899f86a748191b0c9b26f4b258c70@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Dewey Data — `app-69d0077cd1348191bb7c07e36d522160@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Dhamma Data — `app-6a85f04f25f0819193884cc42c022b12@openai-curated-remote`；v1.1.3；auth=`ON_INSTALL`；visibility=`LISTED`
+- Digital Compass — `app-6a5a0b646b808191924d068d79d7c082@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Dow Jones Factiva — `dow-jones-factiva@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Drill — `app-69f4c33dd3508191b3d226bbb2a489ac@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Eastern Orthodox Theology — `orthodox-theology@openai-curated-remote`；v0.9.16；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Eclat Institute — `app-6a4782b79a488191a130116ec8a8abb3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- edifyedu.in — `app-6a33e7892fe08191a146887cab534973@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- EduInsights — `app-6a8647b15d3c81919aad77ef5a08855a@openai-curated-remote`；v0.2.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- EduRolia — `app-6a5f97ec8a108191a5b84d1bcb63e228@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Edvoy — `app-6a070b4634bc81918ff5c8b6b7522644@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- edX — `app-6984b93c082c8191bf63f5f8773fbc7a@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Elicit — `app-69fcf53d4d8481919b65501a96bbed02@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Elite Trainer Fight Coach — `elite-trainer-fight-coach@openai-curated-remote`；v0.1.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Emona — `app-69e15c91dd4c8191bfd99becfa4ddf5e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ETT — `app-694459b99d7c8191bc6f34723f01d0c3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Examen Civique — `app-6a58af0930e48191a46d4a082bbcc845@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Explain Video Generator — `app-69c50381a40081919232f5027201beef@openai-curated-remote`；v5.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Fastieshop Cinsel Sağlık — `fastieshop@openai-curated-remote`；v0.1.0+codex.20260901080453；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Fiveable for AP Students — `app-6a98be9cb08c819184453651a6e0188e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Flashcards Space — `app-698b6e07fd108191a836f403efe16b7a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- French Coach — `french-coach@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- getMindmap — `app-699d94f12000819184b98ad62c60f52d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Glossarize — `app-69a6d6057f70819194f507ebf4f7c0ca@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- GoVeda Patent — `app-69d32b5b29f88191acf54f9d48afc6e3@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- GovQuery — `app-698272fdaeb88191b2668d2e5890da9c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Havan Festival Planner — `havan-festival-planner@openai-curated-remote`；v0.1.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- How To Student — `app-6948a6ade0148191a5da87f9e4b6c3dd@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Inflearn — `app-6a60947c82c8819191097ba682d36c68@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- italki language learning — `app-6948af96247c81919904f9478c34334f@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Japanese Speaking Coach — `japanese-speaking-coach@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Kahoot! — `app-6992711879b48191b818f44be2767fbe@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Khan Academy — `app-69127e3e55288191a8b5c2b401fb732d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- KIKARET — `app-6a9ae2ddf0388191ba801428c863c295@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Kiuwo — `app-69fc8c4824e08191818deb670b641c61@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Kuliko AI — `app-6a2ccf5160588191b094b25f952ed9e8@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Language Coach: English — `app-69c523ee8a408191a783745e132400fe@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- LeapScholar — `app-6992cdddc1088191a47f65e9c68e099e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Learning Commons — `app-6a5eae3b83f88191b32c2a0ce89992a3@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Legal Data Hunter — `app-6a09fca2104c8191b160df27196228dd@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Life Analytics IAS — `app-6a27a3e721b08191a5c7ff63084a7a43@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Life in the UK Practice Tests — `app-6a93d20081dc8191929f8d1d2a851b12@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Life Science Research — `life-science-research@openai-curated-remote`；v1.0.3；auth=`ON_INSTALL`；visibility=`LISTED`
+- Life Sciences NGS Analysis — `ngs-analysis@openai-curated-remote`；v1.0.3；auth=`ON_INSTALL`；visibility=`LISTED`
+- Lingard — `app-6a33f7756a80819197fdf7782d69f8b8@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- LingoStar — `app-6a2c74568eb481918f40d5ab31c41fe8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Linked Word — `app-6a83b9972a208191af33dfc98d091c78@openai-curated-remote`；v1.0.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- Lucebra — `app-6a88003ba910819182942cf778180b52@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Lune — `app-69fb5c66e6608191a93f72d190c7bb86@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Lurna — `app-6a282d986ad08191be4c6e6b8ccf81b9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Lux AI — `app-6a7496f80f488191b987fa497abbfe72@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Maakrop — `app-6a69bfa20cd88191acaf7d9886d686fe@openai-curated-remote`；v1.12.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Mantic — `app-69f332f4b5888191837e7005f8816cb7@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Mathbox — `mathbox@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Medeloop Grants — `app-69c462f16acc819195ccb6d60a90abb5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- MedStats — `app-69fde1e3d8cc8191a7ab1cb3807d7f10@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- MentorCruise — `app-6a28f1ae232c819195f8a8faec6c255c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- MetaMetrics® Lexile Analyzer — `app-6a329b03b7fc8191bc8aa14d5d3354d6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Metronome: Music tempo+beat — `app-69986d8a54148191b61b53c4dc12e32d@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Midpage Legal Research — `midpage@openai-curated-remote`；v5.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- monPIF — `app-6a3474d16cc88191ad49d2b12b06c1bc@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- MSDS Chain — `app-6a1a6612e2b08191abe0fc3316f4e636@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Music Block — `app-6a63dd1f7c448191a9e50bc2a5956a86@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Mynawoo AI Language Tutor — `app-6a3096222fc88191a198ee631f044fe5@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- NoBrainner — `app-6a51c02688508191b35ee24ee59922cc@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Noteflix — `app-6a93020715548191b7d0ce88272ec572@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Nyambot — `app-6a6924c7bffc81918166d037b61ab06a@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- NYCU Library — `app-69659a1d99048191ac706d1ee132c3cd@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Nylon — `app-6a5eaf04e9e08191b1890908b62f01e8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Omphalis — `app-6a4e76d149ac8191ac16e25e21319c73@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Open Ephemeris — `app-6a9c2787bc48819197698e71b29ef7c2@openai-curated-remote`；v2.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- OpenAI Certified — `app-693022c8c0088191a7c7572aee832a0c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- OpenRegs: Regulatory Research — `app-6a6cf8d9a6888191aca749044c9f2807@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PaperDock — `app-6a6209a216b48191b731c56b2b0e772e@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Parenting Hub — `app-69efb4c23a1881918ff3fb17c09eaf24@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Parliament Connect — `app-6a88ed0e831c8191857f4239bb9be0db@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Particl Market Research — `particl-market-research@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Patent Connector — `app-69b3aaf82bb0819188b2fc5a2b69280e@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PE Prep Pro Engineering — `app-6a6b84df837c8191b56200a7f478eacc@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pencil Spaces — `app-69882957c72881918be2ef40215b14a2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pesquisa MirandasTech — `pesquisa-mirandastech@openai-curated-remote`；v1.0.14；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- PGA – Play Golf — `app-69a61dc1d37081918c02e28398d1c49e@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PhysioKeys — `app-6a48e26850fc8191bbf8a086a61601cb@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- PokeBot.ai Career Coach — `app-6a55920ce320819182ee40634e3a169d@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Powers Index — `app-6976d78ed2888191beaaf2524e0046fb@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Precise Special Functions — `app-6a4ba3bfbb2c8191b11030adf9bcefbe@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Premilume — `premilume@openai-curated-remote`；v0.1.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Premom Ovulation Calculator — `app-6a71858da92881919e89104e6aac23f5@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Preply Language Tutor Finder — `app-69443c60fa6481919e4ecf30e6b382f0@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Promova — `app-6a0c85864e54819184e0e45f036bccb5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ProSchool360 — `app-69ab1813f594819181800eb3affb7b79@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Protplex — `app-6a05de7314dc819181be899b114e2a48@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- QuizFlight — `app-69b479dd28188191b60241d6a4a534f2@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Quizlet — `app-694336f3c5088191bcdfe35bb532ad83@openai-curated-remote`；v4.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- QuizStage — `app-69fcae9e0fdc8191b7a161a2a3cfab1c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- quran.ai — `app-69aca72176f4819197186bc55da38fe0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Readwise — `readwise@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Recall — `app-6a5f7686ac2881918a220d4597494eb3@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Replio — `app-6a53d8f876808191ab508c8262a1d318@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Research — `engineering-suite-research@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Rexa — `app-6a59730793c4819195aa77349df227f2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- RubricMark Practice — `app-6a9fdc37ec5c819186e2d66862f27f63@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Scholar Gateway — `app-697376c845f08191a7a95a5f26924060@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Scholar Sidekick — `app-6a1cfe08d3a081919ed00f619418c457@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ScholarshipOwl — `app-6967b2a6062c819198a9020e96e78281@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Scientific Visuals & Tables — `scientific-visual-table-style@openai-curated-remote`；v2.2.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- SciSpace — `app-69439d715a7c8191aed9e2f6649e105f@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Scite — `scite@openai-curated-remote`；v2.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Self Plagiarism Checker — `app-6a043aa4adcc81919cdeeb4f9c02244a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SFT Brain — `app-6950fd31603881918fcfba3464b1ebf0@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sider Scholar — `app-6948b485f5bc8191adb4df13f369cec7@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SimpleFeed News & Video MCP — `app-6a42a8b1e4a0819199cdca5d881c423e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Skarim! — `app-69de57269b6c81919108bad7fb511772@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sketchy Medical — `app-6a8f56567d0c8191bdd5a68509c7465d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Skillsail — `app-6a5e473f608c81918cec408e518b340b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SkinKnowledgeBase — `app-6a236f34c44481918d60669a230ba895@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Spanish Law Research — `app-6a28575efda081919399a61690f483dd@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Special Education Law — `app-6a0737335ba081919e67a45e99c98463@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SRS (Spaced Repitation System) — `app-6a3ceda06a048191be7b3044f9b30d1b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Stock & ETF Research Panel — `stock-etf-panel-screener@openai-curated-remote`；v2.5.9；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- StraighterLine Degree Planner — `app-69b46f0a411081919279a6a2a842b988@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Strive PDF Generator — `app-6943659c75288191aaff11209f4e4fdd@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Studocu — `app-69b2c6b3ad4c8191abf6712a33280379@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- StudyArena — `app-6a8fd323aa6c8191ba835d7f6a76a770@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- StudyMe.ai — `app-695d7f8242a08191969581aab77d3c44@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Studyportals — `app-6a27a4ba98d48191862bca74909004fe@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Suplla — `app-6a693ba99aa88191b8ca2764e6ebb9cd@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TA Poltekkes by Quartlympus — `quartlympus-ta-poltekkes-yogyakarta@openai-curated-remote`；v1.0.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Tailo Lens — `app-69d50acf13ac819181dd55f69f1bd7ba@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Talents Kids — `app-69e7b8b1a66c8191a8aa34e6ba618ef3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TapWaterMap — `app-6a3b06c861bc8191ab6c15bbf83dae60@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Tarteel — `app-694ede64ff608191b4ae858c9f75f100@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Taxiger Doc — `app-6a7c277cb53c819189baa7186f13c3ba@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TaxMCP — `app-6a83c012f46c819184f612104c391c8a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Teach — `engineering-suite-teach@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- The Economist - Graphs — `app-69e83a987e188191841250d8b1e3cd0b@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- The Princeton Review — `app-69f24978a7a881918ad7451a3cb61ba3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Time Machine — `app-6a69e0f7515c819183407c244eae8f0a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Tranmere-Web — `app-69432d738bec8191846a18591433d1a3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Transkriptor — `app-695bd6eb834881918b4f94586de7e913@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Trendkia News — `app-6aa0a76daae48191a9eac1df482b806a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Trivana Study — Quiz My Notes — `app-6a616525e168819184dcc838cdc44f54@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- TriviaQuiz — `app-6a3d831799548191b741018490f151e0@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TTMNG Public — `app-6a7b71a411a081918b4f0919fcef3019@openai-curated-remote`；v1.1.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- TTXVN Nghị quyết 57 — `app-6a66b8380884819184ecd4c571c93445@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Udemy — `app-695fe602c18c8191ba4db9079e660925@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Unclass Lesson Builder — `unclass-lesson-builder@openai-curated-remote`；v0.0.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Uncountable (US) — `app-6a8c47613d5c81919424829ee2b74d56@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- UrbanPro Tutor Finder — `app-6a22ca6ec2608191bc47a4bbef0b30db@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Vitamarinaweb — `app-6a8453c8c2a081918cba8de3ee822d5b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Vitark — `app-6aa6b41727648191a996159da3af5e9e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Vocabden — `app-6a77304b6f9c819180a1c70a6e6b5875@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Vocabulary Trainer Shchebitka — `app-69d5bda8e2948191abfc240232fe1cac@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Vocaneo — `app-6a8eaa7ef3c88191802426a099189b84@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Wayground — `app-6992e030d5dc81919d25d4d355253749@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Wayroc Career Coach — `app-6a8bb34e5f5c81918949f4d68b6778e4@openai-curated-remote`；v0.2.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Wolfram — `app-69fe0bf66c8481919c513d799406436e@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- WordByWord – Learn Languages — `app-6a79b7fc48c881919850190697b92543@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- World Flag Map — `world-flag-map@openai-curated-remote`；v0.1.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Wortschatz — `app-699b2b0f611c81918a606c5207080b33@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Zotero — `zotero@openai-curated-remote`；v0.1.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- ZZAIM — `app-69d9044241208191b91a98fe5755b3c9@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- أرشيف الإسلام — `app-6a6b424fe8208191b541adecfae88653@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- 교보문고 — `app-6a83f294921481919050a1a03952072d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- 상식이 — `app-69abefb403248191a8f9a6a8d2a1604a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- エスキスクン — `esquisse-kun@openai-curated-remote`；v0.2.0-alpha.3；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- ちゃんべん ITパスポート試験 — `chanben-ip@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- ちゃんべん JDLA G検定 — `chanben-g@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- ちゃんべん プロフェッショナルデジタルスキル（システム） — `chanben-pds@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- ちゃんべん プロフェッショナルデジタルスキル（マネジメント） — `chanben-pdm@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- ちゃんべん 基本情報技術者試験 — `chanben-fe@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- ちゃんべん 応用情報技術者試験 — `chanben-ap@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- ちゃんべん 情報セキュリティマネジメント試験 — `chanben-sg@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- ちゃんべん 情報処理安全確保支援士試験 — `chanben-sc@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- 作文批改助理 — `essay-grading-assistant@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- 受験王 — `app-6a09b4723c048191855d2080026dbc75@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- 小テストジェネレーター — `app-6a292802fb6c81918da7450713c607d2@openai-curated-remote`；v1.0.2；auth=`ON_INSTALL`；visibility=`LISTED`
+
+### Scientific Research
+
+#### 可用未安装（19）
+
+- Adaptyv Bio — `adaptyv-bio@openai-curated-remote`；v0.0.4；auth=`ON_INSTALL`；visibility=`LISTED`
+- Biohub ESM — `biohub-esm@openai-curated-remote`；v0.2.4；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Biological Sequence & Alignment Viewer — `sequence-viewer@openai-curated-remote`；v0.1.43；auth=`ON_INSTALL`；visibility=`LISTED`
+- Boltz — `boltz-api-cli@openai-curated-remote`；v0.1.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Genomic Intelligence — `app-6a73c480231c819181d7440a0e1499c9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Inductive Bio — `app-6a5f875215108191ae5d449352363219@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Life Sciences Databases — `life-sciences-databases@openai-curated-remote`；v0.1.5；auth=`ON_INSTALL`；visibility=`LISTED`
+- Life Sciences Literature — `life-sciences-literature@openai-curated-remote`；v0.1.5；auth=`ON_INSTALL`；visibility=`LISTED`
+- Molecular Structure Viewer — `structure-viewer@openai-curated-remote`；v0.1.80；auth=`ON_INSTALL`；visibility=`LISTED`
+- NGS Analysis Workbench — `ngs-analysis-workbench@openai-curated-remote`；v0.2.16；auth=`ON_INSTALL`；visibility=`LISTED`
+- NVIDIA BioNeMo Agent Toolkit — `bionemo-agent-toolkit@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Pendar — `app-6a8399a0bccc819185d57048383c915c@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Proto — `app-6a8a0cf734e48191aec4c958de2d145c@openai-curated-remote`；v0.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Rosalind Workbench — `rosalind@openai-curated-remote`；v0.2.5-research-preview；auth=`ON_INSTALL`；visibility=`LISTED`
+- Rowan — `app-6a88631af75081918917d89fb00269ad@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Seq2Music — `seq2music@openai-curated-remote`；v0.3.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Slide Viewer — `slide-viewer@openai-curated-remote`；v0.1.56；auth=`ON_INSTALL`；visibility=`LISTED`
+- Tamarind Bio — `app-6a5fc156fad88191a3977b60131d7391@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Undermind — `app-6a60df60877081919ad4a8109d27535d@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+
+### Healthcare
+
+#### 可用未安装（84）
+
+- Achieve Harmony — `app-6960fb1045f48191926992518dc560a8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AI Endurance — `app-69456fbb59d081918bcb148a12380f92@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Aiva — `app-6a3097d4ef6881919c3feed48105006f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- All My Affirmations — `app-69986d07e1ac81918bde49ce8f369bc4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Alma: Nutrition Coach — `app-6a5147955d948191be10fbe2c5b78581@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- amp — `app-6947b501f61881918a5efc39d66e73fa@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Anxiety Reset — `anima-felix-agent-skills@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Bathhouse — `app-6a1f2e54bcb08191969a943d593b5861@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Bella Noor Skin Concierge — `app-69f7a6cbc8948191bb18606d6f627d69@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- BODi — `app-6973d9d2e15c81919ed38814903e0ebc@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Breethe Meditations Made 4 You — `app-694472f7a6a8819195b99aa54a5f65d0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- BurnFat – Calorie Tracker — `app-6a5f8aa139f88191afa476c7ac305b82@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Cal Plus — `app-6a821a02f1848191acb4db6f1e61166f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Caliber — `app-6a05e8f22d408191b13ba3897157f6df@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Calio — `app-6a54f48500048191962a1b2501712ed0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Calorie Tracker — `app-69b5c48a72348191b3ad5abf6ec5dbfb@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Calorie Tracker Guide — `app-69d5b483b1648191b898e649c63120d5@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CalorieCam — `app-69c320d803048191bc2682ea9ff3e5fa@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ChefPlan — `app-69cfe3b2551881918bb24c23e12e50de@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- COROS — `app-6a0694cbb2608191bbefb74ba810ab68@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Dr Nutrition — `app-6a719296b0488191a65d22da3c60908e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- DREAMHALL — `app-6a65fc65294c8191b306618292a86166@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- DrugBank — `app-69de842128008191a89b8568406633d9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Eixo Run — `app-6a65504e33f081918690b272244b74d8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Endorphins Running — `app-69948e6d48048191a6502a2aa0970c60@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Face Yoga — `app-694486450ee48191947982ba68fbe34f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- FitAI Pro — `app-6a014275060c81919efb76bf2c381fbc@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Fitbod — `app-695c64b1d0f08191a1b440a5329b8b95@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Fitness AI Connector — `app-69beacb8780c81919104bb111b56346b@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Fitness Ledger — `fitness-ledger@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Flow State — `app-69fba9b0478081919b350556a92f0f77@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- freddy — `app-6a322b52a82c8191b7fb653f9e9f7891@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Function Health — `app-6949b36d7c008191b61e56d4ada8cff2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Habitify — `app-6943bb30f9248191b2c1a32eb46c3721@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Health Memory — `app-69d3f4bb7ef88191acb066d848c527af@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Healthcare Public Data — `healthcare-public-data@openai-curated-remote`；v0.1.4；auth=`ON_USE`；visibility=`LISTED`
+- INCREMNT Training — `app-6a76ca9c0ee081918d96cbe17fbc2014@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- InnoSupps — `app-69f4f17f56948191900667c6f298a59d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Insight Timer — `app-6985455f9ad48191954c37eddafc782d@openai-curated-remote`；v5.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- instingo - Schritte Challenge — `app-6a2eafd2d4bc8191abac485e43831411@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Jinkō — `jinko@openai-curated-remote`；v1.8.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Joules — `app-6a1f143cbbec81918a4a819eb9c40c7e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Kenso — `app-6a21bc0112fc81918e00d38e54612084@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Kynra Fitness — `app-6a7ce5662dac8191a8762540e6ba9c61@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- LiftTrack — `app-6999ccabf45481919788bd190c6be537@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Mental Health Tools — `app-695d45a38c2081918167924b897f7e13@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Miracle Of Mind — `app-69ccfda778f8819191c92dcb0c1dd879@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Motra — `app-69c0f4fb93188191bd6bbbde9559dbe2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- MyFitnessPal — `app-6945d9d84c5c8191a28343ae9d7b6e8b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Myo — `app-6a1dd633cd4881918a235601689f8048@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- NutriSave — `app-6a759567dbbc8191b64358deb145619a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- NyquistAI — `app-6944a6ce46408191b38807bc5444b5be@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- OathMCP — `app-6a5c8a96e3d481919d103242b5bed062@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PaceKeeper AI — `app-6a74879adef48191b026c7e5dd666694@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pacing: Run Coach & Tracker — `app-6a1c40469b288191949dd4cbd593062f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PAWFECT | PUPPY YOGA — `app-69a411a8b32c81919a745365382dcbb2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pearl Pet Care — `app-6a05da76baa881918eb0e2e896dfd859@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Peloton — `app-68f1abff1b688191b9309a31c9b4a713@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pregnancy Progress — `app-6967cd60dfb881918c8632682eb53f09@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Propolis Health — `app-6952b7a6833c819181bdf6c0283108a7@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Purely Snacks — `app-6a11013996a4819183acd7147f86f8a4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Reframe: Drink Less Alcohol — `app-6967c9139bd88191b04253108974aba7@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Rhizome AI — `app-6a63bad25528819187bf1eeabd8a9af3@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- rit.run — `app-6a23ca3985e881918799f80cd2eb574e@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SaveHealth — `app-6965800c6e4c8191bdd03530926713cb@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Selah - Bible stories — `app-694e2f3a73d08191bdbb12dcd8e6c3e3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sina Connect — `app-6a7489610a088191a832c0727166323c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sleep Cycle — `app-6947bfc48dc8819191a8f348b82f7c32@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SmartSpectra — `app-6a712c7cfafc819197f92ee860afe566@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SnapCal — `app-6a1a6a74469c8191abce3a53a4a08c85@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sphere Calorie Tracker — `app-6a931ff2fcec8191998b63987d3baa27@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- StrengthCode — `app-6a1da3a293708191bf050c94add006a2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Stress Platform: Health Coach — `app-6a7f2b964c808191a468209c1453de1c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sweat & Tonic — `app-6a5519d3f9c88191997869b615b79d51@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- trainedby.ai — `app-69528c304ff08191865579052e70b158@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Trainerrr — `app-6a356725f034819186580eaee90be08d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Trash Panda - Food Scanner — `app-69b0551eb940819199ea76d4d4c06ad9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Tredict — `app-69aef5b699a0819184512d57743fc1cd@openai-curated-remote`；v1.0.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- Turkey Dental Treatment Prices — `app-6a7d1ad4de2481919d1fffb74bec9ff6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Turquoise — `app-6a85e860ac5c819192efbc8027e72968@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Vital Care Finder — `app-6a58364e0e20819181ce0dfa0afdea59@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- WeightWatchers — `app-6949ba630ea48191921842354bcf9b97@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- WeightWise — `app-694c425bfd788191ad1cc96bc6dc6dc6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Zumba — `app-6957f7b0146081919810c8f1fbbccf45@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+
+### Finance
+
+#### 可用未安装（385）
+
+- A-Max Auto Insurance — `app-69f397d30af48191a71f55dd6f41c491@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Aave — `app-6a905251aa44819182f1ec1e20832fd7@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ACE Money Transfer — `app-6a02e1e7dbf0819191b4b5e6305b7f03@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Addy AI — `app-696e8996fa2c81919e4f3872db87ae24@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Advance America — `app-69fb9aa3609c8191a7c10dfbb326119c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Affirm — `app-69f242ee8b908191ac978c0a2d21d798@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AgentCollect — `app-6a3400e6f6548191896791fc84c02b85@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AI Expense — `app-6a79580dc72c8191afc38cc661e91939@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Aiera — `aiera@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AIR Credit Intelligence — `app-6a15bf1c9e248191be30f65edf64f055@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- airpay — `app-6a0d7e6523848191aa2a5f9e69dec22a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AIS Insurance — `app-69a89d78fe44819190231f1c1fca668d@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AIXBT — `app-6a795711634c8191a336122cefb8a6a1@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Akaunting — `app-6990fc7f07cc8191989cb4df81967487@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Albsig — `app-69ee6d8d45ac81919d5666c8295e1bb5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Aleph — `app-69f4fd8526f08191a7f0817e44267bb8@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Allianz Direct España — `app-69987578d8a48191b241aa0eb1ba1a03@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Allowance — `app-6a56632eb5ac8191b9edcea57e3494e9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Alpaca — `alpaca@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Alpha Vantage — `app-6a5a6774ddc08191a0750a0dc4b10b97@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ALPHAPORT.AI — `app-6a728ad96b048191aeb96b3cfa0dd8c4@openai-curated-remote`；v1.2.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AlphaStocks — `app-69bac901b6208191a1127687846b56d5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ALPS Insurance — `app-69fced09915c8191a27ef57328938fec@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AmazingPensions — `app-699871e565848191aef981ac63c61e8f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Ambak Loan Offers — `app-6a7ad995d09c81919b2aef63ce1a66e9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Amok — `app-6a5d0f08a1448191bacc5f7317a844ab@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Análise de Ações Listadas — `analise-acoes-listadas@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Antevo Executive Brief — `app-6a989bd098e88191a192cc83b62f186f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Antom Reconciliation Expert — `antom-reconciliation-expert@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Any Exchange Rate — `app-695d37e65d748191b0d6015f1d2307fe@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AnyMortgageCalculator — `app-6961130ae90c8191abc1cefc47b0df07@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Assurance Emprunteur Lemoine — `app-6a32cb34eaf481918c552e3f9de96526@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Assurance Temporaire — `app-6a35d884ad60819198d8835aaa21be5e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Atominvest — `app-6a3570d487c081919896815acfdb7e23@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AuctionScout — `app-6a39e774da0c8191b3f9e315c6cc997c@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Autoinsurance.net — `app-699624d1046481919173f82ff95b2606@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AutoIQ — `app-69c985207afc8191aff0489b7c70e7eb@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Avalara — `avalara@openai-curated-remote`；v0.3.0；auth=`ON_USE`；visibility=`LISTED`
+- Axiom — `app-6a3405e0fac48191bbb3ac36e07a79e8@openai-curated-remote`；v1.0.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- B2B.nu — `app-6a78805811a4819183bf039fd4415524@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Bajaj Broking — `app-6a2909b0b3bc8191a6489b1954d40492@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Bank Statement Conversion — `app-6a6d41baef6c819196399e30f53823f4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Bankrate — `app-69a730a1c4448191ac0bb23d5aa9ee3f@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Belgian Annual Accounts — `app-6a84a2b67b2c81918fa5a978f052d64a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- BestMoney - Car Insurance — `app-69ee0db9dbac8191ac4f6171a2f4c074@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Bigdata.com — `app-69491eceef3c8191beb70788b7840429@openai-curated-remote`；v9.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Bill Splitter — `app-69a6edb714988191b6394fb3d7d54d86@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Billabex — `app-69958093d50c81919718be4f7ebdf606@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Binance — `binance@openai-curated-remote`；v5.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- BizCover AU — `app-69956675f2848191b08e0400f2695572@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Boleron AI Insurance Broker — `app-695b7fea1bc0819187e9734097e56e4f@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Borderless Budget — `app-6a385d628c2881919fbed06fe6e54850@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Bound MCP — `app-6a4e5f0e4a7c8191a40e7b00ea6e745e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Brex — `brex@openai-curated-remote`；v5.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Bull AI — `app-6a7762af20c881919eadbba72de11a09@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Buy Or Rent Simulator — `app-696f6caca3308191824558577481f2df@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Bybit — `app-6a71afcb8c6081919e422e5ce3fac612@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CA Property Tax Appeal Guide — `california-property-tax-appeal-guide@openai-curated-remote`；v0.4.0+codex.20260913；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Cactus: Real Estate Analysis — `app-6a7a303574f481918799e6b6aef2c5d2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Calculadora de Combustível — `app-6a510ec2e83c8191a9b6239582c7a4e0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CapitalDart — `app-6a6fcf5f50d081919631591e407b30c0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Capycash — `app-69c42aca94508191acc614edf2e0efe8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Cardwell: Credit Card Picker — `app-6a8bf112e4ac8191b712aab274d63811@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Cashback Card — `cashback-card-finder@openai-curated-remote`；v2.0.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Cashfree — `app-6a322bc8a6a48191a99da9a974e3df0d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CB Insights — `cb-insights@openai-curated-remote`；v6.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Chargebee (AU Region) — `app-6a79679963f4819194cf48da00997afa@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Chargebee (EU Region) — `app-6a66f31612ac81919762182cecd384c8@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Chargebee (US Region) — `app-6a6a2ba382208191b163e604659adaa2@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Chronograph GP — `app-6a1a374657a88191bc1e22f3e9862dc6@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Chronograph LP — `chronograph@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Clarity AI — `app-6a3268a565708191a510772ab46b09f4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ClarityTrack — `app-6a5724539da88191b44e1b31ac03623c@openai-curated-remote`；v5.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Clear Energy Facts — `app-6a62547fbab48191a24ca223078022ad@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Clear Street — `app-6a75fc9c27e48191bd6732baef9ff19d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ClearCash — `app-69fb41d2f5a0819193f9525570ef9617@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CloFin — `app-69fb927dc96c8191be5624487ed3c40f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Co-Invest — `app-6a20e26c6ab8819191519e2811e03522@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Co-Invest — `app-69eab26946c4819197dbba5a883232ac@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CoinGecko — `app-6a4f02d735388191959c8328877e0bbd@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CoinMarketCap — `app-6a172fe86f5481919f73cbc3bc3ad5bb@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CredCore - Tusk Liquid — `app-6a54e5d1fbe881919eddaddb1b77f2e6@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CryptoAudit — `app-69b16de19fd08191b4f6d53aff130970@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Cryptoworth — `app-6a050885bc648191a907c24ab91f8f24@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Cube — `cube@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- D&B Finance Analytics — `dnb-finance-analytics@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- D&B Risk Analytics — `app-6a340850cfb88191af4a91da1f19e32a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Dakota Marketplace — `app-69f455c8331881918fc3ad7922042082@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Dakota Platform — `app-69499c05441c8191bb997b5e9999e1bf@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Daloopa — `daloopa@openai-curated-remote`；v6.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Datarails FinanceOS — `app-69a68ed9c74c8191945c08fc0d9ace1f@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- DayTrading.Monster — `codex-market-skills@openai-curated-remote`；v0.1.6；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Deal Analyzer MCP — `app-69e42b0197908191a3411a4f5e8ecf6c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Digits — `app-69cb30d03fe48191b9708242870b5fff@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Dospay — `app-6a059cdc47fc8191a19489ca03edb694@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Double — `app-69d5272920808191b932805b78a68f3e@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Dr. Klein — `app-6a84227d2edc8191826953ecfcc4a742@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Drivetrain — `app-6a281c94af08819187b85a0f47abdddb@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Easy Cardz NBA Scout — `easy-cardz-nba-scout@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Economic Mind — `app-6a391fdcb738819193cd1154c602a926@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Ekohesap — `app-6a26b177cf2481919a101a3f6f01e8f8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Elecz - Electricity Prices — `app-6a24c971acc48191bb99f2a694d24fbf@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Elevate Invoices — `app-69614a5706bc8191affb979e798f67f0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ElevenFlo — `app-6a27946962bc819180664633b81cc507@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Embat — `app-6a6b2569fa948191bcf8ca95a451d351@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- EMPLOYERS — `app-69cac724ac1c81918bf5022967236120@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Energy Ogre — `app-6a698fadfdfc819198e6babd8b50ab0e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Era Context — `app-6a1e0440ecc081918f60d334729eb03c@openai-curated-remote`；v1.6.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Ethos — `app-69d640fa388c8191bf830795f12a0fa9@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Euroland App — `app-6973331cf07c8191990ca9fa4ce087aa@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Europea Seguros — `app-6a15be4e0e2481918fff2ee6d789548f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- EverQuote — `app-69b84697819c81918517f1a2f3c32cbd@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ExpenseBot — `app-69fca56e8244819185cb4a9c2462def9@openai-curated-remote`；v2.0.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- Expensify — `app-6a56a498be548191bdf3743878810456@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Experian Credit Cards — `app-6a3ec13d21888191b63cb20a00b0dc8d@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Experian Loans — `app-69fcd1770c5c819187a9520b31444a17@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Express Legal Funding — `app-6a5e1f9fd51c8191998561768063d8fa@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Exum: ExoScope Crypto — `app-6a295c69d174819189b5c365e941a2ee@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Facile.it Energia — `app-69fcc1c31b2081919069e1f5f6f7166d@openai-curated-remote`；v8.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- FactorWeave — `app-6a1501a1225881918761db6d41a48637@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- FactSet AI-Ready Data — `factset@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- facturillo — `app-6a4dad07a708819191c3aeef2d73622f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Fahali — `app-6a41090b0e948191928c2efb7491897c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Fakturoid — `app-69e8c63310208191ae7986e2d457bd7e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Finances — `finances@openai-curated-remote`；v0.1.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Financial Datasets — `app-69cacd9394a88191ba6564e1bb0430fa@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Financial Summarizer Pro — `app-69ddce2022b48191a4e544612c25fa8b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- FinancialFilings — `app-6a310f6f81e08191b27429735ce3060c@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- FinAnts Financial Coach — `finants-financial-coach-plugin@openai-curated-remote`；v1.1.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Findash — `app-69a0be31dd408191ab78c4e80d802791@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- FindBroadband — `app-6a903582749c81918a70aeef2acfadbd@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Finhay — `app-6a46090f77a081918284e319f625069f@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Finmagine — `app-6a70cb2c5efc8191af8b43c5a4922603@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Finom — `app-6a96846e8814819189ddb980b090aa20@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- FinOpps — `app-6a220e28603c81919d78c8d7e8cb8b6a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- FinPilot — `app-6a9da59270e481918ef6de583b10b8ed@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- FinRank Shiver — `app-6a283f1466a08191aadfcef9a7ee7822@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Fintoc — `app-6a188ecb09708191a9f2222212ba715b@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Fiscal.ai — `fiscal-ai@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Fitch Solutions — `app-6a63adc4b1cc81919da70e038220f5eb@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- FMP — `app-69aa0adb8df081918832f2a84cb57adf@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Fold — `app-6a2ce1e1b18c819187e57ca9b4fdcaa9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ForInvest — `app-69eb5ba662bc8191bce093ca30ede438@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Found — `app-69f960187fa08191ba2d6468bd3227df@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Freeway Insurance — `app-6a5a50e58ba081919f4570cfaa7efccd@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Fugle-Stock — `app-698627f2a4208191a693e8c5d82959dc@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Further — `app-6a70c79464c881919d350bce52de05b7@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- FX Hedge — `app-6a93ecdaa1b481919cdedd0f40f67961@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Gainium — `app-6a337feea93881918126d268f9360fc7@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- GEXLOG Market Briefings — `app-6a92f0e4b59481919e4623c62221f5ff@openai-curated-remote`；v0.1.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- GlobalSource Partners — `app-6a735638f32c81919af58d79a30024e5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- GoCardless — `app-6a7b4c3982d081918af606c106c7ce2e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Granatum Financeiro — `app-6a32a7da351c81919db830cd602abcf5@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Granite Finance — `app-6a0a78463bb88191a9dce6e92111b194@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- GrantLink — `app-6a5d477a20348191872fba60ae871471@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- GREI — `app-69fdbf889bac8191820d1c0bff618013@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- GrowPanel — `app-6a73566fc6a48191b2fc45a03e6dd822@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Guidepoint — `app-69f238d1100881919540901c91e1feed@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- H&R Block — `app-69bbf93855ec8191adf6331e8b0a2aa8@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Harmonic — `app-69764a97ab2081918a6cbc694d877410@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- HealthMoney — `app-69b95433e68c8191beacccc2348ca0ef@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- HelpDol — `app-6a2b0a7c83208191ac471f0abf642f0e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Hey-Traders! Quant Trading — `heytraders-codex@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- HourProof — `app-6a6aca6d7a308191997f80eb52d586f9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Hypawave — `hypawave@openai-curated-remote`；v0.4.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Hyperline — `app-6a1da415f0908191b74b5b89f9546b4f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- IFG — `app-6a3ed75340f481918077b38ed53f59d8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- In Practise — `app-6a5fe4f8dc9881919a2a3083453ade58@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Inkle — `app-6a02b48d1de881918c31e6339cba0db6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- InsurConnect — `app-6a45356288848191b37d050335cd839d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Insurify — `app-69441fe77d38819181f40cefed4e603b@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Interactive Brokers (IBKR) — `app-69bc11db874881918718abaca20b68ce@openai-curated-remote`；v5.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Intuit Credit Karma — `app-693c93e061088191a1bfa08b0cc7a983@openai-curated-remote`；v6.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Intuit QuickBooks — `quickbooks@openai-curated-remote`；v6.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Intuit TurboTax — `app-6934b1283fd081918a090654469aaf0e@openai-curated-remote`；v5.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Investment Banking — `investment-banking@openai-curated-remote`；v0.1.29；auth=`ON_USE`；visibility=`LISTED`
+- InvestmentIQ — `app-69d0102fb7e88191a96ca4811f80327d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Investra — `app-69f30f8bfa6881919a553653ec86f9cd@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- IOL Invertironline — `app-6a207f00eed0819181227b2ea257ff0b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Irish Tax Hub — `app-6a8930848280819191e64b9edb841d41@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- italian-investor — `italian-investor@openai-curated-remote`；v0.5.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Itau Beneficios — `app-6a67c80860bc819190da0c261ccf33cc@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Jaz Accounting — `app-6a28b9cc16948191a008db1db0a56533@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Juspay Genius — `app-69cfabcbfe288191a30ae2015ab31ef3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- KeyBid Puls — `keybid-puls@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Kick — `app-6a3c003dd068819180296a55ee4b576f@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Klardaten DATEV-Connector — `app-6a3a611198a08191a97463e7a84c762b@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Kova — `app-6a24c5960aac81919da9dd774c404f90@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Kraken — `app-695f55cf2ca081918403123dcf8b4026@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Kredit — `app-6962131222a8819195dca0051e22ff9c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Kubera — `app-699835ec8b9c8191b2c6cda1f78076ee@openai-curated-remote`；v2.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Laabam.One — `app-6a8e4922a09081918d4d9252b841228c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Lassie — `app-6a34e478dc388191a81772d12ef02776@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Learn to invest with AJ Bell — `app-69c4e98b7ddc8191a18327e0e7297680@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- LedgerLens — `app-69e675d1cd788191ae1bfa94e44dc7c1@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Ledgy — `app-6a037e4f480081919938b01d5943dec4@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- LendingTree — `app-6a4ec37a31548191aa48a52c5bf81378@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Leocare — `app-6a2122460be48191be9ec5efae8ff69a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Lev — `app-69f1045fd7f881918fbbf039156fc4b4@openai-curated-remote`；v5.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Lexfi — `app-6a82749917308191990c61d286c3b429@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Liberty Mutual — `app-69fc63b089348191beee6f7ba8a732b1@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Lightsplit — `app-6a7ec3b6436c819191db0b641cf721f6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- LONA Trading Assistant — `app-694336b0c0948191a4ad234f9942885b@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Longbridge — `app-6a2baf2fad748191812393c3e00308ef@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- LSEG — `lseg@openai-curated-remote`；v8.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- LunarCrush — `app-6a7b45e046cc81919960c0167e3a0e07@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Mamble Calculators — `app-6a133231cea481918ab2a2e17045f4ec@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Mansa African Markets — `app-69cd59d0d2808191a6b0a9d7632dea67@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Mashvisor — `app-6951161601308191a04fe4c3fa871b0b@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Massive — `app-6a4d14f6bfa48191a49bc4f42980ae38@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Mckenzie Adams Credit Repair — `app-6a023403678c81918aad1e4645687b07@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Mckenzie Adams Debt Relief — `app-6a0371c3b9b48191bea57437f57b7086@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- MedPrice AI — `app-6a4d477c3fe0819182f242110de5ff14@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Menz Finance — `app-6a9343158e5881918928f6204efe902f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Mercury — `app-6a17ae803744819187a3079d37479dae@openai-curated-remote`；v2.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Meshed Cover — `app-698ce69e6d6c8191bcfac9ad18f59a27@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- MetricDuck — `app-6a283782f9d48191a3422b95827b227b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Modrek — `app-6a4cbb67c0c88191bed29e56834c4266@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Monito — `app-695bd9bdd1208191a778cfd5d3817319@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Moody’s — `moody-s@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Moody's Credit MCP — `app-6a215179debc8191a28dd0f3723c0646@openai-curated-remote`；v3.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Moody's Growth and Strategy — `app-6a60b3a5a5888191b3d51cb6bc768db6@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- MoonPay — `app-6a07aa9c220c8191bbdefade1b2629fc@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Morningstar — `morningstar@openai-curated-remote`；v5.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Mortgage IQ — `app-69a1be0ee430819188038dc11b5ba4b1@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- MSCI Connector — `app-69929b6522cc81918fc1d299e883ba15@openai-curated-remote`；v8.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- MT Newswires — `mt-newswires@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Multiples.vc — `app-6a441eb297dc8191a1b7602e20945208@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Murali Growth Screener Mobile — `murali-growth-screener-mobile@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- MutuiOnline.it — `app-69aeeebf71148191a914ecf69ce78b4b@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- MyChoice Insurance — `app-69c2ae6f70e4819186c8fddf949f8725@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- MyInvestor — `app-6a15b1ae2ee4819184205fa2e7406bea@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- MyTruv: AI Money Autopilot — `app-69ebf9dffe8c8191aa1532e2ad24790f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Nella Finance AI — `app-6a53bb873c1081918681aa1358591f83@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Neptune Flood — `app-698a981ccac4819199bff1ccaa7ec405@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- NestPilot — `app-6a0a3b2d21fc8191b26772014f60fea2@openai-curated-remote`；v2.12.12；auth=`ON_INSTALL`；visibility=`LISTED`
+- Nexafin — `app-696bbc71ebc8819182c53f5cd825f6e6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Next Stock - Market Insights — `app-69a1c78a17c08191a2281f4b3b86395c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Nogogo AI — `app-6a79da9d04008191938c1c1dcfa5b39e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Nomas Research — `app-6a83b377d8e88191a30335f4f103f02f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- NP Ledger — `app-6a2c8e7b24688191812a1d7c533e417f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Nsure Insurance Quotes — `app-69afd13540d08191bfb9970a1d44fb8d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- OakbrookOne — `app-69a06d6769508191b2378a0ec461f2ec@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Obolus — `app-69e2134f5d088191b9de2030e2796979@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Octus — `app-6a3457aed49c8191b26c94152ad21977@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- OKX — `app-69a7cde2c2ec8191b7f148d0da64efd2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- OnChainDiligence — `app-6a9fee8ce4588191acea4720ab18c3dd@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- OnePro AI — `app-6a75db4073348191b50fd06594746a96@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- OptimalCover — `app-6969904c19c081919b69a4354e619266@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Options Analysis Suite — `app-69eddf27f0f08191a1ccec9dc425df03@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- OptionsAhoy — `app-6a2a589865a88191933e9bad10f5bc67@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- OptionsCalc — `app-698ffb7100b08191999fa03af09b1378@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PANDA Tierversicherung — `app-6a42517fa0f08191a806ecb3aaf7f278@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pane — `app-6993be32460081918d99209b79ef2025@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Parallel — `app-6a3c6055e2348191b00ce0af11498b58@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Paribu — `app-6a5a259e7128819183dcc7d501c3b798@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Parqet — `app-69b68652f0308191a27d7c7096cab4f6@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PayPal — `app-6969249b1a948191a1a1e32116504509@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pazy — `app-69cb8eba784c819184ee8ac793af6701@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Per Diem — `app-69ee4577626081919c98e6222ff8785c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pet Insurance Comparison — `app-6a4b524874948191b31374b2392805ef@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PetGPT - Dog & Cat Insurance — `app-6a3409e1d2d481918558434b33624250@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PFT Edgebook - Trading Journal — `app-6a58f43ae5f4819196825666be47d659@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PGicover — `app-6a764c8242f48191871862beb3cbaf37@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Photon Commerce — `app-696685b735588191b9f25f976cfda7b2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PicPay — `app-69fe28c7b668819198e19fbac2783d2f@openai-curated-remote`；v2.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pine Labs Payment Assistant — `app-6a203742ba7c81919b6e16d53e07fb46@openai-curated-remote`；v2.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pinegap — `app-6a29845070b481919abfba5f9ccfebb8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PitchBook — `pitchbook@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Plymouth Rock Home Assurance — `app-6a69035528088191a031d65041a11246@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pocket Ledger Expense Tracker — `app-6a16b3665ba481919032ba787b5f3644@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pocket Runway — `app-6a7dc78f58bc8191a597e744c33b52d9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PocketSmith Complete Access — `app-6a8b8b0fdcd481919f5a5ccb21cc32a4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PointBagel — `app-6a7f681718308191a94b58413d392b52@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Portfolio Dividend Tracker — `app-69ea210ba4008191a754c8761ab25f5d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PortfolioFit — `app-6a755c43e2548191a254c895128ee6b3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PortfolioIQ — `app-694ec894206c8191a619d67d2c3935b8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pretto — `app-69c55432c3a48191acee2eeb805103d5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Primary — `app-69ca0ccd449c8191b0c839836a75b5f0@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Public Equity Investing — `public-equity-investing@openai-curated-remote`；v0.1.31；auth=`ON_USE`；visibility=`LISTED`
+- QBO Connector by Meridian — `app-6a59480048788191838477826d4ee97a@openai-curated-remote`；v1.0.5；auth=`ON_INSTALL`；visibility=`LISTED`
+- Quartr — `quartr@openai-curated-remote`；v5.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Rabbu — `app-696a8a76c1b48191a8c5f6c81c0218f4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Rallies — `app-69e33452f0bc819187a8482de040eee3@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Ramp — `app-69250fb6281c819195b52a1556b0060c@openai-curated-remote`；v3.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- RateAPI — `app-6986b846a7748191b881e5b05b8b3f54@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- RateZip Deposit/Mortgage Rates — `app-6a79013a1fb4819182b4358e06dba242@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Razorpay — `razorpay@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- RealEstateIQ — `app-694ee0e7ef108191a90364e053b2285b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- RealOpen — `app-69dd38561eb08191b83bfe2f40bbcdfd@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- REIzer Deal Analysis — `app-6a7736cf2a908191b4878640072f7700@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- RemitCheap — `app-6a5f94e317588191928ceeb64910959e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Remitly — `app-698b5e8ebac88191aff086391ee7cacc@openai-curated-remote`；v7.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- REPSLog — `app-6a21e73e0710819187cded8a61360db9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- RetirementIQ — `app-694db56addec8191ac9c2ee5fe52c4ea@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Revolut X — `app-6a7c4825e7b88191a0d789b42d68af17@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Ria Money Transfer — `app-69f94788d0a48191b203c4d3175ea5bc@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- RoboSystems — `app-6a8f6d7d50d081918787990d4cab45ca@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- S&P Global - Adaptive — `app-6a63745128f081918760e18aca68d826@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- S&P Global - Deterministic — `s-p@openai-curated-remote`；v7.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SaaSFlow — `app-6a01e4b30b548191ae05e049070a3fb2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sacra — `app-6994e1a4aa408191846109195ecfa307@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Savvly — `app-6a32e78726a88191bc24787b58bc8d03@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Scorechain — `app-6a283bad9da08191855cafb2c8974781@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Secfi — `app-6a2a70767b648191b5f0200bebd434ac@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SecureLend — `app-69513da1b04881919f74ae07c00a11f2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Seguro Match — `app-6a01e9707b0c81918daa8496ea2f1308@openai-curated-remote`；v5.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Shinhan Securities Assistant — `app-69fafb66f428819191a31e0a7c7e3190@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Simply Business — `app-696e4b35d354819199e87f105ca545a5@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Simply Family Budget — `app-69dec38a167c81918dfcd4a2c1d1bbcf@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SimsaSplit — `app-6a2db6243ea88191a223e169bc07de94@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SkyWatch.ai — `app-699c42263f2481918fbe4d7a80d86a78@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Solo 401k Calculator — `app-69556dc3d76481918f72be0004e4da6a@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SpecterSystems.io — `app-694332ee88d08191838d0fb9944495b7@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sponge — `app-6972bfc8fd688191ac4b572add829ec5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Square Deal — `app-6a606526a0d08191a794390f48682341@openai-curated-remote`；v1.0.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- Stable.com — `app-6a4f2fb7069081919bffc98cdc69714c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- StackerScan — `app-6a8dbe324a8c8191b4bf7cf1bac4993b@openai-curated-remote`；v1.4.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Steadily — `app-69a89c528b388191bb54945b9e1f15c9@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Steadworth — `app-6a2c458e6bd481918359990b9d15c390@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- StockFit — `app-69fc99c0a7488191ab6298f35a376d87@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- StockLens — `app-6a383168e69881918059edd89ef27451@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Stocktwits — `app-6a427a19b1f481919c5db13838af00c2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- StrategyTune — `app-6a6fc95ba1f0819190aa1d20ae56d0ec@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Stripe — `stripe@openai-curated-remote`；v7.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SueldoNeto — `app-696238e10be08191b61d9082de15d151@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sumline — `app-6a7e3a70abd481919a4ec769f147388a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Superbrain Finanzas — `app-6a5949f7f9a88191904d888bf438fb88@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Superfunds — `app-6a3a408d883c81919beb31b662cf8ecb@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Synchrony — `app-6a7b74c077248191b1ccacf2b09e19fd@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Synci — `app-6a57f2af314c8191a8d4009d70725e9d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Tabs — `app-6a6b939d655c81918c6000c5ae60a461@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Tally Markets — `app-6a7b8e021b148191aa85f69711529637@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TaxHeaven — `app-697f92324c5c8191a38a856f611029de@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TaxMadeEazy: Rideshare Ded — `app-699b954a193c81918eb4bfadbf337ffa@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TEB — `teb@openai-curated-remote`；v0.3.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- The Fly Market Intelligence — `app-6a5fa5cb200c8191a1ad881b8e64f0ce@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Theia Insights — `app-69fbbad7130481918f59b8a36873edb2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Thimble Insurance — `app-69fb5be32bcc8191871c25122c3b7eac@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Third Bridge — `third-bridge@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TickerLayer — `app-6a75b3c25e848191a9b44c892a4b3120@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Tinman AI — `app-69ca90f7924881918d4b8d06316e8f9c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Tinman AI — `tinman-ai@openai-curated-remote`；v1.0.3；auth=`ON_INSTALL`；visibility=`LISTED`
+- TipRanks — `app-6a216a0ba8488191998cb0adb5fc79e5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Token Terminal — `app-698cc05c31308191b8d5e3ff1676c76a@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TraderSpy — `app-6a8175e3469081918210ab85e581d827@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TradingCursor — `app-6a0d835ff1dc8191972eeabd14967446@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TradingNX Risk Manager — `app-6a5c94347b6081919a203ad0c1a2b635@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Trata — `app-6a355fdecb088191b40e7874f8770721@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Trucordia Go — `app-69f69dab540c819192641fe64b92760f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TrueProfit — `app-69e887d5a5708191979ba488e9e82a26@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Tuio — `app-6970fc7c958881918cfa39d58fc37e82@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- U.S. Gold Bureau Metal Spots — `app-698b9854417c81919d1dba56f10780a4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ualet — `app-6a5105f844588191a1624e72c36823ed@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- UK Property Valuation — `app-6a0c1d6b65d48191ae6458f5b78aca1c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Unusual Whales — `app-6978ec2d58fc8191b41100b978036969@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Vaatun — `app-6a3e245a07708191909cabce2501ec5c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Validis (AU) — `app-6a292bc4ec908191a46e47e658e3836c@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Validis (CA) — `app-6a291ec4f5448191b427235947f0dd3d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Validis (UK) — `app-6a2675ace6088191a87d1805eb9e6577@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Validis (US) — `app-6a182a19bddc81918ae3843061cb23e2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Vantixs — `app-69d35a223aa4819193a3c0a38853ba2b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Vector Smart Chain — `app-6a676ade7c9481918dbfddcbc80b0797@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Vestd — `app-6a6c7fd93e2c81919b4c9bf3d0976b1e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Vibooks — `vibooks@openai-curated-remote`；v0.3.4；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Vings — `app-6a4f90150bb08191a72eae10c5b44b91@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Voder — `app-6a1e356769c08191b9fcfa76e35ef142@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- VUHL VA Loan Calculator — `app-6952ead1831481918360e2c2cdb2971b@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- WalleK — `app-6a2f4d8997b481919b72486ba03d40fc@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- WealthCheck Financial Planner — `app-6987ab1379ac8191b34a34006094ee81@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Webull — `app-6a4b8801d1e8819182f624f012878a81@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Western Union — `app-69d967ffd2f0819193cdb770cee50f16@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Whisper Money — `app-6a797ad042008191aacd29609fc539f2@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Whop — `whop@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- WikiFx — `app-69cfa257fbe48191896f9767b147026e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Wisesheets — `app-6a8ddcaa875c8191b2eb11a823bbc4ee@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- wlthy — `app-6a21d188c1788191893deb2d369a4aed@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- XE Currency Converter — `app-6984b006a6e08191a68ffd63b5a37ca6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Xero — `app-6a7ee05cee1881918dbfaba26fb555e1@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Xflow — `app-6a318611ad648191b9246dac6bd437bb@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- YNAB: Get Good At Money — `app-69ea7a42a898819188d2e85a83afa7da@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Yoshi — `app-69b99bd669a481919598a5495d38a0f7@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Zacks Financial Data — `app-6a53f0c6cc888191b4bbe928dd6e2ddc@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Zocks — `app-69b81336ad2c819194ef02ac493dc01d@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- 實價AI — `app-6a23db67c3908191817294f3a04edc75@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+
+#### 管理员不可用（2）
+
+- Intapp Celeste — `app-6a892d6c4df08191bd32d876917d1912@openai-curated-remote`；v1.0.0-6b3927081bed；auth=`ON_INSTALL`；visibility=`LISTED`
+- Preqin — `app-6a97e10f874c81918821f8633151efd3@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+
+### Travel
+
+#### 可用未安装（317）
+
+- 101 Flights: Trip Route Finder — `app-6a3e6f8666948191bbb4af07bb4a7f0a@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- 101 TRIP!: Itinerary Planner — `app-6a2899a821dc8191ae811fc34c0417df@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- 12Go — `app-6972e587a38481919bf17f2f45ac81f0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- A-Z London Transport — `app-69987069dd688191a5aad075549baac9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Abandoned World App — `app-69bcffc2ad208191aa7054e2f9ad460e@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AbhiBus — `app-69abcd7987808191a8d6751b29edd747@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ADAC Mietwagen — `app-69a167c2a1048191bad1e0ccadf42599@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Adin Flights — `app-6a0f0c6600ac8191adc1d94ee67bafc4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AgentRoam — `app-6a4d274a6c5c81918a53014f6c3adf28@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AI Trip Planner — `app-69c6cca3418c8191b1d5f0c56c2174e8@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AirHelp — `app-6985d45803d08191bc0f0e9051ce2154@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Airport Pickups London — `app-69ade93a0b7c819191854f5d10008462@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Airside Labs Aviation Tools — `app-6a99bd594da4819190de08daa2368989@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Akasa Air — `app-69ef573311908191975c1bfb3baa12fc@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ALL Accor — `app-6964b9f1c11c81919eefdc73903ad657@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Almosafer.com — `app-69844bec10008191a229927d3b721d9d@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Alpy.com — `app-6967cdc847648191a549d9f6c6314ea5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Amapas Vacation Rental — `app-69aa22f66d8c819199e8cb196fed46ca@openai-curated-remote`；v2.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Andeor — `app-6a7e5701949c8191a90524c5e74ce963@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AnyWhereMap - Navigate+Locate — `app-69d5132eaa908191a79e4ea0cee15425@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Archer Hotel — `app-69c1b387534881918fee178292df8bee@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Archipelago Hotels — `app-6a27ca53538c81918da5d84df130f4b4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Atlys — `app-695be379655c8191b45fc0747b70eae4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AuroraReach — `app-6a99683fabd08191b5e800d86059be61@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AutoRentals — `app-6a4c03e91a808191a13baf01a3c58f36@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Avi-Go Aviation Intelligence — `app-6a7ed7c31b888191ab6da6abe110c71a@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Barceló Hotel Group — `app-6943f295e6b88191a8fd3950c302bbd3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- BE-A — `app-69a0553490f08191b4959d30ed802a1e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- BeachFinder — `app-6a55316d0c488191abdc21d086fdddb0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Bed-and-Breakfast.it — `app-695e7c4731d4819185471e24b5d8a3f9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Bellhopt Concierge — `app-69bfb5defb8c8191afa28f7048eea579@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- billiger-mietwagen.de — `app-6a8ee5dcd04481918283a51a4f36f5c0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- BNESIM — `app-695b59003a348191a3a0082cca1d88e6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Bolt — `app-6a59d51795608191990f53924d5a1e81@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Book Direct — `app-696356c0cddc819194a1087c44ac98df@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Booking.com — `app-69272cb413a081919685ec3c88d1744e@openai-curated-remote`；v5.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- BookMyDestination.com — `app-6a9d6c8407688191a0080437b71b1314@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- BookYolo — `app-6a4bc24dcbfc8191b45247f574d1964f@openai-curated-remote`；v1.0.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- BreckenWander Travel — `app-6a55535a8d28819193108b2763a77cc0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Busbud — `app-6945a0c33d448191bd121973efe850fa@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Buson — `app-69b9a9c06d3c8191b90a5df8c2e929f2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Bytetravel — `app-69cbfe8a08cc819189985005d12166e1@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Campiri — `app-6a1edd377bd48191b0cb8d7f358c2e22@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Carhopp — `app-6a5c9a91be788191b0cc9d4b7961ceb8@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Chapka — `app-69a038b1ebdc8191be43a17904cd1d80@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Charge Atlas — `app-69e8b07d4a1c8191ad57151bfd826840@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CheapCaribbean Beach Finder — `app-6a1f2d275fa0819194b6cc4d73875969@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CheapOair — `app-6a2ba758dd7881919240f2d7823ec65e@openai-curated-remote`；v2.1.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- ChecklistIQ — `app-694b158c9f2c81918ef3e2eb8e3988ad@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Civitatis — `app-6a3a858e7cf88191bac24532dbd5619a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Cleartrip — `app-69f2ea69a7988191b90c874d39eb9cf9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Concierge Radar — `app-6a8b1999d59081918258eb15474fcf6f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Cortenoi — `app-69de05ca1d1081919747877f6e282f30@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Cottages — `app-6945254ad31c81919d07ba1c357a1a57@openai-curated-remote`；v5.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CourtsApp — `app-69c2eac29cb48191bc7130dc309935c3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Cruise Critic — `app-69602a0b457c81918fe9a56cfcdc1906@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Cruisebound — `app-69440c363f808191a94d338e3e9a363c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Dayuse Hotels — `app-69d7bea546dc81919b2bb363c94479e7@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Direct Book AI — `app-69e216be26608191960a26af7e9f320d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Direct Ferries — `app-69ea47b12e148191b170d295c4f98ba4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Direct Host — `app-69dd0be940ac8191b059a8e8957c1735@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- DirectBooker — `app-694b31eb6ac4819198feceab4b644ac1@openai-curated-remote`；v6.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- DiscoverCars.com — `app-694527b6431c8191856a50b7bc009a9a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- DRAIV — `app-6a9652bd634081918bf0661133df74f7@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- EaseMyTrip — `app-6943f0b8a1a48191b930d537a16d4766@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- EconomyBookings — `app-6a02fad225b08191a6b3728fae704bba@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- eDreams — `app-69a85fe44a188191a43c7dbc80186d70@openai-curated-remote`；v3.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- EF Ultimate Break — `app-697137a0cf948191adb3b190a5d9b995@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- eSIM Copilot — `app-69fd7f74d13481919360da072b871129@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- eSIM Finder — `app-6a434332b1cc81918d75188a90ed8348@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- eSIM-Global.VIP — `app-6a97c40521488191b6e759748fb74ee6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- eSIMFOX — `app-6a4eae5348e48191b6f85ab88d0eeccd@openai-curated-remote`；v2.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Eurostar — `app-6a1ed002cd148191919d0737ae494f9c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Eurostars Hotel Company — `app-6a06e24abdb48191a94eeebb062c72d7@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- EVT Hotels & Resorts — `app-6a2a5e2838a0819194e0cf9f0db34fcc@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Executive Hotels AI — `app-6a3ce33ce0d4819199b2d26072fe0287@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Expedia — `expedia@openai-curated-remote`；v7.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Extra Holidays — `app-6a0611ef7c2881919dfce58a0ef83726@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- FareFirst — `app-6a0bfc93310c8191bf142d4338ff47f3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- FareHarbor — `app-695ce16201208191be7ae2d9a41411d8@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Fattal — `app-69f8cf01dd8881919e6c8518af5451b7@openai-curated-remote`；v8.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Ferryhopper — `app-699d99b7c5ac81919ee04058aca52378@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- FINN — `finn@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- FlatHunt — `app-6a5c7068518c8191b7dd711919c51a9f@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Flight Network — `app-69848e517d0c819191695bf9b23f0208@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- FlightPoints — `app-6a15368c058c819199ba791afd7c9818@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- FlixBus — `app-69bbc3ff60d88191b03352464918e00f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Fly Travel Albania — `app-6a80734b4ef88191978143f47a179f5b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Flygresor.se — `app-696606411be08191a1757fc8597b8c3d@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Flyin — `app-69f9db8d21048191b1536abadfbe4cfb@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ForeFlight Mobile — `app-6a21c822e22c819194e65ec16411cb29@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- FREETOUR.com — `app-6a7eccb6c5e081919b6f08b79d56dd17@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Fridey — `app-69b6be1b19348191b58aa6932bad1412@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Frip — `app-69fc404b8f3c819193731d9ef5b48e82@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- FunNow — `app-6a50a1b40c6081919f4fe2da37db0f70@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Get My eSIM — `app-6949c2fbf3ec8191aec510e433880031@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- GetYourGuide — `app-697b2e34df7481919271077bd5342384@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Gondola — `app-6a42b085385c81919aa4244be59d5887@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Goshuin Atlas — `app-6a653e3994bc8191b4184e6dd8ab5325@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- GoVola — `app-6a228f4108f881919f8331ccad45c385@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Gullivr — `app-69b48bd2ae9c8191a5bcdbfd5f122107@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- GuruWalk: Tours & Activities — `app-6a63af40f7608191a4ab4d6e7927cc7a@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- HappyFares — `app-6a0af108ffd08191ad1543ad0945e10b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Headout — `app-69849432c7e88191b025ef564c8cb4bf@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- HelloSafe Travel Insurance — `app-69f076da6cb881918619a90d11852785@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- HemmaBo — `app-69fccc58e3088191a22cffe6fd5ad075@openai-curated-remote`；v2.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Hertz Car Rental — `app-6a3ca55bb5f481919748072641d45853@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Heymondo — `app-6a033a6b479881919607ad7932d4816d@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- HeyYumi — `app-6a9068c5f5a88191a863b3ba6816a12b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Hilton Hotel Search — `app-69efa581fa3481919d8813a90e91c03e@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- HomeToGo — `app-69fc65b367b08191b794105c2c6c98fc@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- hoppa — `app-69f0bbcd7fe08191a8d6b83d9c752003@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Hoseasons — `app-6a883a1b6304819183119318c80ea3b4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Hotel Emperador Madrid — `app-6a01b173694081918b9aa255fad484e4@openai-curated-remote`；v3.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Hotel Liabeny — `app-69eeea4b731c8191b63e4bd6ee5c7322@openai-curated-remote`；v3.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Hotel Moderno — `app-6977107a296c8191bcd9164998ba5a19@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- HOTEL ROMA MCP — `app-69fa4b9f4f508191b9756c7df69a0624@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Hotels Booking — `app-69dd13dc49808191a25222005c9d7544@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- HOTELS Find & Book Stays — `app-6a3e6ff9a3c881918eb30084199a39ec@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Hotelzify - Book Direct — `app-694405167c1c8191bf5f785c92c27df9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- How is my trip? — `app-6a5a260fbb0c8191b2c55f4bd5b61312@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Hyatt — `app-69433857037c8191874b4c3b35bb3468@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Iberia — `app-6a182c6f2bf481919272e9af644f209e@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- IbiPoint — prepaid data eSIMs — `app-6a23a60d6d488191bc49ed8fd8cfbcc7@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- IHG Hotels & Resorts — `app-69fce3fd9d548191ada96b149653941d@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Is It Safe To Travel? — `app-695b033d7c888191a792484bc36b35ef@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- isango! — `app-69d60e34d5188191b0c97f43f6fb2b01@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Israir — `app-6a00c08cf99081918e9e35635beb69af@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Ivon — `app-6a719e57bc588191b23f121169433524@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ixigo — `app-69cbdba270288191b7815a464959de9f@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- James Villas — `app-6a74803b0b6481919519f774a55c231f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Jettly — `app-6a72198961e88191a0de3d2b130b34bd@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Jinko — `app-694332c5be2c81919d04be7cb9143a05@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- JourneyBay — `app-69cf72ca79288191be4f0ae99359ff67@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- JPS — Award Search & Watch — `app-6a9069b5f02881919f5cdcd44ab053ac@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Jumpseat — `app-69d6b47031808191927687c981a80340@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Kindred — `app-6a134fec78b0819187459a0ffc6b7e03@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Kingston Hotels — `app-6a5f824d0e9c8191a317dd7f8673a95d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Kismet — `app-6a2ae7cbada08191a52942161653e43a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Kiwi.com — `app-6943b1ccb3ec81918f2e8ed24986f6b0@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- KKday — `app-69781f1401008191af257cc1fdf085fa@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Klook — `app-694dfd838a3c8191a45be00ac2ff771e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Klook — `app-6964a85e4b188191b1388655fd37aaec@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Kombo — `app-6a5dd768024c8191ae301c9c3863dd9e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- komoot — `app-6943d405cbac8191bc7aa723c333335e@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Lambus — `app-69cec72d82948191b3d3b7550fdd2e8c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- lastminute.com — `app-69bab08b707c8191bd48df7c58cc688b@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- LDN Travel — `app-696f6d0223e88191ac5b6a7a7a59f25c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Leave — `app-6a73a975cdd08191b274cb56cef4ef95@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Life Happens Outdoors — `app-6a3a6c07ca988191a1fb65d21bd1a2b3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Limodia — `app-6a57f46306a08191b1a5b9a21b88d989@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- LINEAR — `app-6a8fb168c9f48191b96b1e877626eab0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Lion Travel 雄獅旅遊 — `app-6a5f0eb7d9ac8191b52250055d5b07a0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- MakeMyTrip — `app-697889aa44408191a672657ce9a3dde1@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Marriott Bonvoy — `app-6a736035c5608191904a2398aaadeab7@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- McDreams Hotels — `app-698cab1901ec8191b56825a9e3bb69eb@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Meeters — `app-6a68d7b82c4c8191bf0cb464e6001d97@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Meow Map — `app-6a2872ba07708191bff1c8c7fdfa820d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- MeranO — `app-69a9503763a0819193b0d6e1544863cf@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Mercury Jets — `app-695e5fef1eec8191b8facb29bf5b7d88@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Michi - Travel App — `app-6a7c19a5c0788191a8b0e8357dbc39a7@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- MilanMetroStatus.it — `app-6a4c0a6c662c81919a0195f2b8eb819b@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Milepoint — `app-69f9ff092e488191add3e7259caa51de@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Mitsis Hotels — `app-6a7373c41e6c81919bdbafd2cf9aae36@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Momego — `app-6a6a205edb1c8191a4c265e4996aa9b2@openai-curated-remote`；v2026.7.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Mondial tourisme — `app-69e8dc452c7081918cce73ac9c70c249@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- MoodTrip.Ai — `app-6958034e721081919f9304af9bc30ba3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Motel 6 — `app-69e1e8b721f48191805a28f7d9802668@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Motel One — `app-6a27ded46d78819196420bdd82b71aea@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Motion4rent — `app-6a6b3177ec8081919da0b2d312f6a2b3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Mozio — `app-69825525bd288191971fc673abc1cec8@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Musafir.com: Visa & Travel — `app-6a8d81ae14788191a615c10007505138@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- NEBLES — `app-6a43e7c3b32c8191afc81bb532d69ab8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Nieves Alaska Relocation — `app-6a88d242d9b08191a545d2f906914d4b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Nomadic — `app-6a2fded907648191b9474e109cb6bbd0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Novasol — `app-6a200e742bb48191bf0d78b73f6ca4e9@openai-curated-remote`；v6.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Nowistay — `app-69c018134d508191b3a46476b0440d51@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Ognissanti Hotels — `app-69f8b721487c819186183b2084d733b3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Omio — `app-69452c927b948191b2ea4515d84601ea@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Oojo — `app-6a2bb8d25b7c81919668bc1c92d83289@openai-curated-remote`；v2.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- OPEN - what is open right now — `app-6a81780cd2d08191896ba0a7759627a4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Otto Travel — `app-6a2f175866808191a86932c78e6cc8b3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Ouigo France — `app-69c271c5d3a08191af9526629563664b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- OutReserve — `app-69e45ac95a488191a97fe25f2f0dc612@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Paradise Beach Cozumel — `app-6a4e564b06508191a9f03ec6bcd7b49a@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Parks n Paws — `app-6a4bba76b3f08191b728d00f84e49b29@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Parra-Glideator — `app-6a804c772fe48191ba286c9421e2e13d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Paytm Travel — `app-6a4f50013d9481918845d1ffc2c1e21b@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pegasus Airlines — `app-698c7a3a75848191957a5c9258d3a5e4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Perigee Tides & Conditions — `app-6a61258708f0819187068d757a0cf52b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pick your match — `app-69610ef30e448191aed57cd6074249a3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- pickthehotel — `app-6a98926fdab081919b016b0bc29fd5f2@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PLAZA Hotels — `app-6a80877913308191bbd7ba0f4af2b4c8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Porcel hotels — `app-6a18144985b8819192969ce2c2c01b57@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Powly — `app-69abf7c33bc88191b2c8033ab41c2bb0@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Preferred Hotels & Resorts — `app-6a4680c064b8819197ecc496f58d8097@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Priceline — `app-694c08abbb5481918f814ea25c49a9d6@openai-curated-remote`；v5.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pricewin Hotels & Flights — `app-6a64b484573081918d970f524136b630@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PrivateJet.com — `app-6a0b0cd873848191ab989ba0c21519d0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Radisson Hotels — `app-6a9a8d3450b88191835993047364a53b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Rail Monsters - Train Tickets — `app-69cba500bd708191b4505f2b7365e056@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Reagent Travel — `app-69449934c13081918bb35ad91b14439d@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Recorrido — `app-694414c0413c8191bcebca4352224995@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Recreation.gov — `app-69f26a2ae6b48191b312f5c5f53ade07@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- redBus — `app-6985bcfea1dc8191a6125b4efbf6d17e@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Retreats and Venues — `app-6a21c47f63388191854912e01b5f5ad5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- RezervaOnline — `app-6a77434eea1881918e59ba084442bbdb@openai-curated-remote`；v2.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- ride.auto — `app-6a3eb1c694c48191a71f81680f21f486@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Rio Las Vegas — `app-69444a9938e88191962ce0bbcc7c3870@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Road Trip Planner — `app-6a21a9cfb3708191862647bbcdc6da71@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Roam Rule — `app-6a2205850da88191892202b326fef805@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Rome2Rio — `app-69434d007214819191b98d7845245443@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- RouteStack.ai — `app-6a2fd8c910708191a05e3e6979fb94bc@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Ryanair — `app-69b33963f0d8819192549e28a2d30896@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sail — `app-6a930d27fe6081919e86cfb1708066c5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Scioperi — `app-6a8579d315f88191a6ed463a361f98dc@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Seaclub Alcudia — `app-697b9790a2c481918af9c72439f29974@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SecretBox — `app-69a598b9c3a4819185d3171fd1677a72@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SeeyaTrip — `app-6a92ab4fdff48191b99587390e275a3e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Shangri-La Circle — `app-6a2fd9b36ae48191ad8e816f640b773f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- sharc Travel — `app-69b136f1b59c81919f27b0d4ba2267f1@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Shqiponja eSIM — `app-6a6b14984cd08191aa17bfeca01a94bc@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sigtrip — `app-695156e9130c819180904adc4f839fd5@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Simbye — `app-69f750c8f36481918f2927d6dc93c30a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Simcardo Connectivity Planner — `app-696eb31edbe08191a63118bf145cb089@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Simsurf — `app-69774b4c8e888191b409567d00e2152a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SIXT — `app-69455b41a68c8191b0735d27366ac254@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Skyalo Travel Guide — `app-6a58991f72308191b1fe8eee22d6bc46@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Skyscanner — `app-694546cd042881919bb746a8dc300f38@openai-curated-remote`；v4.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SnowSure — `app-6a32759f0a04819192e230c5b9f4a360@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sobo Beaches — `app-69a6213ce4a8819198b21749008bc838@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SoloWay — Bus Tickets — `app-6a41093431408191ac6830ec302589e4@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SparkSpot — `app-699dacd9a5388191aa0751100382e0b7@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SplashScout — `app-6a909a9dbff88191bcf7e7bb2f651205@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- StayFritz — `app-6a94266c70308191826919130a8982a2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Stayonomy — `app-6a60c104be8c81919be97558cb83ff58@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- StayVisible — `app-6a315c43e230819194875b38b6233b1b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Stockholm Archipelago Trail — `app-6a5297b02238819181fa2470d45d0bbd@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sunny Cars Booking Assistant — `app-6a3bddaef8848191b12ee1232f2278fc@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Swarm by Foursquare — `app-6a749de17d108191a74ab570120cd27e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TABLEALL — `app-69e078610464819191c8114e51f49029@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TBT — `app-69f47105a4f0819197705839eeebce42@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- The Grand Hotel Collection — `app-69f3c652752081919a7cb5f23dd5ecad@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- The Houstonian — `app-69ab179b3bcc819198d3041c504e206c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- The Visa Services — `app-6a98129298ac8191945d0a8dfb54c871@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TheHotelsNetwork — `app-694502d7182881919a9119bb086d5191@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TiCATi — `app-6a482e727e008191a23cbff802b2a46c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- tickadoo — `app-69be6f6bf4b481918a2d44ce5d9a9ea9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- tiket.com — `app-69959256cac48191902ac0fb8991a26c@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TIRAVA - Taxi in Albania — `app-6a516cba31e081919518bb6d2ee6fb44@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Total Parks — `app-6a321b839b4081918f95971db3dc06ec@openai-curated-remote`；v4.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Tourlane — `app-694916659c2c819190dd02fb6f388ff1@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TourRadar — `app-697a07e2c2b8819196dc75fb56fd02e6@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ToursByLocals — `app-69d529e949a081919959e2d6a1f34abe@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Trabber — `app-6a561b226d8c8191a8deba8442076a77@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Traffik Yacht Radar — `app-6a7363eccc0081918443d90fde67b93c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TRAIL Hike Planner & Camping — `app-6a3e7083a03481919ca6d1236ecb45db@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TrailVerse — `app-69e9c67943c08191a37c464b803ebdbe@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Trainline — `app-69b16ad2c988819182d82a4649ed0449@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TrainPal — `app-69df22c3b5b08191b87848122952f2f3@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Tralendr — `app-6a60dd4adc348191bf55396d33826e88@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TravCozy — `app-6a61c7e71c948191bab9d249d1116458@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Travel 101: Trip Itineraries — `app-699f4c39cd908191bf68865e0aa1aa4a@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Travel Advisory — `app-698b770bca888191ab46ce45ead2ef00@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Travelenie — `app-69a5fc3e54f88191ab164622ae663861@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Traveloka — `app-6a3a01fa73688191bf6a30e2c810f20e@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TravelSearch.io — `app-69d722ba3768819192200e6fe57a0eef@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TravelSwitch — `app-69cd1e0c101481918f5dc2e5607b3493@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TravExp — `app-69835ac4865c8191bd0801e59efea5f8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Travomint — `app-69df44f6514c81918347a9fe6e8567ab@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Travon — `app-6a4cf1bf7b388191bab5eccca0fe3412@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Trip.com — `app-69c4d4163c8c819183a9bdcf6d2ac262@openai-curated-remote`；v5.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Tripadvisor — `app-69050bf6de9c8191b3968f2cc08d33d6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Tripbtoz — `app-6982d8d8dcd08191b80d17b52e44b819@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TripCanvas Lite — `tripcanvas-lite@openai-curated-remote`；v0.1.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- tripdeal — `app-69a9760e77e88191b1fb86183f095859@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TripHelm — `app-6a25d41fb4848191b3ecb60b55b6d7b8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TripO by FreeTravel — `app-69fc5bf0562c8191b2c7dda4ff86d008@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TripPocket — `app-6a563383fbd08191aa6559cd6a6eb6d9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Tripuck — `app-69edd634b04881918f20d1c9af1ca125@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- trivago — `app-69b16f24bc488191aace1d08c6ddfd4d@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TUI — `app-6943e2a0ea28819185694558e59000c3@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Turkish Airlines — `app-69450d740e508191bdb697e0ac33717d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Turo — `app-6962f22632708191ac37920ed65e5392@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Uber — `app-6938d5bb48248191b1b755e4b79b4cda@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- uhomes.com — `app-69ccc0f4b2988191ae44deba4f1a41a9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- UkraineBorder — `app-6a3d800bfea0819183aec5942057fe61@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Valpas Hotels — `app-699f271413c88191bcd187a1007f9fbf@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Vegas — `app-6a0eac21e24881918187e9ab8361eec4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Vegas Guide — `app-6a7303683cc48191b03414774c876c5a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Verne — `app-69e37484f07481919c8031b8dd031d91@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Viator — `app-6943d8c716c08191bb9a3ef0358147e2@openai-curated-remote`；v5.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Vio.com — `app-6943ea2205bc819197978fd17e22f5c1@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Virgin Atlantic — `app-69c1338cff18819180f063482095ef31@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- VisitorsCoverage — `app-699e258094bc819189e7028faa25de9f@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Vize Rehberim — `app-6a7857ebf7c48191938b9913983b4f5b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- VoyageHacks — `app-6a930fda28148191a2f5a7e19daf258c@openai-curated-remote`；v2.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- VroomVroomVroom - Car Hire — `app-69448fd0d4ac8191870b8110a6bdac47@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Wanderu — `app-69b2d36dd5cc8191b71dfd4693e15f3b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Wanderz — `app-698f3719bfa48191b7a7a4aa8c1bbab3@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- WAS Travel Insurance — `app-6a44b072a4c08191848bdf26849cc873@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- WAUG — `app-6a2674430fb48191a596b5e49ca54334@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- WeatherPromise — `weatherpromise@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Wego — `app-699d77ab2460819190ca206f109541ca@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- WeRoad — `app-6a171929701c8191aed95c04a3ba3f32@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Wikiloc — `app-69c1784c29208191a35b4ddef3c7e6d5@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- World Airfares — `app-69fb11d13c4c8191b6ed5cd9d3d7a7c7@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Worldschedule — `app-694aac9d703481919a7474bec5156d77@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Worldschedule — `app-6a8d944d6b1c81918ee365c40fb2cf2c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Wyndham Hotels & Resorts — `app-69a1ebb020848191a8ad8f0169064847@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Yango — `app-694d544b38b88191b47f75df30430d8a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Yatra — `app-6a267785dec88191beaa991df099c13b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Yoteiko — `app-6a6624ba17c881919b9fbc280773bb8f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Zio — `app-6a494061c53081918a581394e604573a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Zuzli — `app-6a70447966e48191b080fe227f0bdcc7@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- 이심통 — `app-6a280aac4944819181e5724bbd510ad9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- 카카오 T 길찾기 — `app-6a0e8ef566a081919bfdc00ea8557d3f@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+
+### Entertainment
+
+#### 可用未安装（139）
+
+- 1 Billion Brain Cells — `app-69cd086370708191905606fa0641d238@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- 2048 — `app-695e349a35308191be33d60118aada9f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- 789 Sudoku — `app-69d4ec9971cc819183d001e4c1900f4f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ABC Crossword — `app-69b96d5743cc819195f7112a8f258a11@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Accelerator Checkers(Draughts) — `app-6a2eb9773400819196dedd532327ec92@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Achriom — `app-698a63a87aa081918a6532ccf4cbc1a1@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Adin Experiences — `app-6a5d27f95e8c8191b71156a0bc86a6f1@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AI-DM 4 Engine — `ai-dm-4-engine@openai-curated-remote`；v0.3.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Alton Towers Tickets — `app-69c15e2cdb1c8191ae7b6052213ab138@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Amazing Nature Sounds — `app-69986ec0a5dc8191baaa53bd8093ccd5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Apple Music — `app-6938a94a61d881918ef32cb999ff937c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Ask Palmistry — `app-6a8b1a7310908191b8727b2843195a1a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AskLingxi — `app-6a61c636e7fc8191945027c1f5f969a0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AstroBella Astrology — `app-6a84a4f2dc2c81919cc136a20a9ad638@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Background Music — `app-6a23043f0aa48191aaecfc90cc2d317e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Backstage — `app-69a0aadb357881919d302c37ba986b0f@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Bardkeeper — `app-6a75de88829c8191a1ab32347e2385a6@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Baseball-Teams/Schedules/Stats — `app-6a5df44b1bc081919ee040500972615d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Battleships Classic Naval Game — `app-6a3a9dcc45bc81918ed8186ccac27095@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Born To Banger — `app-6a3caf46d248819184661cf7e21fa008@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Boxoffice — `app-699c7fc6aa708191aa707ceac669fe6f@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CardChain AI — `app-69840b0412d88191be1b15e16f102f77@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Cartomante FC — `app-6a2cea6b99b481919b02383ba56f7074@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Caveman Mode — `app-6a3a995dbb348191af64a75893577d60@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Cheat-Database — `app-698f5012c9f48191bfadce32e2740529@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Chess by Max Health — `app-69ffb5641b108191867408bc05ee0646@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Chess Position Analyzer — `app-69d81d9770808191805a9e4dcf4cc3c8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Chessy — `app-69a0e374670c819190761772d2092135@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Cinemô — `app-696838e2b5888191b2b1eac0f60789dc@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CineOS — `app-6a60a513907881919ca0e120f0963692@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- DadGPT — `dadgpt@openai-curated-remote`；v0.2.1+codex.20260914074455；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Destiny AI Astrology — `app-6a53190aea1481919a9070ad976cc283@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- diggercamp — `app-6a42d5e3b4b48191b815ca0f3647e09c@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Distrofy Chat — `app-6a47f21ba1ec8191b9752ce46ba5681b@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Domono — `app-6a8c33d2d36481918482ced447f94a22@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- DraftKings — `app-69b18660da8481919440140d778a9e7f@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- drawDash — `app-69fb0ed2dbc4819182d9d1f0acb2a256@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- drawnames — `app-69661979dc548191869b05129a3bbfe9@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- emaqi — `app-699d40087b6c8191965ad67ba34dc909@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Enzo Reader for RSS Feeds — `app-69c96719bdf08191a76ac24cd5048afc@openai-curated-remote`；v6.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Etkinlinkler — `app-6a881d05d32c8191883e8e1bdb955535@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Evelyn Tarot — `app-6a74401e1c848191874fa2c6df91546f@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Eventbrite — `app-6a0da0b7e3bc81918024f32099b2405b@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Eventfrog — `app-6a3a779388f48191b85e9d2f28b8c95d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Fairy Forge — `app-6a512ca45c948191886b87b437c3bc53@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Fandango — `app-69d54dbcf6a88191acfd9433d1064c21@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- FantasyBot Sports — `app-69d319ffb64c8191a1c1abcd30fae202@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Fever Event Discovery — `app-69cbe34102fc819188af6e0df6aec880@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- FICTURN — `app-6a7d8d504db08191a33085c67b230828@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Flixor — `app-694515af58088191a8b0a0f5f0b6d767@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Football- Games+results+scores — `app-69a8532b7a3c81918652609af9d6ee11@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ForgeMaster Player Guide — `forge-master-player-guide@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- FrightMaps — `app-6a637e17da108191beb891f4a3e0a796@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- GameFinder — `app-69d798e1bfe88191bae09d1e8f2a4b2b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Gametime - Last Minute Tickets — `app-6944340f0a508191bf216baea6bc818d@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Gomoku — `app-6a8ae12a5da881919a205f71469bd535@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Grid Pulse — `app-69a0c7a3e4908191b99fe7cbecf180a5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Guanyin Oracle · 观音灵签 — `app-6a5844ea64f48191930701aef807c7b3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Happens.mk — `app-6a7e36794ba88191b8b425b1b7156106@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Hinge Profile Optimiser — `hinge-profile-optimizer@openai-curated-remote`；v1.2.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Hockey- Scores+Standings+Stats — `app-6a5e7246954c81918bd8285fd79143d9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Imagina RPG — `app-6a9d688ffabc8191b11c998d8e324b07@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Interestnaut — `app-6a8246417f0c8191acf85a7f6cac08c2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Inviton — `app-697a3574a13c8191bbcd8463f03e91d3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- JamBase — `app-69a796ba76c88191a29721828b392ae0@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- K-Fortune 사주 — `app-69b0d7fbc9948191af67185d5926a168@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- KinElo — `app-6a2c09408a0c8191a8d6d49ed6d8f9a4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Leela Online — `app-6a8b3562e174819198170880afb82439@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Leyware — `app-694340f300d481918bb288b9f864824a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Lots of Lotteries — `app-69b0323da97081918a501917632b13f4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- M6plus — `app-69b7c7a99cd88191b6f7e938c1ab78dc@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Magic Tips — `app-6a71cd90a56481919fa672db7cb39260@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Movie Find: Film Lookup+Search — `app-6a5e73d0587c8191bec1161cba01a775@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Movie Pick — `app-69433950f9308191b3537d4cacf1e23f@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- MovieFind — `app-69d4ffad0be481918b445ab502fd02c0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- mysaas.lol — `app-6a6e1cad46b08191bb187c0c7f3daf51@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- No Bike No Life — `app-6a5a3d09aa4881919254241ea2ce7966@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- not hotdog — `not-hotdog@openai-curated-remote`；v0.2.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- OTTASIA — `app-6a5da538102c819198aa8938b94f5350@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PC Toplama Aracı — `app-6a837ebb63688191887b5c55c3a6e072@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Phish.in — `app-6951d356aaec819184a53d81982be134@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Piano 1024 — `app-6a37593da1d481918460edebfdc1a756@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pitch 1024 — `app-6a4629026ee08191ba905d7403a4ade0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pixmoto Recipe Videos — `app-6a842718e9ac8191a55f424452591854@openai-curated-remote`；v2.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pocket FM — `app-69a5a77581c881918f398b27591d685d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PocketMind: Texas Hold'em — `app-694822e687d08191aedd182b866f5ab2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Podcast App — `app-69ea8fff9b048191961dc39a99d1cf06@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PoGo Showcase Manager — `app-6a821c48e54c819196d05308f35743b5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Poker: play, practice, improve — `app-6a72d5743ab481918bff8de4f998ceb0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Questforge — `questforge@openai-curated-remote`；v1.3.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Quilty — `app-6a91e12001688191808d42f87031d6c3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Radio FM — `app-697aeaf3d1a881919418b9155c06e336@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Regal — `app-69cf51c61224819190bd9cb9e1a62f6d@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Rock Paper Scissors (RoShamBo) — `app-6a3a9c7dd3dc81918e8aa2d69d5f4081@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Rovyn — `app-6a7295ec7ba081919f0d1940c22441e8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Savecraft — `app-69bf076444388191b92e9c482184b44c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SceneF — SF Showtimes — `app-6a8e03b28e988191aba58bf41eaaf181@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Scout by gamedai — `app-6a485a5b8870819191bca12138f3709f@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Seat Unique — `app-697b3d4133548191ad13c12ae2f94b44@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SeatGeek — `app-69b21647523881919b220a29cea4dd3d@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Seatpin — `app-694bae6baf6c8191b65dae8076d8aeed@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sena — `app-6a509b9c8878819190467d4064ee9ef5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SessionKeeper — `app-6a247a6369088191bb1b45921ba43237@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Shazam — `app-6944570636288191b7944d8c4a3fb857@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Smart Chess:Train+Learn to win — `app-69c28d6aedac81919502a88c2179e20c@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Snake Retro: Neon Arcade — `app-69d96db5dfb8819189c455c2ef8e871e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SofiaStage Events — `app-6a8c883916c481919c2a4ebf825e6310@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sonos — `app-6aa1cd6835e48191b9ade73ac9fcd180@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SoundBreak — `app-6a68b707c6cc819181fdb2bc0b1fb045@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Soundcharts — `app-6a2aad6e6208819187e4b83979439a22@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sportily — `app-6a2196f058f481918cfc08212d697532@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Spotify — `app-68de829bf7648191acd70a907364c67c@openai-curated-remote`；v4.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- StreamExpose — `app-6a4f9a13062c819188b8ba2bcc147f55@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- StubHub — `app-69409265562881918da363fb751f0b2b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- sync. labs — `app-6a398355fbc08191a232e7eeeacb73d5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- The Big Answer — `app-6a358dd335c4819194830a9f636fe939@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Ticketbox.vn — `app-6a4386c510908191ad8913ede82f41aa@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Ticketmaster — `app-69b1c539d7f8819184ba2653b9872f90@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Tonk — `app-6a8b4a58c4788191876c58ca9e8ad831@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TownSpot Events — `app-6a9983c4649c8191a4797cc7328ec4dc@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Trivana — Quiz & Trivia Games — `app-6a0cee4e93ec8191ae6a7317c795621f@openai-curated-remote`；v3.0.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- Truth or Dare - Party game+fun — `app-6a3145f1e7588191be63666963390ec5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Tubi — `app-6a066c39e5208191a07b4e6cd176f216@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Tyra — `app-6a25a216b6888191b0c1394ab9e88529@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- U.S. Open Golf Companion — `app-6a06189166548191b99fcd45612c8a8b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- udictio — `app-6a99c941631c8191b23a5330bffac8cb@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Vivid Seats — `app-6949b040fc98819180163e512d3bc878@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Vivin — `app-69451735a80481919890f5fb12ca9ac6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Watchr — `app-6a5c46c9ccf48191bc7af524c740be92@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Windowisp — `pet-platform-mode@openai-curated-remote`；v0.3.5；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Word Search- Daily Puzzle Game — `app-69987133a2e0819186859d0560506caf@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Wordspace — `app-6a68b06ef31081919959df219960c839@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Yoroll — `app-6a5487c2b55081918b82f6422aab5d33@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- 마이스코어봇 — `app-69cc70bd58808191b212d4302922fdd2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- 별자리 운세박사 — `app-6a85aabb74f48191a4071b151ac4a9c3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- 사주팔자 운세박사 — `app-69a97eaa96a08191b6d2057172489626@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- 운세박사 — `app-6965d2c379208191b3ac773e1b6ae30a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- 타로 운세박사 — `app-6a84603f469c8191b16d55722c695b7f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- 六爻 — `app-6a8c0a12d5d48191bdbb9c2634d69456@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+
+#### 管理员不可用（1）
+
+- newday — `app-69dd0cc7d8d8819199442e552974feff@openai-curated-remote`；v1.0.0-6b3927081bed；auth=`ON_INSTALL`；visibility=`LISTED`
+
+### Other
+
+#### 可用未安装（491）
+
+- % Arabica UAE — `app-698cee7c18848191b0568392d52f01ed@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- $nipp — `app-6a672a39d7708191a7b22fff8cbc6c4e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- 0-100 WiFi Internet Speed Test — `app-6963c1dcd0308191aa3857d94c4cb909@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- 1-2-3-Cook+Bake Food to eat! — `app-69c3ec0db7fc81918cc29e50d3c57643@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- 12andus Astrology — `app-695c995d2b308191844e041c5c06e292@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- 1800Flowers — `app-698b4187970c81918252468254461cda@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- 3-2-1 Go Stopwatch — `app-6963ccfca5008191a5190d17f0cce5a4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- 3byggetilbud.dk — `app-6a31181dfff0819196a718a6558e5904@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- A-Z Dog Breeds — `app-69cfa3fcc15c81919f0fe0ad89ecf74e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- A-Z Holy Bible — `app-69985bb469908191a8abda024bb692cb@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Able.Style — `app-69fe0128432c8191b9cd219fa3ca0490@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AC - Artificial Conscience® — `app-6a7dca01f8e481918116455bb9e947ac@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Access Yami — `app-6a07c378ac68819194581cf3cacd1078@openai-curated-remote`；v1.3.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AccuWeather® — `app-698cce3786948191b68d5e267ca0f7a0@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Agnic Gifts — `app-6a744272e58481919f04637d72c6d59e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AgroPortal KG — `app-6a8ea0520eb48191991d421ad4fd880a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AI Booker — `app-6a29f89d37548191a00243a691bb3f8a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Airtasker — `app-6a218c0242c48191a2a249e4d8342d46@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- All Tide Times — `app-69b02284edac8191a7122bb688e234e6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- All your Horoscopes — `app-6985e37c6b5881919f369288a930e9c7@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AllDiscGolf — `app-6a5c96002bc8819187400b6624622be7@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AllTrails — `app-68f1afc5a6008191a701eaaab428816c@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Angi — `app-695c0908e3108191919e95c3488e5426@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Angler Adventures: Lure Guide — `app-69ae143489d8819194ccdba7a8368a13@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Annstracts — `app-6a05570cbd3481919636671f66a4cba3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Anvaya — `app-69fd49f32eb48191b5774e7f6b270c0b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AnyBarcodeScanner — `app-69ba8ec796d0819187399e49b749d0f6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AnyReg — `app-69fb1e4ef4e48191abf61dabd2c12cda@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AnyVan — `app-6a219f551dec81919c6df87d2f3c1e6c@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Apartment List — `app-697bf12df23c81918f96282880909558@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ApexLog — `app-6a45002da47481919ed2fb1f63b5c6b8@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Appy Coupons — `app-69ba9160ecb48191bab3f67e9b56ef34@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Architect — `app-6a8f0a8b0adc81918964d002f95cee53@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- artue — `app-69454fa071408191be1425a537a630fb@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Ask Tarot Cards — `app-69fde861d3988191a7157df33544f855@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ASOS Stylist — `app-69c680ce7c2c81918b534f8496cd910a@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Astro Scope Astrology — `app-6a281adf9ab081919b9a5380d6ade7f1@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Astro Scope Destiny Matrix — `app-6a60f5382c848191bc438d738d5d4026@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Astro Scope: Astrology — `app-69f8e6b3abf08191931ed329fda8a980@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Astro Scope: Tarot — `app-69ce71df7f3481919c8ccbe6b831d40a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Astrologer Jyai — `app-6988b506fc1481919e582261062d77e4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Astrologic — `app-6944733e4ddc8191bd617f781ff93d51@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Astrotheoros — `app-6a9bfcc81d108191ad9fb8f42904d615@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- atHome — `app-69a5a869812c81919fcd84ec360ba767@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Auto — `app-6a10f96a5f508191be5b541177bb08fd@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AutoMotion — `app-697b03949e9081918f6707e421d6e49d@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AutoScout24 — `app-69442d964bd08191a7958aabc6e34394@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Autotrader — `app-69e20b3fd240819196cf290041542225@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- AutoTrader — `app-694426f4c978819186fffa16b4fab82a@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Autotrader — `app-697ac6d9cb908191b7580d6d879c9132@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Autovit.ro — `app-69afd104904c8191a042a1602ae75dff@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Avito.ma — `app-69b75fd4d648819197eb031e0662707e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Background Changer — `app-69d7b54757fc8191acd04ebb7134c30b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Bandsintown — `app-69a751a2cb848191818f5ba7c3570bf8@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Barfoot & Thompson Homes — `app-69e15c831ffc8191b4693705cb7aa7fc@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Batoo - Used Boats — `app-6a7cf5b4e96881918d1cb79ef6d71cf5@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Bayut — `app-694924fe5c1881919adf68da467511c1@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Bayut KSA — `app-6a44f48e3be081918cef8da5b9de8b0c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Belk — `app-6a50f3db58fc819188c9886ac74b43fb@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- BioStacks — `app-6a4a5a256fa08191b1820f9421173ae9@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Bites — `app-694594d4aeb08191983e929a995994b3@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Blibli — `app-6a4b3637b8508191a1dc4c4d7098a4a6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- BoardWise — `app-6a04f4233fe88191b0249cfebdf5e718@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Boat Trader — `app-69e2c94588808191a7554cf2ac04b7c8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Bonfire — `app-69e5ddd6ca188191940b50075e2da28e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Boostermage — `app-6a25e95379a08191837be51d3077204a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Botala by dyskute — `app-698cf354d26081918bfe2e4171c53b66@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Boulanger - Achat en ligne — `app-6a2ff4164ec4819191f77cc281cbc5a2@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Braai BBQ Planner — `app-698aa930ce5081919ec9014030ea4dba@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Break The Web News — `app-6944d44bc4f08191a593d2cb964e5dae@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- broadbandnow.com — `app-695d83ea40ac8191b39f94efa015ec5f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Buffalo Wild Wings — `app-69e75e024020819183269a5c3d6e08a8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Burger King — `app-69446d3f087c81919f54af823b75e9dc@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- BuyWise — `app-69ef477faf648191be6872320e9ba0b9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Cafe24 — `app-694a040432f481918c9a1f992de6946c@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Calories Club — `app-696ccd5e83948191a9f85f135cd84746@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Când Reciclăm — `app-6a5a1e1c646881919ea3a47685739b06@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Car Handshake — `app-6a7af5a14a408191b9c890ccacd8ebde@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Cara — `app-69445d54f1688191a72dfaae7f6038af@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CarClever — `app-698c1e794a3481918fad0affa7757784@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CARFAX — `app-698a017782908191a0e574444eec757b@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Cargo CLI — `cargo-skills@openai-curated-remote`；v1.23.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- CarGurus — `app-694461b01ea081918268ff71a7face2b@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CarMax — `app-6984b17734bc819181eef86a269cdae4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Carparts.com — `app-696176165f388191830d24b897017bf3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Cars.com — `app-69e91ee92cf88191894a786d306a2969@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CARS24 — `app-6960ed8bd9508191bcc2297e0210d3ec@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CarsGuide — `app-69b886e9c3d88191b695c9af5ab3d769@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CarSleuth — `carsleuth@openai-curated-remote`；v1.1.1；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- CarsLink.ai — `app-6a5dc6a49e988191b578d2541195284e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CarWale — `app-69a804be51c081918b68832b1ae53c77@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Casepoint — `app-6a58d729af648191accdcc54760186f4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Casepoint Gov — `app-6a6ae6c527108191ad5aef36ea30a7e1@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Cashback Hive: Deals & Coupons — `app-69b5cc9fcc48819184707cee3eded7b4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Catholic Index — `app-699ea491a344819188f612150170a27b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CellFusion C — `app-6a221c8a8570819184b90800f3b7f643@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Cerebrium — `cerebrium@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Chaiz — `app-6a4799ca6e4c81918a2d049e41a0afd9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Champfy — `app-6a1e0e4ef1dc8191acba31bd07b2a73e@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Channel3 Shopping — `app-6a75ed6249248191a24de4fd945c8dbc@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ChefJoJo — `app-69cd67a432948191b2935d0b5ecc2bbe@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Chotot — `app-69782e67a3c0819198e29e2f3b319be1@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Cimri — `app-6954e324410c8191873c4b688022237f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CJ온스타일 — `app-69e0a46f020081919928a3369e7d8b41@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ClickDealer — `app-6a295a19524c8191851041064e00e3c7@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CliqueiMudei — `app-69b805aa29548191a69d8621e75d6d19@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Closai — `app-69ca6831b16c81919ba269a969785039@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Clutch — `app-69aa07b18ec8819194a2c585ea98f46f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- coches.net — `app-69c6947c4908819198cea999b8c20761@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- CogniFit — `app-6a4fa9a00810819194371f17bb0ca8e0@openai-curated-remote`；v1.0.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- College Nation — `app-699d729ff57081918f21c7999dfa9eb7@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Comparis — `app-6a88298889c481918a5b796acdc7742c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Confused.com — `app-69a7f9d9d1f88191ad1b3966c305f563@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Connectlinx — `app-6a2a234c688881919bcd51bc7754be2c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Cook and Scale — `app-6a99c5aad8888191bd2b819eb984eb93@openai-curated-remote`；v1.1.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- Cora — `app-6a481c9adf108191a38a7f8c1a2d7af2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Courtroom5 — `app-6a30d2fd05c88191adc78db28e24442b@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Cowboy Model Finder — `app-69e091c072c0819180eaf0b4c28819d5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Crbonfree — `app-69a88c3025b48191839163b38f7b2f9a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Create Prints — `app-6a09fa1ce9808191901677b6d4acf923@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Daft.ie — `app-6995ca8f0dcc8191a57296a352c22ed2@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Date App Plugin — `date-app-plugin@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- DealPilot — `app-6944919000108191aa92215ac75f15f1@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Deglaze — `app-69fcadaf68148191a21542f48091d67b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Denison Yachting — `app-6a39860c83d88191ac7008a2c684a916@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Develoop — `develoop@openai-curated-remote`；v0.1.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- DEWA — `app-6979a17a49a481919e64da0a47a7c005@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Digimarket — `app-6a4aa6c99a288191be8f5b43676a41a8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Dillr — `app-6a3ee120d2b48191a8feee9d9a4b996c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Din Bostad — `app-6a212790a6648191a52b10823b187e65@openai-curated-remote`；v5.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Diretora Criativa Sell Pro — `diretora-criativa-sell-pro@openai-curated-remote`；v1.0.2；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Dispatcher.City — `app-6a6dd4a313248191b2102b7459ee38be@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- doctorSIM Mobile Topups — `app-6a312ec3f7d4819188700fc54fc90178@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Dolphin Fitness — `app-6a7eeae9c1e88191ab072fb1375d2e31@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Dominio Tech Delivery — `app-6a3b5a966ce08191944c4b8f29ceebf5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- DoneDeal — `app-69441e180ab08191bfa67c85bdd424c6@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- DoorDash — `app-6943126354348191867f3efffccf94f1@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Draft dashapi-publish-version — `app-69f1b85c76dc8191bf56bd40af30616e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Draft dashapi-publish-version — `app-6a058054b0e881918aaefe97ca231b53@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Draft dashapi-publish-version — `app-6a0be9f2b35c819189c640a488387c34@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Draft dashapi-publish-version — `app-6a203ca0b3fc819190113a011950bc66@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- DraftKit — `draftkit@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Drums kit- Learn+improve w AI! — `app-6a451d5c44f881919c7b0c753228a9a7@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Dupe — `app-6949a8ef3c1481918712fd15126dfe6e@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Edmunds — `app-69b2ee120a888191903e1ae8f87b9cf9@openai-curated-remote`；v6.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- eesel Shopping Assistant — `app-694b80dbf6388191898e3552d3d3bd25@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- elfai: Fashion Stylist — `app-69492b098aa481919679a76d5420dd21@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ELKO — `app-6a468345ade48191b26fac3e48c0926b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ELLIE VINCY NAILS — `app-6a82756d9a248191b26fb1930fe91466@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- EMLAKIE — `app-6a7a6345054881919ed7a3c912d69277@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Emlakjet — `app-696a2c4321188191a92cb65fbc2e4943@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Endurance Planner — `app-6a0ea9f85eb48191b42f492cedcfbb2c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Engel & Völkers — `app-6a29247dd3fc8191aa56c8363bdfa2d4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- EscapeTab — `app-6a8a3ce241448191bb592c9674395949@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Etsy — `app-69dfa26ad60081919fb9e3a1a50e3e53@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Experian Insurance — `app-6977a7936efc8191b6eb76cd29332d86@openai-curated-remote`；v5.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Experteer — `app-698ee2bb4c28819197bca2b92c6eba96@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Explorer Bear — `app-69f5fc4c81a88191bd2f7a29564be31a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Eydost Esim — `app-6a651782db148191bb4b975445877c6c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Farmooly — `app-6a851c2b4af881918846fd5707821dd5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Figaro Immobilier — `app-69c2bebd2a8481919951962d1c7209a9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Firehouse Subs — `app-6945bd12ee14819184ce491e3b104da6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Fluent — `app-69e294401b9881919c1f050c35710f0b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- foodora — `app-6a70633cb3d08191bed2d98906da7989@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- foodpanda — `app-6a63064f28848191b51bc747483b59dd@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Fotocasa — `app-69b40837c4148191b5a5ed913835f5ac@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Fotoluce — `app-6a95a9b0a92c8191aaf3c8cf0a1f3090@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Fragella: Discover Your Scent — `app-69502756b9188191821d341877e0e2d4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Freediver — `app-69b8730f92448191a5d433917528943b@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Fresha — `app-6a2030e52eb88191ad6a81fca66bed46@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- FreshBlooms — `app-6999f9bc15388191812a29d80a93ef6c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Fryd — `app-6a01dc64b8148191b322e0f5dc9d4641@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Gathrd — `app-69e54b20439c819196c3ab19b00ea609@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- gethumandesign.com — `app-69cf88a4c838819191d5d95dc3120191@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Getir — `app-6a1173f02cd081919f2912a4f2b5964e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Glow — `app-69de4b512cd8819183e347d1e456343b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Gmarket — `app-6a3105a9510c8191a65eb7e2030f3ddc@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- GospelChannel Church Guide — `app-6a918a8b5e7c8191a13aee40ef088e7b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- GrailPeople Shopping — `app-6a3dde9be7308191b624d8f90d2204a1@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Greystar Apartment Scout — `app-698620ab4f80819182bd121d565d1ceb@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Groupon — `app-695ba984ec088191a98940525c98e575@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Grubhub — `app-69b321b422a881919b21da940baf57b1@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Gumtree — `app-6a228e2eb94881918fc00539402e0758@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Guyal — `app-695409dbd200819180c014be5172aa13@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Guyal — `app-6a1a40850dec8191a636366b3ade5dd1@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Haaretz — `app-69edff348084819194ce1b72b0cce735@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Hausmann Immobilien — `app-6a3d0b46d7d48191989225c74d94b608@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- HelloFresh — `app-6a3ae6a8dcb88191a1fcb538772cfbea@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- HepaPal — `app-6a477049f9d881918e287f264a10c175@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- hepsiemlak — `app-6981e59048848191be52e8fa2c36ca60@openai-curated-remote`；v6.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Here Comes The Guide — `app-69bdb40ef5688191ab84b669476f3572@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Hibbett — `app-699f1b1cac908191b4418f3576a75b3d@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- HireNimbus: Book Home Services — `app-69f340fda2f0819185f56142cca35a29@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Historial de Vehiculos España — `app-6a326efb9af88191b61ad98de64cb855@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Home Connect — `app-69aeca1f4fb081919ca4ac208d305a5a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- HomeBuddy — `app-69b9aa9a11508191927cc429a7329c38@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Homele — `app-6a7ec981a5708191af9a9404ea9e1adb@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- HomesNI Property Search — `app-69f327c9ca948191bedc42cab94fedeb@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Homey — `app-6946bbc90ca4819188f817f992348b98@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Homh — `app-6973961fb9608191b83f674d5b12fdc8@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- HookRadar — `app-6a393d3efbc48191a1b0917410063361@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- HORIZON SHIELD — `app-6a261701cf6c81918e4239980517ff3b@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- HouseToSpot Immobilien — `app-69c15630184081919f01076d56dab4e0@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Housing.com — `app-69a165561758819186bd1e8521ddc68c@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- idealista — `app-6996f481ed0c8191852f9c34c6a97d44@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- IMEB - Eva Buchholz — `app-6a2920eb8a588191b9c6330a603e94b4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Immo der VR Bank Rhein-Neckar — `app-6a3bb5ee42608191b874ef0a781354b6@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Immobiliare.it — `app-69dcbe3a6f308191a189f62097c977c9@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Immobilien Franzen — `app-6a1f0bc182c08191a82909a085365203@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Immobilien immoprofessional — `app-6a20232ebb58819192ed31f53977422a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Imóveis Magiko IA — `app-6a3b147142388191bc2f893b2d3d526a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Imovirtual — `app-6981e6ceb0c48191868bff15712b2348@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Indeed — `app-6982856578088191a6cf4a963662adf0@openai-curated-remote`；v5.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Innovist — `app-69afee443ea081918ae3d085d2ca1534@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Inoreader — `app-698c334305788191b523cf38246ca9e0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Instacart — `app-691eab1e001081919e57189f8b2f03bc@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Instagrocer — `app-6a454b2d99148191bd408d60aaed163b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Internshala — `app-695f41bcf9c48191936f395f1be1ee08@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- IQ Sell My Car — `app-6a62b10073ec819199be3554af80408d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- JapanBox.kz — `app-6a0d71910b9081919f151a4dfc4619a3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Jerry.ai Car Insurance & Care — `app-69615e4380f081919f3024d76fd8ded7@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Jitty Property Search — `app-69442d1fd4f88191856f76655dea022b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Job Search by Jobtome — `app-69b7dfec0c648191b1a0cb3a8289cf0a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Jobicy — `app-6a2f6c66e6348191abac0a9c9716cb89@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Jobs by Wizehire — `app-69a8a8b1c028819193148d22e23fa56c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Journaling with Medome — `app-6a3316f2001881919b8525d622428229@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Just Eat — `app-6a61fb81fd208191a30835fa66df9eee@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Justlife — `app-69940f7bc6548191bd21b75a722df9dd@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Karaca — `app-6a28540d1ab0819195016388cc070a03@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Kelley Blue Book — `app-69b9bb9806488191ab71f55c6cac04c0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Keuzehulp Studio — `app-69495403cf6081918434c00608f34e2c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Kingpin Market — `app-6a340984b04881918ead6c664abb18a6@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Kirah Local Services — `app-6a7790a882e081918f24ab13c009d76e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Klarna Shopping Search — `app-69b416e01ee88191b2d87932be742bf4@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Kleinanzeigen — `app-694a63a053f081918b9a3738bd3640c9@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- KLINGER Immobilien — `app-6a3d598812508191acec86521c44d51c@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Klinger-Vogt Immobilien — `app-6a16adcb24fc8191a889da8699df03bd@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Kokiko — `app-69bcffcf8734819180def1e64d60818a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Korea Concierge — `app-6a766b80051c8191a0821d5b4c5dcedb@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Kukini — `app-6a56dc3a3f108191b446c8c5f8a74849@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- La Centrale — `app-695256821cb4819198a87219d61351d2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- La Dépêche du Midi — `app-6a2a574dcadc819193e6e128f16f55e2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Lalso RSVP — Invites — `app-69eea2e800688191bf8532a4d3d73551@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- LandscaperNow — `app-6a04eabc564881919f1c58b970a37dde@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Landwirt.com — `app-6989d602c3148191a79d5622a894473d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- LatestBuy Gift Finder — `app-6a61d084bbf48191913aa15205847401@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Laundryheap — `app-6992c6ed041881919acdff0663c78164@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Layout — `app-6a5edfa01228819184031eb76c96432b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Le Parisien — `app-69b16708fe4c81919e52e384a0733ccd@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Letra da Lei — `app-6a340f7357f081918671d8cac7544365@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- LFmall — `app-69cb7e6ec5088191a9469aa6f75c9024@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- LG Electronics — `app-69a9ac31aa408191ab38284cffcad4a7@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Lifestyle Helper — `app-69f34c257e348191837391add40db13f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Lifetime Core Championship — `lcc-public@openai-curated-remote`；v1.0.4；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Liftin' — `app-6a61adae381c8191bb830d69d674c522@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Liftosaur — `app-6a5bb283d24481918813e6efbc3d66ad@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- LinkedIn — `app-69949aa62bf48191be5e57a01202beca@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Lissiland — `app-6a1b7e5bd59481919afa59b749bb6bcc@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Little Caesars Concierge — `app-69c186ac1acc81919f4a7faf30baab82@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Loft — `app-69bda0ecbc0881919d6fddb830721187@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Lott Immobilien — `app-6a3d596a3f608191bf8283d5c3b35e1b@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Louis Vuitton — `app-6a43803a94f88191b9909df05ff5012a@openai-curated-remote`；v2.0.3；auth=`ON_INSTALL`；visibility=`LISTED`
+- Love and Lemons — `app-69dea4beafec8191ad87857bd871499a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Lowe’s — `app-6949ae98a000819195c1e363a64c550c@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Lucid Beads — `app-6a288650da788191abac641c7f1f0c9f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Lugg — `app-69482e4ec0c08191967b7187cc2704a7@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Luma — `app-6a82e719c090819198c38d465cf13874@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Lume — `app-69cd104d54308191aa3b6acb549ab5b9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Luxauto — `app-69c10573cd3c819181d1adebad001dec@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Matriz del Destino — `app-6a90aee0e95c8191ae8482cc8fb895b0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Mattress Finder — `app-6a97e4e8a4448191be98a3afa3f5da48@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Maysynthel Shopping — `app-6a84ab2019f48191ac14ef00a8019c92@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Medina Clean — `app-6a729c5ebe4081919459747399866578@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Meetup — `app-6943e63ae0b4819185d8d108167e98cd@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Metaprona — `app-6a60933782748191a74381510fe1089f@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Metz Immobilien — `app-6a468ab04fb081919990214f10c2685d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Midi Libre — `app-6a2fc620f4088191a8710012b5fef22a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Milanuncios — `app-69ccbb3ffc248191a85d54f948607406@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- MiMove — `app-6a073e0e5f0481918b9d8fafbb47337c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Minty — `app-697370f80b8081919f024b93e49a8ab2@openai-curated-remote`；v5.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Mivodo — `app-6a74a77868508191bddd35cfc0812219@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Mondoir.art — `app-69ac46b15ff08191973b374235b22037@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Monnier Paris — `app-6a0444af44a8819189ade3901ce40afd@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Monoblend AI Barista — `app-6a802ea80f6c8191b3c22d9646503042@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Montreat Heating and Cooling — `app-6a15b97fede88191a22ba908ec835b05@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Mortgage Matchup — `app-6a44727314b881919e46130539309dfb@openai-curated-remote`；v2.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- motos.net — `app-69e20acaf7c48191a19ae9baeec8f38f@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- MRV — `app-6a1750c61e00819187aba1cd9b56ad57@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Muju — `app-6a4a69c5381081919f43d22852d2baa6@openai-curated-remote`；v2.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Mumzworld — `app-69ef362620048191971d3b7e7034de54@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Municibid — `app-69f92063584c8191a086fb70b8ed2539@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- MYCOlive — `app-698cd00a264c8191893e213ab2bccccb@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- MyRegistry.com — `myregistry-com@openai-curated-remote`；v2.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- NA Drink Finder — `app-6947349b4970819182bd4902c44a46a2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Nailie Beauty — `app-69e850aba4fc8191a0268ac2d130c7f5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- NameEasy — `app-6a02febc5e0081919a95ff9fbb6366bc@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- NannyFYI — `app-698593c82c2c819191b0a9c6fb89eb97@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Nash Agent — `app-6a2063ffb22081918743651721172c6a@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Neighbor — `app-69447cd272bc8191afc88f90ba481af7@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Nejo — `app-69609ea9703c8191bceca42c51c445ce@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Newegg — `app-69e1e73024748191a47040915470c82d@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Newsify — `app-699ec01259e48191bc0981a4b7917026@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- NiceBabyName — Nameology — `app-6a4c509b3710819193e4d03be7e43495@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- NoshUp — `app-6a7d1de053388191a22609756b736f09@openai-curated-remote`；v1.1.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Nuvemshop — `app-6a2ae47de5e08191962381231866870a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Octopart Component Finder — `app-6994dfe75c6481918fb1531735e4c4f2@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- OLX India — `app-69fc29a6b7f481919049274f924ddece@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Omny — `app-6a4cc0518698819198944cd25d2a536c@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- OneStop — `app-6a6901fce74481918c9a3db48c738f47@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Onsellr Marketplace — `app-6a56f4323d9c8191bb35f36dd8b4db81@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- onX Offroad — `app-69d7fc1e77988191aec4891b19d96da2@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Onyx Coach — `app-6a5d9c7b6070819183af096968306650@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Order by Cash App — `app-6a0218f63798819186a1b0b18a83e9a9@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Ordering.Tools — `app-69f256267d548191baa53a7b798542b4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- OTOMOTO — `app-698c54e054c08191b7980a9a1e126157@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Outfit Lens — `app-69a0eba51b5c81918c4a9f8973869153@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Ovios Home — `app-69c59dc87d808191b78cda59c973dffa@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Paardplaats Horse Finder — `app-699b23e7fe9481919fda5e9bdc6d50ab@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pacelab Intervals — `app-6a6651ce322481919e5b5e4a957b1c8f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Paloma — `app-6943669d08d08191a4fd19bd94f13f4f@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PandaFind — `app-6a0f5ffd83d48191804db94fab92add0@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pantry Persona — `app-69adad9bda08819187d81b717f588434@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pararius — `app-6a2a9f5229348191b67a297741777f46@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Patriot Conceptions — `app-694d16dd066c8191b123b5d9bcf3a5c5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pazarama — `app-69f854aa7a748191a5ddc48f183e3539@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- PC Express — `app-6944b4329b048191a7bb3376cb1725fc@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pearl Auto — `app-6a184373d4b48191aca1d98bb8a05dcd@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Penny — `app-6965466accf0819197b9e502e7326b43@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Perchli Property Search — `app-6a83873578e481919bd787b146af7e31@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Peristyle Grocery Cart — `app-6a49382adf148191b86d3a83ad0c3d8b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Petco — `app-69aee91207a08191851ad93dcc71f69e@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Petlume — `app-69f5a507320c819199c03a638bc49734@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PetPals — `app-697047972e8c8191a13a465c9480d508@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Photographer Finder by HB — `app-6a1552711aa08191864a7ba0979b0f54@openai-curated-remote`；v6.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Polypo — `app-6a54afe1cb808191b0c364147321755c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Popeyes — `app-69447b888f5481918715870fb1a3cc16@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Poshmark — `app-6a860c1e1308819198e318e1d21f8e81@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Powerly — `app-6948546f43f081918ccc4c9ef63e3ce1@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Prada — `app-6a2c1e240cf081918fd8e08aa140de49@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pregnancy Wheel — `app-6a4a695cc0f881918e9e0dc4c6fc37c5@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Pricey- monitor+history+alerts — `app-6978cefe33448191ac463fdda027ba08@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Print.com — `app-6a7f07c5917881919fdfd03997469c43@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- PrintA — `app-694338ba59d48191910c5b35fc604501@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Private MD Labs — `app-695c70d5bb648191a156ddd85c967bf6@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Product Hunt — `app-69b7bed23a9481919d2378ab225cddeb@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Product Link Expander — `app-6a414f68d4e481918cffd0137b8bb619@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ProEigentum Immobilien — `app-6a16c49819348191a9f8924ee41a66bb@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Progressive Clarity — `progressive-clarity@openai-curated-remote`；v0.4.4；auth=`ON_INSTALL`；visibility=`UNLISTED`
+- Promocodes.com — `app-69a5df2a72d48191b607f926c389d948@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Propusher — `app-6a880b6e2e1c8191a676d751eacd9fff@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Public Storage — `app-69c4268002b08191986134e59fa42945@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- QuintoAndar — `app-6967a44d66348191b91c9bf4e417794e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Quoted — `app-6961340b9ef08191b3b6bc3930b80e09@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Rakhys — `app-694cfc47f9d48191b00b9cb304d5e12c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Rakuten Search Helper｜楽天市場検索 — `app-6a4122be97448191b46b8fd76c5669e0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Raptive Food — `app-69743930d450819191231c74b8e6f3f6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Real Random — `app-6985a21b1db081918cdf76468346349a@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- RealAI — `app-6a60f7f4a744819194ab9d1344b9178c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- realestate.com.au — `app-6943a66cd50881918bee527e5fbdcde3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Realtor.com — `app-694564c08f748191bae28af902356838@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- RecipeBee — `app-6a7aa50bc124819198594b10891ffdbc@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Red Estelar — `app-6a515c3fc8748191b0f6457f017376d1@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Redfin — `app-69446e62b0448191925a9c3398500f72@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Refermate — `app-69617757f5c08191ade1cca6f0a1943c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- RemAI — `app-69f3733aea5c8191972146733a985d2d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- REMAX Europe — `app-6a4c25168a5c81918bdd310b7cb816d3@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- REMAX Turkiye — `app-6a8d35609a748191a4c10bd428d1836b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Remode — `app-6a2e99a87be081918c1d67804a006b51@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- RemodelerIQ — `app-6a47e8e914688191a099b19e8edc717f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Rentals.ca Rental Search — `app-695d14a01a7081919eb38ffc60d1706b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- RentalSource — `app-6a277034f06881918675b46b5749842f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- RentCafe — `app-69bbcee644ec819184f2fa9217211861@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- RideLogger — `app-69c2fc3d3ab48191b9ece003a4e34c89@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- RIFO Home — `app-694af876013c8191ac0c6b83e05a2a1b@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Rilev — `app-6a0a8e670a648191a254f804619b91d7@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- RivetPoint Careers — `app-6a20cdbd19b88191a86183b0d48b3656@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- robin — `app-69440fd8462c8191a40e145c724ce509@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Rolf Automobile Showroom — `app-69b6a597ae748191997f2a90e1b9d456@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- RoTV Guide — `app-6a57b70342308191a15130463f6a5995@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Rozetka: інтернет гіпермаркет — `app-69d380220f148191b062b1a01ca30be4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Run The Day — `app-69a1473949b88191857ad88246d58c09@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Safe2Sign: Contract Risk Check — `app-6963606dd8e081919e40c8808349e47b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SafeBite — `app-6a8fe4569bd88191b2a92b698fb91c4c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Safeway — `app-6a51822f866c8191bc04373a796eb243@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SaltyBytes — `app-6a4d69ec9ef88191a93ff7e1f65335ba@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sam's Club — `app-6a3eb4bdbe688191badec8f7642fa3a9@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SAMRUM — `app-69dd0fdc40c8819194a357f4cecb440d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sangria — `app-6a3779d9c3348191b5b7c418498bbdd1@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sauna Guide Quotes — `app-6a91e2287e8c8191ae096cdb0e87e5c1@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ScanGym — `app-698bb846d32c819195ef99eb55fc7ec8@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Seel — `app-6a3e593a7a88819193ace7ea4a418067@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Semana Santa Valladolid — `app-6a7f4ae72d4c8191a49e389d14b37800@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SEPHORA — `app-69ba263029ac81918336512fcaf6fcc5@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Share-A-Cart — `app-69c4399e82a88191b24ac18a3d981bca@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Shipal — `app-69f52db368a881919443d6b1c0e1735d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Shipt — `app-69861f9aceb081919bbd4165a07b3014@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Shop — `app-6982cfb482bc81918416ec35e7cc90e5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ShopBack — `app-6984364a642c8191875c8f5523d9e54a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Shoppable — `app-6a4283dd98148191afa6d85622cf6325@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Shopperoo — `app-698224085fbc81919ab84f6f42f63c7b@openai-curated-remote`；v2.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- ShotPulled — `app-6a7c58989aa081919f4658ff5986e174@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Simple World Clock — `app-6959382125588191a2e193f66ee58035@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Simply-Wedding — `app-69e3524ce59081918fa3a92641e453ca@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SimplySefer — `app-6a468861ebb8819193e39ed7f6c441f4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Skillmap Pro — `app-6a64fcfd335c81918cf8a0e89b0bc3c3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SKW Immobilien — `app-6a5a0e01351481918283535fc2fb9748@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Skylit Studio Custom Gifts — `app-6a0c679f4dd08191b7a7a48d3cdc8c95@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SmartCustomer — `app-699dd933e3a0819187311903b4a24805@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Softonic — `app-69540437a10c8191835329e67f68cfd8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Sonnenbad Kestrich — `app-6a80873a27a481918724e945caa0c0cf@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Soul Family AI — `app-6944188e99208191b83d683b2c160d9d@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Spaartje — `app-6959348f2a188191a31e61d852c57861@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SpaceCloud Global — `app-69eb20a44aac81919057a495f364903b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Specialized Bicycle Components — `app-69de7814144081919b4ce55aebeb509c@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Spee24 Shopping — `app-6a3063973c708191b47aa3b3ebc495d0@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- SpoonPal — `app-6a03a4dcc1888191a47978a43e9ffdf5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Spotahome — `app-6a15610ca5b081919a90e84aba7eceb6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Square Yards — `app-69c57a96868c8191a2974977e9b89195@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Standvirtual — `app-69c2b84775a88191be24591433fbfd30@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Starbucks — `app-69cf433334cc8191951af77fbe29f96c@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Stars In Hands Gift Studio — `app-69f7b1eba45c819185500c6a1977d968@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Steer Astro — `app-69655fed917081918a100b069ceb963f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- StyleCliq Salon Booking — `app-69ff25d774688191923ddf755696543f@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Swiggy Food — `app-6a3de8146ae4819186b6799a5d907074@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Systembolaget — `app-69ccd8330a608191b0bcd015d6b8f973@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TaqMan Assay Search — `app-6a16897793d081919c779599b07c5550@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Target — `app-6923772ef3d48191b6b18899af1cb037@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Tarot — `app-6943a2c078b0819188de39e4fe168d9b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Tastewise — `app-6a4d08736ee48191b4613778ade9b663@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Tawadoo: Buy, Sell, Auctions — `app-6a1e9b4d435c819197612acef1d477cb@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TechSource Marketplace — `app-6a04c019f7ac8191a76215cf7bf77752@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Tessie — `app-6a06af11448c819197403537fadb90c1@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Tessun Immobilien — `app-6a0ec1f7d2ac8191823fcd77e57efa3c@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Texas Electricity Plans — `app-6947056e2a8c8191a1e0b1a46b9c692c@openai-curated-remote`；v5.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- The Knot — `app-6948281ec3b8819192a431bb40b2c598@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- The Lonely Door — `app-69b0fb9733e88191848d657a4c871893@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- The Wildfire tracker — `app-69eb448f4f6c8191807164bbd286e157@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Thomas Franck Immobilien — `app-6a3d5936cef08191856faa2c825f921a@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Thumbtack — `app-68f865a554948191bd425efa4c0ef28b@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TiendaNube — `app-6a1de605376c8191a4eddafe1866159f@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Tillys — `app-69b07f4ee2c08191af4e2950096a046f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Tim Hortons — `app-695276ca00f88191bdf068763add308e@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Tixel — `app-6a33bb40ccbc81919e7e89ac89c7c80e@openai-curated-remote`；v2.0.2；auth=`ON_INSTALL`；visibility=`LISTED`
+- Tomorrow.io Weather — `app-694d197c90948191a51098efce20c259@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Tonita — `app-69619eb270748191a34b2ac1db6a18c4@openai-curated-remote`；v5.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Trail Hits:Bicycle Maintenance — `app-6a4d06bf3c388191a13e291868382aeb@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TriAstra Astrology & Saju — `app-699eac35bfd481919778eb627e41f5e1@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Trocafone — `app-69f9d727ad788191b9e4a8aca2755a6f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Trovaprezzi.it — `app-69df5de50f248191bf4c630c290cd381@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- True Sky — `app-69490a4a06148191a0dd78606a3dbf1f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- TuEspacioPR — `app-6a165bf058208191b694d46e7f567a5a@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Uber Eats — `app-692fc45571d881919c408fdaa2b92d6c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- UltraFit360 — `app-6a4441e73e1081919290c5c6c9d6ca3a@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Unni — `app-6a222b08034c8191971de848048156c5@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Updater Internet Store — `app-69442604c7a48191bd7867f76d03dae5@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Vaktim — `app-69cfafb37d9c8191a4cd21f5ebfc5a54@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- VANA — `app-6a74c64e611081919a3c0b2e001d20e3@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- VeloElec & Co — `app-6a4193a950f88191a1746b604ae83e52@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Veto Pro Pac — `app-6a1971e9eea48191933c571da8165c10@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- VoiceBit — `app-6a07e9977c448191aca6c3a395d65bd1@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- VW Sign & Drive — `app-69d78f6a21e48191aae6d14090bc7194@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Wallector — `app-696405d078bc8191ab68d378bae9b4bb@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Walmart — `app-69b0921773588191a651c86809c15ed7@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Weather by WindBorne — `app-6a970dea8db08191acaf530cbe5e8d5c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Weavify — `app-69e1f5278ed08191b4424c1cafde41e6@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- WebAZ Shopping — `app-6a619574f5a48191a1d9bb5d3f185807@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Website Launches — `app-6a35d326640c81918988edaf8b3d0b34@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- WeBuyCars — `app-6a5de968b4088191934c6eb71de8661b@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Wellness Coach — `app-6a4b0e4e1e2c81918db8fb3336c7003c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Whatjobs — `app-6a34f8f6261c8191aac9bc8d7db3502f@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Who What Wear — `app-6a0c3f3f51e88191851fe3637e324990@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Wild Calf Coffee — `app-6a5a41f64c9881918fc71ad5d84c1c15@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Workopia — `app-69d48d1113e88191954bf235f0a87a89@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- WunderCineMate — `app-6a4e76579efc81919353c925b47abc42@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- YachtWorld — `app-69dd680fdb748191ad028d499c2328a9@openai-curated-remote`；v1.0.1；auth=`ON_INSTALL`；visibility=`LISTED`
+- Yapay Zeka'nın Boyner'i — `app-69c64c016c3c8191a380e1b1d4a3cffe@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Zen Shopping — `app-6944c4eec37c8191839ab9eafaa2f1f4@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Zillow — `app-68d579f7b0948191a7da3124a3b560f7@openai-curated-remote`；v6.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Zinde AI Free Calorie Tracker — `app-6a28188ff0308191abc0698e30c5d273@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- ZipRecruiter — `app-699e10e658f4819189f4a885540cbf0f@openai-curated-remote`；v4.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Zola — `app-6944237ed76c8191aa27dfa79198aeca@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Zumper — `app-6944bb2abac08191b2584a3ac4a1c448@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- Реалистимо — `app-6a0ccec2e2cc819184dcad41939f77cb@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- 무신사 — `app-6948b40904d08191b61d4556e40b1ca9@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- 아모레몰 AMORE MALL — `app-697ab8ecb004819180d0e574ba5d4ff8@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- 올리브영 — `app-6a3b7442a1388191b547e6e406d181ba@openai-curated-remote`；v3.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- 요기요 — `app-6944c51054388191a007431b1f1b71b2@openai-curated-remote`；v2.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- 우리동네GS — `app-6a6966c5f55c81919d7657209faff3e5@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- 이랜드몰 ELAND MALL — `app-69eea11ac5a0819182c2955bde08b54c@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- 전자랜드 — `app-69d5dfbbaa3c81918a2a63fe6cf4051d@openai-curated-remote`；v1.0.0；auth=`ON_INSTALL`；visibility=`LISTED`
+- これいくら？｜価格・中古相場チェック — `kore-ikura-price-check@openai-curated-remote`；v0.1.0；auth=`ON_INSTALL`；visibility=`UNLISTED`
+
+## 6. 边界声明
+
+- 这是本账号、本 Desktop runtime、该时点的 registry 快照，不是 OpenAI 全球历史、私有或其他工作空间插件全集。
+- 页面目录可能实时变化；本次复核期间 `sites@openai-bundled` 已从可用列表消失，因此后续比较必须使用快照时间。
+- 页面/registry 出现不证明外部账户已连接、MCP 已认证、skill/tool 已加载或能力可调用。
+- 本文件只做 MECE 清单，不做质量排名、安装建议或权限审计。
+
