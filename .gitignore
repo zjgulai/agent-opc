@@ -1,0 +1,33 @@
+# ==== 私密内容硬挡（INTEGRATION_PLAN.md §3，永不入库）====
+
+# 原始语料：含真实会话、凭据、邮箱、本地路径
+_raw/
+_archive/
+_template/
+
+# handbook 内部文件：凭据清单与安全漏洞细节
+**/books/凭据泄漏清单*.md
+**/books/实战演练-场景E*.md
+
+# intelligence 源码与受保护运行时不进仓（成品白名单由 scripts/verify-public-safety.mjs 校验）
+**/protected-runtime.json
+**/src/data.json
+**/.data-app-offline/
+**/.data-plugin-version
+**/.openai/
+
+# ==== 通用本地产物 ====
+
+.DS_Store
+*.log
+__pycache__/
+*.pyc
+*.tsv
+
+# ==== 本仓工作产物 ====
+
+# Pages 组装输出（由 scripts/assemble-pages.mjs 生成）
+.pages-dist/
+
+# 本地审计轨迹（show-me-your-work，不随仓库发布）
+.audit/
