@@ -5,6 +5,8 @@
 >
 > 公开仓：[zjgulai/Session_Agent](https://github.com/zjgulai/Session_Agent)
 
+> **状态（2026-12-05）**：本工程已并入 monorepo [zjgulai/agent-opc](https://github.com/zjgulai/agent-opc) 的 [`handbook/`](https://github.com/zjgulai/agent-opc/tree/main/handbook) 目录。本仓库归档留存，后续更新在 agent-opc 进行。
+
 ---
 
 ## 一、成品清单
