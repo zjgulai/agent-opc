@@ -38,4 +38,4 @@ push `main` 后，GitHub Actions 运行 `scripts/verify-public-safety.mjs` 与 `
 ## 状态
 
 - 2026-12-05：monorepo 整合启动，Atlas 以 subtree 迁入（历史完整保留，收据 SHA 均可解析）。
-- 各子项目自身状态见其目录内 `PLAN.md`。
+- Atlas 状态见 `atlas/PLAN.md`；handbook 状态见 `handbook/README.md`。

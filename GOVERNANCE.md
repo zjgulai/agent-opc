@@ -26,7 +26,7 @@
 本仓库未设统一 LICENSE（待定项）。各目录内容按其自身边界理解：
 
 - **`atlas/`**：不替外部插件说明、上游 Skill 仓库或第三方数据声明新许可；短元数据与研究映射的边界见 `atlas/README.md` 许可一节。
-- **`handbook/`**：手册与方法文本权利归作者；引用的外部会话内容已按蒸馏方法脱敏。未另设许可证（待定项）。
+- **`handbook/`**：Apache-2.0（`handbook/LICENSE`，随 Session_Agent 已发布边界迁入）；引用的外部会话内容已按蒸馏方法脱敏。handbook 的公开边界以 Session_Agent 发布仓为准，不包含本地未发布的 `PLAN.md` 与 7 个语料构建脚本。
 - **`intelligence/`**：成品由受保护运行时的本地应用生成，运行时许可未确认。仓库只分发成品 HTML 供浏览，不包含、也不暗示源码或运行时的再分发授权。
 - **顶层**（README、AGENTS、GOVERNANCE、scripts）：仓库结构与治理文档，许可随待定项一并决定。
 

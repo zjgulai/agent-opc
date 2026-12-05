@@ -7,7 +7,7 @@
 1. 本文件（全仓硬边界）。
 2. 按任务目录进入：
    - `atlas/`：先读 `atlas/AGENTS.md`，涉及界面再读 `atlas/design-qa.md`，涉及工作流术语先读 `atlas/CONTEXT.md`。
-   - `handbook/`：先读 `handbook/README.md` 与 `handbook/PLAN.md`；改动出卡口径先读 `handbook/books/元层-蒸馏方法.md`。
+   - `handbook/`：先读 `handbook/README.md`；改动出卡口径先读 `handbook/books/元层-蒸馏方法.md`。
    - `intelligence/`：只有成品 HTML 与 PROVENANCE，无源码可改；数据问题回到本地源项目处理。
    - `research/`：改抓取或同步脚本前读 `research/build-plugin-research.mjs` 头部注释。
 3. 顶层文档：`README.md`（结构）、`GOVERNANCE.md`（私密、许可、发布）。
