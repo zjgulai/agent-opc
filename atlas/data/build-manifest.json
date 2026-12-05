@@ -1,0 +1,420 @@
+{
+  "schemaVersion": 4,
+  "generatedAt": "2026-09-16T20:20:25.397Z",
+  "artifact": "public/index.html",
+  "artifactBytes": 3185750,
+  "artifactSha256": "13d39658e06a11ebe33f203bf1d0f9dc908b9eface7e2e9fcc84d4a1817e589e",
+  "pluginCount": 4184,
+  "moduleCount": 14,
+  "agenticProjectCount": 81,
+  "agenticSkillCount": 96,
+  "embeddedData": {
+    "encoding": "gzip-base64",
+    "jsonBytes": 15095875,
+    "gzipBytes": 2298005,
+    "encodedBytes": 3064008,
+    "sha256": "025d05e9b2cb71455c06bd4aea6d77ddc0f718b04960e9267353ad45e0da529a"
+  },
+  "skillCoverage": {
+    "frozenSkillCountClaims": 5405,
+    "evidenceRows": 5425,
+    "frozenExact": 5202,
+    "localBundleExact": 13,
+    "currentVersionDrift": 210,
+    "pluginExact": 4114,
+    "pluginLocalExact": 10,
+    "pluginDrift": 52,
+    "pluginHistoricalMissing": 6,
+    "pluginsWithGap": 54
+  },
+  "agenticCoverage": {
+    "repositoryCount": 81,
+    "workbenchProjects": 20,
+    "watchlistProjects": 42,
+    "excludedProjects": 19,
+    "directSkillProjects": 31,
+    "packageBoundProjects": 13,
+    "wrapCandidates": 20,
+    "referenceOnly": 17,
+    "quarantined": 0,
+    "rawSkillPaths": 8779,
+    "repoUniqueSkillBlobs": 4326,
+    "curatedSkillCount": 96,
+    "featuredSkillCount": 40,
+    "benchmarkCohortCount": 40,
+    "expandedCapabilityCount": 56,
+    "expandedNativeSkillPathCount": 53,
+    "expandedWorkflowCandidateCount": 3,
+    "expansionBatchCounts": {
+      "role-expansion-v1": 32,
+      "role-expansion-v2": 24
+    },
+    "workflowRelationCount": 14,
+    "workflowBoundSkillCount": 24,
+    "nativeSkillPathCount": 91,
+    "workflowCandidateCount": 5,
+    "roleAssignmentCount": 149,
+    "roleCoverageByModule": {
+      "M00": {
+        "core": 2,
+        "review": 3,
+        "visualize": 2,
+        "summarize": 2
+      },
+      "M01": {
+        "core": 2,
+        "review": 3,
+        "visualize": 2,
+        "summarize": 2
+      },
+      "M02": {
+        "core": 3,
+        "review": 2,
+        "visualize": 2,
+        "summarize": 2
+      },
+      "M03": {
+        "core": 1,
+        "review": 2,
+        "visualize": 2,
+        "summarize": 2
+      },
+      "M04": {
+        "core": 2,
+        "review": 2,
+        "visualize": 2,
+        "summarize": 2
+      },
+      "M05": {
+        "core": 4,
+        "review": 2,
+        "visualize": 2,
+        "summarize": 2
+      },
+      "M06": {
+        "core": 4,
+        "review": 2,
+        "visualize": 3,
+        "summarize": 4
+      },
+      "M07": {
+        "core": 3,
+        "review": 2,
+        "visualize": 2,
+        "summarize": 2
+      },
+      "M08": {
+        "core": 5,
+        "review": 4,
+        "visualize": 4,
+        "summarize": 2
+      },
+      "M09": {
+        "core": 1,
+        "review": 6,
+        "visualize": 2,
+        "summarize": 4
+      },
+      "M10": {
+        "core": 2,
+        "review": 3,
+        "visualize": 4,
+        "summarize": 3
+      },
+      "M11": {
+        "core": 2,
+        "review": 6,
+        "visualize": 3,
+        "summarize": 2
+      },
+      "M12": {
+        "core": 2,
+        "review": 2,
+        "visualize": 3,
+        "summarize": 3
+      },
+      "M13": {
+        "core": 2,
+        "review": 3,
+        "visualize": 3,
+        "summarize": 4
+      }
+    },
+    "runtimeVerified": 0
+  },
+  "agenticBenchmark": {
+    "suite": {
+      "id": "opc-instruction-calibration-2026-09-16",
+      "status": "harness-calibration-only",
+      "suiteSha256": "41d34ac88e1835b303ead2e4d3a15c06d703f2c7ab4aa9598161dfa51a8780d6",
+      "protocolSha256": "4209c47641d2301ffd1f769b3099de0f31c5170337b093781d6dc09e003dc9c2",
+      "candidatesSha256": "d92a1fe8793c7312d17f356ec0ebf11b4d97064255f5dbccef36e5fc50e0929f",
+      "model": "gpt-5.6-luna",
+      "reasoningEffort": "low",
+      "codexVersion": "codex-cli 0.145.0",
+      "sandboxPolicy": "codex-read-only-network-disabled",
+      "fixtureCountPerCandidate": 1,
+      "replicatesPerArm": 2,
+      "semanticJudge": "not-run",
+      "promotionAllowed": false,
+      "executorQualification": "passed",
+      "scorerQualification": "failed-needs-v2"
+    },
+    "coverage": {
+      "plannedCandidateCount": 40,
+      "firstWaveCandidateCount": 12,
+      "calibrationCandidateCount": 4,
+      "completedRuns": 16,
+      "baselineRuns": 8,
+      "skillRuns": 8,
+      "isolatedMaterialized": 4,
+      "isolatedInstalled": 0,
+      "smokeTested": 0,
+      "taskBenchmarked": 0,
+      "promotedToDefault": 0
+    },
+    "calibrationReview": {
+      "executor": "All 16 runs completed, all eight Skill arms read the frozen SKILL.md, baseline arms did not, and all workspaces were unchanged.",
+      "scorer": "Not qualified. The term matcher was sensitive to language and numeric variants, two candidates showed high replicate variance, and one fixture saturated at 100 in both arms.",
+      "network": "Web search was disabled and no network command was observed; OS-level egress denial was not independently proven.",
+      "nextAction": "Freeze a v2 multilingual semantic assertion format, add adversarial fixtures, calibrate an independent blind judge, then rerun the 12-candidate first wave."
+    },
+    "boundary": "One deterministic calibration fixture per candidate is insufficient for ranking or promotion. Delta values are diagnostic only and must not be used to rank candidates."
+  },
+  "agenticSource": {
+    "listUrl": "https://github.com/stars/zjgulai/lists/agentic-tools",
+    "capturedAt": "2026-09-16T05:19:10.149Z",
+    "evaluatedAt": "2026-09-16T18:38:04.285Z",
+    "membershipSha256": "912d4f33a5e1cdf38e1312bd6687d6cf6f8d4331552dc732b7ba96eed57e5bc9",
+    "repositoryCount": 81
+  },
+  "moduleCounts": [
+    {
+      "id": "M00",
+      "plugins": 768,
+      "skills": 220,
+      "agenticProjects": 11,
+      "agenticSkills": 9,
+      "agenticRoles": {
+        "core": 2,
+        "review": 3,
+        "visualize": 2,
+        "summarize": 2
+      },
+      "review": 726
+    },
+    {
+      "id": "M01",
+      "plugins": 44,
+      "skills": 229,
+      "agenticProjects": 4,
+      "agenticSkills": 9,
+      "agenticRoles": {
+        "core": 2,
+        "review": 3,
+        "visualize": 2,
+        "summarize": 2
+      },
+      "review": 36
+    },
+    {
+      "id": "M02",
+      "plugins": 1272,
+      "skills": 994,
+      "agenticProjects": 7,
+      "agenticSkills": 9,
+      "agenticRoles": {
+        "core": 3,
+        "review": 2,
+        "visualize": 2,
+        "summarize": 2
+      },
+      "review": 1081
+    },
+    {
+      "id": "M03",
+      "plugins": 269,
+      "skills": 185,
+      "agenticProjects": 2,
+      "agenticSkills": 7,
+      "agenticRoles": {
+        "core": 1,
+        "review": 2,
+        "visualize": 2,
+        "summarize": 2
+      },
+      "review": 212
+    },
+    {
+      "id": "M04",
+      "plugins": 62,
+      "skills": 207,
+      "agenticProjects": 1,
+      "agenticSkills": 8,
+      "agenticRoles": {
+        "core": 2,
+        "review": 2,
+        "visualize": 2,
+        "summarize": 2
+      },
+      "review": 37
+    },
+    {
+      "id": "M05",
+      "plugins": 77,
+      "skills": 362,
+      "agenticProjects": 2,
+      "agenticSkills": 10,
+      "agenticRoles": {
+        "core": 4,
+        "review": 2,
+        "visualize": 2,
+        "summarize": 2
+      },
+      "review": 63
+    },
+    {
+      "id": "M06",
+      "plugins": 230,
+      "skills": 424,
+      "agenticProjects": 8,
+      "agenticSkills": 13,
+      "agenticRoles": {
+        "core": 4,
+        "review": 2,
+        "visualize": 3,
+        "summarize": 4
+      },
+      "review": 157
+    },
+    {
+      "id": "M07",
+      "plugins": 20,
+      "skills": 111,
+      "agenticProjects": 10,
+      "agenticSkills": 9,
+      "agenticRoles": {
+        "core": 3,
+        "review": 2,
+        "visualize": 2,
+        "summarize": 2
+      },
+      "review": 9
+    },
+    {
+      "id": "M08",
+      "plugins": 220,
+      "skills": 731,
+      "agenticProjects": 6,
+      "agenticSkills": 15,
+      "agenticRoles": {
+        "core": 5,
+        "review": 4,
+        "visualize": 4,
+        "summarize": 2
+      },
+      "review": 151
+    },
+    {
+      "id": "M09",
+      "plugins": 484,
+      "skills": 1005,
+      "agenticProjects": 5,
+      "agenticSkills": 13,
+      "agenticRoles": {
+        "core": 1,
+        "review": 6,
+        "visualize": 2,
+        "summarize": 4
+      },
+      "review": 371
+    },
+    {
+      "id": "M10",
+      "plugins": 115,
+      "skills": 323,
+      "agenticProjects": 2,
+      "agenticSkills": 12,
+      "agenticRoles": {
+        "core": 2,
+        "review": 3,
+        "visualize": 4,
+        "summarize": 3
+      },
+      "review": 59
+    },
+    {
+      "id": "M11",
+      "plugins": 41,
+      "skills": 123,
+      "agenticProjects": 5,
+      "agenticSkills": 13,
+      "agenticRoles": {
+        "core": 2,
+        "review": 6,
+        "visualize": 3,
+        "summarize": 2
+      },
+      "review": 33
+    },
+    {
+      "id": "M12",
+      "plugins": 522,
+      "skills": 427,
+      "agenticProjects": 6,
+      "agenticSkills": 10,
+      "agenticRoles": {
+        "core": 2,
+        "review": 2,
+        "visualize": 3,
+        "summarize": 3
+      },
+      "review": 357
+    },
+    {
+      "id": "M13",
+      "plugins": 60,
+      "skills": 84,
+      "agenticProjects": 12,
+      "agenticSkills": 12,
+      "agenticRoles": {
+        "core": 2,
+        "review": 3,
+        "visualize": 3,
+        "summarize": 4
+      },
+      "review": 30
+    }
+  ],
+  "sourceCommits": {
+    "vibecoding": "d0a611e7d86939ba873af2bd5e686e64b07f85ea",
+    "shuorenhua": "5a9eafefe03807404135f4d2ee4f42fe61d58759"
+  },
+  "sourceHashes": {
+    "snapshot": "6493698e13c32a6cd37569740c1447e4317dda623c215cdbe7ca16d443c6823b",
+    "catalog": "e40780b23c984b5970d9e1f60aeff377233e1fe489f7c1eb6d20e0b21f44a0c6",
+    "agenticSource": "0ad9a5508ba63223366392829140bc2c471b549e2c91aa20b089e197768a3c27",
+    "agenticEvaluations": "71d823a275b77346a1608d6481f0780bae37ad885cc9ffc688f05475b1444975",
+    "agenticRoleCuration": "2157940dd14b15ae32eb01f0f07d60625650a1b397ed5fa6e4c4bd7a843594e1",
+    "agenticBenchmark": "6ad81332f3eb8c8c798436adc3d72aace923bff54a95311b6be276c394647650"
+  },
+  "checks": {
+    "canonicalPluginIdsUnique": true,
+    "exactlyOnePrimaryModule": true,
+    "skillParentsResolved": true,
+    "coreThreePresent": true,
+    "cspBeforeStyleAndScript": true,
+    "noExternalRuntimeResources": true,
+    "noLocalAbsolutePaths": true,
+    "readyNowClaims": 0,
+    "agenticParentsResolved": true,
+    "agenticFeaturedRanksContiguous": true,
+    "agenticRoleRanksContiguous": true,
+    "agenticRuntimeVerifiedClaims": 0,
+    "benchmarkCalibrationRuns": 16,
+    "benchmarkTaskVerifiedClaims": 0,
+    "benchmarkPromotions": 0,
+    "workflowRelationCount": 14,
+    "workflowBoundSkillCount": 24
+  }
+}

@@ -1,0 +1,1335 @@
+{
+  "schemaVersion": "agentic-role-curation.v1",
+  "policy": {
+    "purpose": "把 Agent 能力按全栈节点和工作角色组织，不把发现、静态审阅、试跑和正式验证混为一谈。",
+    "candidateRule": "冻结来源、路径、版本和边界后即可进入候选库；只有完成受控试跑或任务 benchmark 后，才能提高验证结论。",
+    "workbenchRule": "每个节点分别给出主执行、Review、可视化、总结交接能力；同一能力可服务多个节点，但每个分配都必须说明覆盖方式。",
+    "benchmarkRule": "原始 40 条候选继续构成 v1-40 benchmark 队列；扩展候选不自动进入既有校准与排名。"
+  },
+  "roles": [
+    { "id": "core", "label": "主执行", "question": "谁来把这一步做出来？", "validation": "结果正确、范围完整、时间与副作用可控" },
+    { "id": "review", "label": "Review", "question": "谁来找错、找漏、挑战假设？", "validation": "缺陷召回、误报、严重度与建议可执行性" },
+    { "id": "visualize", "label": "可视化", "question": "谁来把关系、状态和差异画清楚？", "validation": "结构保真、无虚构关系、可读性与移动端表现" },
+    { "id": "summarize", "label": "总结交接", "question": "谁来留下事实、决定、缺口和下一步？", "validation": "事实、来源、决定、负责人和下一步不丢失" }
+  ],
+  "admissionLevels": [
+    { "id": "source-confirmed", "label": "来源已冻结", "claim": "只证明来源、版本和载体存在" },
+    { "id": "static-reviewed", "label": "静态已审阅", "claim": "读过说明并标明依赖、副作用和适用边界" },
+    { "id": "controlled-smoke", "label": "受控试跑", "claim": "在隔离范围完成代表性最小任务" },
+    { "id": "task-benchmarked", "label": "任务已对照", "claim": "通过预注册任务、对照组与合格评分器" }
+  ],
+  "additionalCapabilities": [
+    {
+      "repo": "K-Dense-AI/scientific-agent-skills",
+      "path": "skills/peer-review/SKILL.md",
+      "name": "证据边界同行评审",
+      "slug": "peer-review",
+      "primaryModule": "M02",
+      "secondaryModules": ["M12", "M13"],
+      "fitScore": 91,
+      "effectClass": "local-artifact",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "review",
+      "requirements": ["授权的论文、方案或研究材料", "研究类型、证据范围和审查标准"],
+      "coreThree": {
+        "does": "按证据强弱检查研究主张、方法、报告规范和未披露限制，产出可追溯的审查意见。",
+        "conditions": "只处理获授权材料；科研审查必须保留人类责任，不能把模型意见写成正式裁决。",
+        "proof": "用一份带已知缺陷的材料盲审，核对关键缺陷召回、误报、证据引用和严重度排序。"
+      },
+      "limitations": ["偏科研语境", "同目录 references、assets 与 scripts 需要一起核对"],
+      "selectedReason": "Review 结构完整，明确区分证据、推断与人类责任。"
+    },
+    {
+      "repo": "phuryn/pm-skills",
+      "path": "pm-product-discovery/skills/analyze-feature-requests/SKILL.md",
+      "name": "功能请求审查",
+      "slug": "analyze-feature-requests",
+      "primaryModule": "M03",
+      "secondaryModules": ["M04"],
+      "fitScore": 88,
+      "effectClass": "local-artifact",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "review",
+      "requirements": ["原始功能请求与用户来源", "战略目标、成本和风险口径"],
+      "coreThree": {
+        "does": "把零散功能请求按主题、战略一致性、影响、工作量和风险拆开审查。",
+        "conditions": "必须保留原始样本和反例；归类结果不能替代真实用户研究。",
+        "proof": "用一组含重复、冲突和低价值请求的样本复核主题归并、优先级依据和遗漏率。"
+      },
+      "limitations": ["提示框架不是用户证据", "优先级仍需业务负责人确认"],
+      "selectedReason": "补齐需求发现节点的专用 Review，而不是泛用代码审查。"
+    },
+    {
+      "repo": "phuryn/pm-skills",
+      "path": "pm-ai-shipping/skills/intended-vs-implemented/SKILL.md",
+      "name": "意图与实现差距审计",
+      "slug": "intended-vs-implemented",
+      "primaryModule": "M09",
+      "secondaryModules": ["M05", "M10"],
+      "fitScore": 94,
+      "effectClass": "read-only",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "review",
+      "requirements": ["可信的 intent / spec", "固定代码、配置和测试证据"],
+      "coreThree": {
+        "does": "逐条对照系统本来应该做什么与代码实际做了什么，找出通用扫描器看不到的语义缺口。",
+        "conditions": "上游意图文档必须可信且版本明确；没有证据时只能标记未知。",
+        "proof": "在含已知意图偏差的 fixture 上运行，核对定位、证据链、误报和未决项。"
+      },
+      "limitations": ["错误 intent 会放大错误结论", "只读审计不等于已经修复"],
+      "selectedReason": "连接需求、质量与发布，是端到端验收最缺的一类审查。"
+    },
+    {
+      "repo": "dzhng/skills",
+      "path": "skills/visual/screenshot-critique/SKILL.md",
+      "name": "截图盲审",
+      "slug": "screenshot-critique",
+      "primaryModule": "M06",
+      "secondaryModules": ["M09"],
+      "fitScore": 90,
+      "effectClass": "read-only",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "review",
+      "requirements": ["新鲜截图或基准图", "不被修复过程预设结论的独立审查者"],
+      "coreThree": {
+        "does": "让未被上下文带偏的第二视角审查界面层级、错位、溢出和视觉异常。",
+        "conditions": "必须给真实截图；盲审结果要和交互、语义及可访问性验证分开。",
+        "proof": "用带已知视觉缺陷的截图测试召回与误报，再由浏览器复现确认。"
+      },
+      "limitations": ["依赖 sub-agent", "静态截图看不到完整交互"],
+      "selectedReason": "把设计后的视觉复核从作者自检中独立出来。"
+    },
+    {
+      "repo": "anthropics/skills",
+      "path": "skills/webapp-testing/SKILL.md",
+      "name": "Web 应用实测",
+      "slug": "webapp-testing",
+      "primaryModule": "M09",
+      "secondaryModules": ["M06"],
+      "fitScore": 92,
+      "effectClass": "workspace",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "review",
+      "requirements": ["可启动的本地 Web 应用", "完整 Skill 目录、Playwright 与 Python helper"],
+      "coreThree": {
+        "does": "启动本地服务，用浏览器完成真实交互、截图和控制台检查。",
+        "conditions": "需整目录物化 scripts/with_server.py；测试账号、写入范围和清理方式先说清。",
+        "proof": "对一条关键路径执行成功、失败与移动端场景，核对可见结果、日志和残留状态。"
+      },
+      "limitations": ["单个 SKILL.md 不够", "浏览器通过不等于后端和权限安全"],
+      "selectedReason": "提供从视觉检查走到可复现交互验证的桥梁。"
+    },
+    {
+      "repo": "dzhng/skills",
+      "path": "skills/authoring/eval-skills/SKILL.md",
+      "name": "Skill 金标准评测",
+      "slug": "eval-skills",
+      "primaryModule": "M13",
+      "secondaryModules": ["M09"],
+      "fitScore": 95,
+      "effectClass": "workspace",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "review",
+      "requirements": ["golden cases 与期望结果", "新鲜上下文执行者、独立 judge 和重复运行预算"],
+      "coreThree": {
+        "does": "让 Skill 在无上下文执行者上盲跑，再按金标准评分，用缺口驱动修改。",
+        "conditions": "没有 golden cases、盲跑和独立评分时拒绝把结果叫评测。",
+        "proof": "对已知好坏两个 Skill 重复运行，检查区分度、方差、judge 泄漏和可重现性。"
+      },
+      "limitations": ["依赖 sub-agent 与 judge 设计", "不合格评分器不能用于晋级"],
+      "selectedReason": "直接补齐能力库自身的 Review 与淘汰机制。"
+    },
+    {
+      "repo": "ai-analyst-lab/ai-analyst",
+      "path": ".claude/skills/data-map/SKILL.md",
+      "name": "数据地图",
+      "slug": "data-map",
+      "primaryModule": "M11",
+      "secondaryModules": ["M00", "M01"],
+      "fitScore": 90,
+      "effectClass": "external",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "visualize",
+      "requirements": ["可访问的数据集与表结构", "AI Analyst runtime 和查询日志 helper"],
+      "coreThree": {
+        "does": "盘点表、主键、日期范围、完整度和可连接关系，画出可分析的数据边界。",
+        "conditions": "绑定 AI Analyst 数据上下文；必须先确认只读权限、口径和敏感字段。",
+        "proof": "用已知 schema 检查表数、主键、日期和空值率，再核对关系图是否虚构连接。"
+      },
+      "limitations": ["整包依赖", "需要 scripts/log_query.py", "只适合数据集上下文"],
+      "selectedReason": "把数据源和可用边界画清楚，防止分析在错误表上开始。"
+    },
+    {
+      "repo": "phuryn/pm-skills",
+      "path": "pm-execution/skills/stakeholder-map/SKILL.md",
+      "name": "干系人地图",
+      "slug": "stakeholder-map",
+      "primaryModule": "M00",
+      "secondaryModules": ["M01", "M03", "M04"],
+      "fitScore": 89,
+      "effectClass": "local-artifact",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "visualize",
+      "requirements": ["真实角色、职责和决策权信息", "沟通目标与节奏"],
+      "coreThree": {
+        "does": "用权力与关注度矩阵画清角色关系，并给出分层沟通计划。",
+        "conditions": "事实关系与推测关系必须分开；涉及个人影响力时要人工复核。",
+        "proof": "让项目负责人逐项核对角色、权力、关注点、遗漏者和沟通责任。"
+      },
+      "limitations": ["关系快速变化", "不能根据职位自动推断真实影响力"],
+      "selectedReason": "适合在启动、访谈和路线决策前暴露责任与沟通缺口。"
+    },
+    {
+      "repo": "phuryn/pm-skills",
+      "path": "pm-product-discovery/skills/opportunity-solution-tree/SKILL.md",
+      "name": "机会方案树",
+      "slug": "opportunity-solution-tree",
+      "primaryModule": "M04",
+      "secondaryModules": ["M02", "M03", "M12"],
+      "fitScore": 92,
+      "effectClass": "local-artifact",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "visualize",
+      "requirements": ["明确目标结果", "真实机会证据、候选方案和实验"],
+      "coreThree": {
+        "does": "把目标结果、用户机会、候选方案和验证实验放进一棵可追踪的决策树。",
+        "conditions": "没有真实研究时，机会节点只能标成假设，不能写成用户事实。",
+        "proof": "从树上随机抽取节点，核对其证据、父子关系、取舍理由和实验出口。"
+      },
+      "limitations": ["结构清楚不等于证据充分", "树过大时需要人工收敛"],
+      "selectedReason": "把研究、产品取舍和实验连接为同一张图。"
+    },
+    {
+      "repo": "phuryn/pm-skills",
+      "path": "pm-execution/skills/outcome-roadmap/SKILL.md",
+      "name": "结果导向路线图",
+      "slug": "outcome-roadmap",
+      "primaryModule": "M04",
+      "secondaryModules": ["M07", "M10"],
+      "fitScore": 88,
+      "effectClass": "local-artifact",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "visualize",
+      "requirements": ["现有路线图或候选工作", "用户与业务结果口径"],
+      "coreThree": {
+        "does": "把功能清单改写成结果、假设和检查点，让路线图表达为什么做。",
+        "conditions": "它是决策地图，不是确定承诺；日期、依赖和容量要另行验证。",
+        "proof": "逐条检查结果是否可观察、工作是否与结果相连、依赖和不确定性是否显式。"
+      },
+      "limitations": ["不能替代排期", "容易把模糊愿望包装成结果"],
+      "selectedReason": "让规划和发布节点看到目标链，而不只是一排功能。"
+    },
+    {
+      "repo": "iflytek/skillhub",
+      "path": "builtin-skills/skills/diagram-maker/SKILL.md",
+      "name": "架构与流程制图",
+      "slug": "diagram-maker",
+      "primaryModule": "M07",
+      "secondaryModules": ["M01", "M05", "M08"],
+      "capabilityForm": "package-bound-skill",
+      "fitScore": 89,
+      "effectClass": "local-artifact",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "visualize",
+      "requirements": ["明确的实体、关系和读者", "完整 Skill 目录与 references"],
+      "coreThree": {
+        "does": "生成独立 SVG/HTML 或可编辑 Excalidraw 图，表达架构、流程和关系。",
+        "conditions": "需要一起读取 svg-template 与 excalidraw-patterns；敏感架构只在授权范围内处理。",
+        "proof": "把图中每个节点和连线回查到来源，再做移动端、缩放和可编辑性检查。"
+      },
+      "limitations": ["平台内嵌能力", "不能把推测关系画成事实"],
+      "selectedReason": "提供跨节点通用、可编辑的结构表达能力。"
+    },
+    {
+      "repo": "dzhng/skills",
+      "path": "skills/visual/preview-shots/SKILL.md",
+      "name": "界面截图预览",
+      "slug": "preview-shots",
+      "primaryModule": "M06",
+      "secondaryModules": ["M08", "M09"],
+      "fitScore": 80,
+      "effectClass": "external",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "visualize",
+      "requirements": ["可渲染的截图、基准图或 montage", "macOS Preview"],
+      "coreThree": {
+        "does": "把相关截图集中到一个 Preview 窗口，方便人工并排看变化。",
+        "conditions": "只覆盖可视产物；打开文件前要确认路径和敏感内容。",
+        "proof": "核对所有目标图都被打开、顺序正确且没有夹带无关文件。"
+      },
+      "limitations": ["macOS 专用", "是查看入口，不是视觉正确性证明"],
+      "selectedReason": "让视觉对照成为固定步骤，而不是在文件夹里来回找图。"
+    },
+    {
+      "repo": "ai-analyst-lab/ai-analyst",
+      "path": ".claude/skills/visualization-patterns/SKILL.md",
+      "name": "数据可视化模式",
+      "slug": "visualization-patterns",
+      "primaryModule": "M11",
+      "secondaryModules": ["M09", "M12"],
+      "fitScore": 91,
+      "effectClass": "workspace",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "visualize",
+      "requirements": ["已核对的数据与图表问题", "AI Analyst chart helper 与绘图库"],
+      "coreThree": {
+        "does": "按问题类型选择图表、标注重点并统一视觉语法，避免默认图形误导读者。",
+        "conditions": "绑定 chart helper；数据口径、缺失和不确定性必须在画图前解决。",
+        "proof": "用已知结论数据检查图形选择、轴、单位、颜色、注释和误导风险。"
+      },
+      "limitations": ["整包依赖", "图表设计不能修复错误数据"],
+      "selectedReason": "比通用制图更适合监控、实验和质量数据。"
+    },
+    {
+      "repo": "ai-analyst-lab/ai-analyst",
+      "path": ".claude/skills/chart-to-drive/SKILL.md",
+      "name": "图表发布与引用",
+      "slug": "chart-to-drive",
+      "primaryModule": "M12",
+      "secondaryModules": ["M11"],
+      "fitScore": 76,
+      "effectClass": "external",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "visualize",
+      "requirements": ["已核对的图表文件", "Google Drive 凭据与目标位置"],
+      "coreThree": {
+        "does": "把已完成的图表上传到 Drive，并生成可用于报告的稳定链接映射。",
+        "conditions": "它只负责发布，不负责分析；敏感图表上传前必须确认权限和保留策略。",
+        "proof": "在测试目录上传、回读权限和内容，再确认链接映射与源文件一一对应。"
+      },
+      "limitations": ["外部写入", "需要 AI Analyst / Drive 集成"],
+      "selectedReason": "补齐从分析图到可交付决策材料的最后一公里。"
+    },
+    {
+      "repo": "1weiho/open-slide",
+      "path": "packages/core/skills/slide-authoring/SKILL.md",
+      "name": "可编辑演示文稿",
+      "slug": "slide-authoring",
+      "primaryModule": "M10",
+      "secondaryModules": ["M13"],
+      "fitScore": 84,
+      "effectClass": "workspace",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "visualize",
+      "requirements": ["open-slide package runtime", "完整 references、assets 与 1920×1080 页面约定"],
+      "coreThree": {
+        "does": "用 React/open-slide 生成可编辑页面、讲稿、逐步出现和转场。",
+        "conditions": "不能单拷 SKILL.md；内容事实、视觉层级和演示节奏要分别复核。",
+        "proof": "构建样例演示，检查溢出、字体、资源、讲稿、动画和导出结果。"
+      },
+      "limitations": ["整包依赖", "不负责验证内容结论"],
+      "selectedReason": "适合把发布状态或能力复盘变成可讲、可改的视觉产物。"
+    },
+    {
+      "repo": "anthropics/skills",
+      "path": "skills/doc-coauthoring/SKILL.md",
+      "name": "文档共同编写",
+      "slug": "doc-coauthoring",
+      "primaryModule": "M05",
+      "secondaryModules": ["M00", "M01", "M02", "M03", "M04", "M06", "M09"],
+      "fitScore": 90,
+      "effectClass": "local-artifact",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "summarize",
+      "requirements": ["目标读者、文档类型和已有材料", "愿意回答澄清问题并做 reader test"],
+      "coreThree": {
+        "does": "先收集上下文，再分段写作、迭代和无上下文读者测试，形成可交接文档。",
+        "conditions": "必须保留来源和未知项；协作流程不能把模型补写当成事实。",
+        "proof": "让未参与写作的人阅读，检查能否复述目标、决定、限制和下一步。"
+      },
+      "limitations": ["通用能力，不是所有节点的专用总结", "目标 Skill 需按目录许可使用"],
+      "selectedReason": "跨节点总结最成熟的通用工作流，且自带 reader test。"
+    },
+    {
+      "repo": "anthropics/skills",
+      "path": "skills/internal-comms/SKILL.md",
+      "name": "内部沟通稿",
+      "slug": "internal-comms",
+      "primaryModule": "M10",
+      "secondaryModules": ["M01", "M11"],
+      "fitScore": 79,
+      "effectClass": "local-artifact",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "summarize",
+      "requirements": ["受众、沟通目的与公司格式", "已核对的事实和限制"],
+      "coreThree": {
+        "does": "把状态、变化、风险和行动写成适合内部读者的沟通材料。",
+        "conditions": "模板不能替代事实核验；坏消息、风险和未知项不能被语气优化掉。",
+        "proof": "让目标读者核对是否能快速找到变化、影响、负责人、时间和所需行动。"
+      },
+      "limitations": ["内容模板较轻", "需要目标组织自己的格式"],
+      "selectedReason": "适合启动说明、发布通知和运行周报的最后交接。"
+    },
+    {
+      "repo": "K-Dense-AI/scientific-agent-skills",
+      "path": "skills/market-research-reports/SKILL.md",
+      "name": "可追溯市场研究报告",
+      "slug": "market-research-reports",
+      "primaryModule": "M02",
+      "secondaryModules": ["M04"],
+      "fitScore": 93,
+      "effectClass": "external",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "summarize",
+      "requirements": ["研究合同、来源账本和时效要求", "完整 Skill 目录、模板与审计脚本"],
+      "coreThree": {
+        "does": "用来源账本、主张账本和假设场景写市场研究与 TAM/SAM/SOM 报告。",
+        "conditions": "外部资料要核对日期、许可和一手来源；估算必须显式展示假设。",
+        "proof": "运行证据账本与引用审计脚本，抽查每个关键数字和主张能否回到来源。"
+      },
+      "limitations": ["流程偏重", "外部研究有时效与许可风险"],
+      "selectedReason": "不是把搜索结果压缩成摘要，而是留下可追溯研究账本。"
+    },
+    {
+      "repo": "phuryn/pm-skills",
+      "path": "pm-execution/skills/summarize-meeting/SKILL.md",
+      "name": "会议决定与行动项",
+      "slug": "summarize-meeting",
+      "primaryModule": "M00",
+      "secondaryModules": ["M04"],
+      "fitScore": 86,
+      "effectClass": "local-artifact",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "summarize",
+      "requirements": ["完整会议记录、日期和参与者", "决定与行动项确认人"],
+      "coreThree": {
+        "does": "把会议记录整理成议题、关键决定、摘要和带负责人的行动项。",
+        "conditions": "会议里说过不等于正式批准；决定状态和负责人要会后确认。",
+        "proof": "对照原始记录抽查关键决定、异议、截止时间和遗漏行动项。"
+      },
+      "limitations": ["转录错误会传导", "不能自动升级为组织承诺"],
+      "selectedReason": "让启动与规划会议真正留下可继续执行的状态。"
+    },
+    {
+      "repo": "phuryn/pm-skills",
+      "path": "pm-execution/skills/create-prd/SKILL.md",
+      "name": "PRD 交接文档",
+      "slug": "create-prd",
+      "primaryModule": "M05",
+      "secondaryModules": ["M04"],
+      "fitScore": 88,
+      "effectClass": "local-artifact",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "summarize",
+      "requirements": ["问题证据、目标用户和业务目标", "非目标、成功标准与发布边界"],
+      "coreThree": {
+        "does": "用八段结构把问题、目标、用户、价值、方案和发布计划写成 PRD。",
+        "conditions": "上游证据和非目标必须先明确；模板不能替代取舍决定。",
+        "proof": "由设计、工程和 QA 各自检查是否能从文档得到边界、接口和验收条件。"
+      },
+      "limitations": ["模板可能制造虚假完整感", "需要跨职能复核"],
+      "selectedReason": "让需求节点的输出能直接交给设计、工程和质量。"
+    },
+    {
+      "repo": "dzhng/skills",
+      "path": "skills/engineering/close-spec/SKILL.md",
+      "name": "规格收口与归档",
+      "slug": "close-spec",
+      "primaryModule": "M13",
+      "secondaryModules": ["M05", "M10"],
+      "fitScore": 87,
+      "effectClass": "workspace",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "summarize",
+      "requirements": ["确认已经交付的 spec", "代码、测试与最终取舍证据"],
+      "coreThree": {
+        "does": "把完成的构建计划改写成耐久的设计理由，并归档到 done。",
+        "conditions": "会移动和重写 spec；必须先确认交付完成、工作区边界和恢复方式。",
+        "proof": "检查归档前后 diff、链接、历史理由、未完成项和测试入口是否完整。"
+      },
+      "limitations": ["有写入与移动副作用", "未完成项目不能提前归档"],
+      "selectedReason": "把一次性计划压缩成下一位 Agent 可复用的长期知识。"
+    },
+    {
+      "repo": "mattpocock/skills",
+      "path": "skills/in-progress/claude-handoff/SKILL.md",
+      "name": "后台 Agent 交接",
+      "slug": "claude-handoff",
+      "primaryModule": "M08",
+      "secondaryModules": ["M00"],
+      "fitScore": 70,
+      "effectClass": "external",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "summarize",
+      "requirements": ["可调用 Claude CLI 的环境", "明确的当前状态、范围与继续指令"],
+      "coreThree": {
+        "does": "把当前对话压缩后交给新的后台 Agent，并让它从断点继续。",
+        "conditions": "路径标为 in-progress 且绑定 Claude CLI；Codex 使用前需要重写 adapter。",
+        "proof": "让接手 Agent 先复述目标、已完成、未决和下一步，再检查是否从正确断点行动。"
+      },
+      "limitations": ["未成熟", "Claude 专用调用", "上下文压缩可能丢失事实"],
+      "selectedReason": "交接目标很直接，但当前只能作为 adapter 设计参考。"
+    },
+    {
+      "repo": "dzhng/skills",
+      "path": "skills/engineering/write-docs/SKILL.md",
+      "name": "工程文档沉淀",
+      "slug": "write-docs",
+      "primaryModule": "M08",
+      "secondaryModules": ["M09", "M13"],
+      "fitScore": 88,
+      "effectClass": "workspace",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "summarize",
+      "requirements": ["真实代码、测试和现有文档", "明确唯一事实来源"],
+      "coreThree": {
+        "does": "把工程原则、入口和理由写进 README / Markdown，避免照抄易腐烂的代码细节。",
+        "conditions": "文档必须指向真实实现和测试；同一事实只保留一个权威位置。",
+        "proof": "从文档链接走到代码和测试，检查新贡献者能否完成一次真实任务。"
+      },
+      "limitations": ["会修改项目文件", "不能替代 API 或运行时自动文档"],
+      "selectedReason": "把实现、质量结论和能力经验沉淀为可维护入口。"
+    },
+    {
+      "repo": "phuryn/pm-skills",
+      "path": "pm-execution/skills/release-notes/SKILL.md",
+      "name": "发布说明",
+      "slug": "release-notes",
+      "primaryModule": "M10",
+      "secondaryModules": [],
+      "fitScore": 85,
+      "effectClass": "local-artifact",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "summarize",
+      "requirements": ["已确认的 diff、issue、PRD 与版本", "目标用户和发布时间"],
+      "coreThree": {
+        "does": "把已确认的功能、改进和修复写成面向用户的发布说明。",
+        "conditions": "只能从真实交付证据生成；未发布、实验性和破坏性变化必须明确。",
+        "proof": "逐条回查到 diff 或 issue，并让发布负责人确认版本、范围和已知限制。"
+      },
+      "limitations": ["不验证发布是否成功", "输入不全会漏掉破坏性变化"],
+      "selectedReason": "补齐发布节点的对外总结，而不是只留内部工程记录。"
+    },
+    {
+      "repo": "ai-analyst-lab/ai-analyst",
+      "path": ".claude/skills/stakeholder-communication/SKILL.md",
+      "name": "分析结论分众沟通",
+      "slug": "stakeholder-communication",
+      "primaryModule": "M11",
+      "secondaryModules": ["M02", "M12"],
+      "fitScore": 89,
+      "effectClass": "local-artifact",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "summarize",
+      "requirements": ["已完成且可追溯的分析", "受众、决策和所需行动"],
+      "coreThree": {
+        "does": "保持同一结论不变，按高管、产品、工程等受众调整重点、细节和格式。",
+        "conditions": "不同受众的压缩不能删掉关键限制、样本和不确定性。",
+        "proof": "比较多受众版本，确认数字、结论、风险和行动保持一致。"
+      },
+      "limitations": ["整包工作流的一部分", "不能挽救证据不足的分析"],
+      "selectedReason": "让研究和运行结论不止停在分析师自己的语言里。"
+    },
+    {
+      "repo": "ai-analyst-lab/ai-analyst",
+      "path": ".claude/skills/experiment-brief/SKILL.md",
+      "name": "实验预注册简报",
+      "slug": "experiment-brief",
+      "primaryModule": "M12",
+      "secondaryModules": ["M04"],
+      "fitScore": 92,
+      "effectClass": "local-artifact",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "summarize",
+      "requirements": ["可检验假设、样本与分流方案", "主指标、护栏、停止条件和决策规则"],
+      "coreThree": {
+        "does": "在实验开始前写清假设、处理、指标、护栏、样本和停止规则。",
+        "conditions": "绑定 AI Analyst 语境；没有预注册就不能把事后解释包装成原计划。",
+        "proof": "实验执行者在不问作者的情况下，能按简报重建分流、计算和决策规则。"
+      },
+      "limitations": ["不会自动保证统计功效", "仍需数据与伦理审查"],
+      "selectedReason": "把实验节点的输入标准化，减少事后改口径。"
+    },
+    {
+      "repo": "ai-analyst-lab/ai-analyst",
+      "path": ".claude/skills/close-the-loop/SKILL.md",
+      "name": "结论闭环",
+      "slug": "close-the-loop",
+      "primaryModule": "M12",
+      "secondaryModules": ["M11", "M13"],
+      "fitScore": 86,
+      "effectClass": "local-artifact",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "summarize",
+      "requirements": ["已经形成的具体建议", "负责人、时间、跟踪指标和复查节点"],
+      "coreThree": {
+        "does": "把分析建议收束成行动、负责人、时间、成功信号和复查方式。",
+        "conditions": "只有在已有具体建议后触发；不能为没有证据的分析强行生成行动。",
+        "proof": "回读行动项，确认每条都能追到建议、有人负责、可检查且有停止条件。"
+      },
+      "limitations": ["整包工作流的一部分", "行动闭环不代表建议正确"],
+      "selectedReason": "让监控和实验结论真正进入下一轮决策。"
+    },
+    {
+      "repo": "phuryn/pm-skills",
+      "path": "pm-execution/skills/sprint-plan/SKILL.md",
+      "name": "冲刺计划交接",
+      "slug": "sprint-plan",
+      "primaryModule": "M07",
+      "secondaryModules": ["M08"],
+      "fitScore": 84,
+      "effectClass": "local-artifact",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "summarize",
+      "requirements": ["团队容量、候选故事和依赖", "风险、优先级与完成定义"],
+      "coreThree": {
+        "does": "把容量、故事选择、依赖和风险压成可执行的冲刺计划。",
+        "conditions": "计划不能越过真实容量、授权和外部依赖；估算要保留不确定性。",
+        "proof": "检查容量守恒、依赖顺序、每项完成定义和中途失败的调整规则。"
+      },
+      "limitations": ["不能代替团队承诺", "估算质量取决于输入"],
+      "selectedReason": "把架构与实现工作切成下一位执行者可以接手的批次。"
+    },
+    {
+      "repo": "phuryn/pm-skills",
+      "path": "pm-execution/skills/user-stories/SKILL.md",
+      "name": "用户故事交接",
+      "slug": "user-stories",
+      "primaryModule": "M05",
+      "secondaryModules": ["M03"],
+      "fitScore": 83,
+      "effectClass": "local-artifact",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "summarize",
+      "requirements": ["真实用户、问题证据和场景", "验收条件与接口边界"],
+      "coreThree": {
+        "does": "用 Card、Conversation、Confirmation 把用户目标写成可讨论、可验收的故事。",
+        "conditions": "故事不能取代问题证据和接口合同；过大的故事要继续拆分。",
+        "proof": "让工程与 QA 分别复述行为、失败路径和验收边界，检查是否产生不同理解。"
+      },
+      "limitations": ["容易把方案伪装成用户需求", "不适合替代系统级规格"],
+      "selectedReason": "把访谈发现和 PRD 继续压成实现与测试都能接住的单位。"
+    },
+    {
+      "repo": "antvis/mcp-server-chart",
+      "path": null,
+      "name": "AntV Chart MCP 封装候选",
+      "slug": "antv-chart-wrapper",
+      "primaryModule": "M11",
+      "secondaryModules": ["M02", "M12"],
+      "fitScore": 78,
+      "effectClass": "external",
+      "capabilityForm": "wrap-candidate",
+      "admissionLevel": "source-confirmed",
+      "capabilityCluster": "visualize",
+      "requirements": ["另行设计 Codex Skill wrapper", "明确数据出境、图表类型和输出文件合同"],
+      "coreThree": {
+        "does": "通过 MCP 把结构化数据转成 AntV 图表，适合作为可视化工具底座。",
+        "conditions": "它不是原生 Codex Skill；敏感数据、网络调用和输出保存位置必须先约束。",
+        "proof": "完成薄封装后，用固定数据核对数值、轴、标签、文件和失败恢复。"
+      },
+      "limitations": ["需要封装", "可能把数据发送到外部运行路径"],
+      "selectedReason": "图表覆盖广，但当前只适合作为待封装工具，不冒充已安装 Skill。"
+    },
+    {
+      "repo": "drawdb-io/drawdb",
+      "path": null,
+      "name": "DrawDB 数据模型封装候选",
+      "slug": "drawdb-wrapper",
+      "primaryModule": "M05",
+      "secondaryModules": ["M07"],
+      "fitScore": 77,
+      "effectClass": "local-artifact",
+      "capabilityForm": "wrap-candidate",
+      "admissionLevel": "source-confirmed",
+      "capabilityCluster": "visualize",
+      "requirements": ["另行设计输入输出 wrapper", "接受 AGPL-3.0 边界并人工审查 SQL"],
+      "coreThree": {
+        "does": "把数据库实体和关系做成可编辑图，并可导出 SQL 草案。",
+        "conditions": "不是原生 Skill；生成 SQL 只能当草案，不能直接当 migration。",
+        "proof": "用已知 schema 检查表、键、关系与导出 SQL，再在临时数据库验证。"
+      },
+      "limitations": ["需要封装", "AGPL-3.0", "SQL 输出有高风险"],
+      "selectedReason": "能补齐数据模型可视化，但必须和迁移执行彻底分开。"
+    },
+    {
+      "repo": "lyon-industries/graphrag-workbench",
+      "path": null,
+      "name": "GraphRAG Workbench 参考",
+      "slug": "graphrag-workbench",
+      "primaryModule": "M11",
+      "secondaryModules": ["M00", "M07", "M08", "M13"],
+      "fitScore": 69,
+      "effectClass": "local-artifact",
+      "capabilityForm": "wrap-candidate",
+      "admissionLevel": "source-confirmed",
+      "capabilityCluster": "visualize",
+      "requirements": ["已有可信 GraphRAG 图谱", "另行定义查询、渲染与来源回链 wrapper"],
+      "coreThree": {
+        "does": "以 3D 工作台浏览 GraphRAG 实体、关系和社区，可作为知识图谱可视化参考。",
+        "conditions": "不是原生 Skill；图谱错误会被视觉权威感放大，每条关系必须能回到来源。",
+        "proof": "用小型已知图谱核对节点、边、过滤、来源回链和错误关系呈现。"
+      },
+      "limitations": ["需要封装", "依赖可信图谱", "3D 视图可能降低信息密度"],
+      "selectedReason": "用于补位跨节点关系图，只标参考或 wrapper，不标专用能力。"
+    },
+    {
+      "repo": "InsForge/InsForge",
+      "path": ".agents/skills/insforge-dev/shared-schemas/SKILL.md",
+      "name": "共享合同与 Schema",
+      "slug": "shared-schemas",
+      "primaryModule": "M05",
+      "secondaryModules": ["M08", "M09"],
+      "capabilityForm": "package-bound-skill",
+      "expansionBatch": "role-expansion-v2-2026-09",
+      "workflowRefs": ["WR05", "WR08", "WR09"],
+      "fitScore": 94,
+      "effectClass": "local-artifact",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "core",
+      "requirements": ["跨包 domain payload 或 API 变更", "完整 monorepo helper 与 typecheck 入口"],
+      "coreThree": {
+        "does": "把 Zod schema、API payload、后端验证、Dashboard 和 SDK 消费者对齐成一个可回查的共享合同。",
+        "conditions": "不能只复制说明文件；要在真实包边界检查破坏性变更、权限和下游消费者。",
+        "proof": "制造一次破坏性 schema 变更，检查影响清单、typecheck、错误返回和下游测试是否全部被捕获。"
+      },
+      "limitations": ["强绑定 InsForge monorepo", "跨项目需抽象共享合同模式"],
+      "selectedReason": "补上规格到实现之间最容易断裂的 API、数据和 UI 合同。"
+    },
+    {
+      "repo": "InsForge/InsForge",
+      "path": ".agents/skills/insforge-dev/e2e-testing/SKILL.md",
+      "name": "跨环境 E2E 门禁",
+      "slug": "e2e-testing",
+      "primaryModule": "M09",
+      "secondaryModules": ["M10"],
+      "capabilityForm": "package-bound-skill",
+      "expansionBatch": "role-expansion-v2-2026-09",
+      "workflowRefs": ["WR09", "WR10"],
+      "fitScore": 93,
+      "effectClass": "external",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "review",
+      "requirements": ["本地 typecheck、lint、test、build 已通过", "远程 fixture、Actions 与镜像权限"],
+      "coreThree": {
+        "does": "把本地检查、镜像构建、远程 fixture E2E 和 PR gate 串成一条可判定的质量证据链。",
+        "conditions": "必须区分本地失败、远程 workflow 失败和 fixture 不匹配；外部写入与清理范围先锁定。",
+        "proof": "用一个已知失败 fixture 验证它能阻止发布，并把失败归因到正确环境而不是笼统报红。"
+      },
+      "limitations": ["依赖 GitHub Actions 与远程 fixture", "E2E 通过不等于权限和生产安全通过"],
+      "selectedReason": "把质量节点和发布节点之间的真实交互证据补成可执行门禁。"
+    },
+    {
+      "repo": "InsForge/InsForge",
+      "path": ".agents/skills/insforge-dev/ui/SKILL.md",
+      "name": "公共 UI 组件实现",
+      "slug": "insforge-ui",
+      "primaryModule": "M08",
+      "secondaryModules": ["M06", "M09"],
+      "capabilityForm": "package-bound-skill",
+      "expansionBatch": "role-expansion-v2-2026-09",
+      "workflowRefs": ["WR06", "WR08", "WR09"],
+      "fitScore": 90,
+      "effectClass": "workspace",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "core",
+      "requirements": ["React/TypeScript 公共组件包", "Radix wrapper、typed exports 与 Dashboard 消费者"],
+      "coreThree": {
+        "does": "按可复用 primitive、Radix wrapper、typed exports 和 cn() 约定完成一条 UI 实现切片。",
+        "conditions": "必须检查公共导出、下游 Dashboard、键盘操作和视觉回归，不能只看单个组件截图。",
+        "proof": "新增一个组件，跑 package build/typecheck，复核导出、消费者、响应式和无障碍行为。"
+      },
+      "limitations": ["偏 React/TypeScript 组件包", "不能替代产品 UX 研究"],
+      "selectedReason": "把原型决定落到公共组件和下游消费的真实实现路径。"
+    },
+    {
+      "repo": "InsForge/InsForge",
+      "path": ".agents/skills/insforge-dev/dashboard/SKILL.md",
+      "name": "Dashboard 数据流切片",
+      "slug": "insforge-dashboard",
+      "primaryModule": "M08",
+      "secondaryModules": ["M06", "M10"],
+      "capabilityForm": "package-bound-skill",
+      "expansionBatch": "role-expansion-v2-2026-09",
+      "workflowRefs": ["WR08", "WR10"],
+      "fitScore": 89,
+      "effectClass": "workspace",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "core",
+      "requirements": ["后台或控制台页面", "service → hook → UI 入口与 hosting mode"],
+      "coreThree": {
+        "does": "沿 service、hook、UI 的数据流实现后台切片，同时对齐 self-hosting 与 cloud-hosting 边界。",
+        "conditions": "要先固定 auth refresh、错误状态、共享 schema 和多宿主差异；不能把 demo 数据当后端证据。",
+        "proof": "完成一条真实 slice，分别核对两种 hosting mode、权限刷新、错误处理和公共包边界。"
+      },
+      "limitations": ["实现约束强", "非 Dashboard 项目需要转译"],
+      "selectedReason": "补齐前端界面、后端服务和托管边界之间的可交付切片。"
+    },
+    {
+      "repo": "vercel-labs/agent-skills",
+      "path": "skills/composition-patterns/SKILL.md",
+      "name": "组件组合模式参考",
+      "slug": "composition-patterns",
+      "primaryModule": "M07",
+      "secondaryModules": ["M08"],
+      "capabilityForm": "reference-only",
+      "expansionBatch": "role-expansion-v2-2026-09",
+      "workflowRefs": ["WR07", "WR08"],
+      "fitScore": 91,
+      "effectClass": "local-artifact",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "core",
+      "requirements": ["复杂 React 组件或 boolean prop 膨胀", "许可证确认后才可复制使用"],
+      "coreThree": {
+        "does": "用 compound component、context provider 和组合 API 收敛复杂组件的状态与变体。",
+        "conditions": "先确认当前仓库许可证与 React 版本；重构要保留行为、兼容性和测试证据。",
+        "proof": "选一个开关过多的组件，比较重构前后 API、状态流、行为测试和 bundle 结果。"
+      },
+      "limitations": ["Vercel 仓库许可证当前未确认", "偏 React 生态", "只能作参考链接"],
+      "selectedReason": "补足架构节点对组件边界和复用 API 的具体判断，但不越过许可门。"
+    },
+    {
+      "repo": "vercel-labs/agent-skills",
+      "path": "skills/react-best-practices/SKILL.md",
+      "name": "React 性能规则审查",
+      "slug": "react-best-practices",
+      "primaryModule": "M09",
+      "secondaryModules": ["M08", "M10"],
+      "capabilityForm": "reference-only",
+      "expansionBatch": "role-expansion-v2-2026-09",
+      "workflowRefs": ["WR09", "WR10"],
+      "fitScore": 92,
+      "effectClass": "read-only",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "review",
+      "requirements": ["React/Next.js 代码与性能 review 目标", "许可证与规则版本先固定"],
+      "coreThree": {
+        "does": "按影响优先级检查 waterfall、bundle、server/client fetching 和无效 rerender。",
+        "conditions": "规则只指出候选问题；必须结合真实 metrics、框架版本和用户路径确认，不把规则命中当生产结论。",
+        "proof": "给含串行 await、过大 import 和无效 rerender 的 fixture，检查高优先级召回与误报。"
+      },
+      "limitations": ["许可证未确认，只能参考", "规则 review 不能代替生产 metrics"],
+      "selectedReason": "把性能审查从主观感觉变成有顺序的工程检查。"
+    },
+    {
+      "repo": "vercel-labs/agent-skills",
+      "path": "skills/web-design-guidelines/SKILL.md",
+      "name": "Web 体验与可访问性审查",
+      "slug": "web-design-guidelines",
+      "primaryModule": "M09",
+      "secondaryModules": ["M06"],
+      "capabilityForm": "reference-only",
+      "expansionBatch": "role-expansion-v2-2026-09",
+      "workflowRefs": ["WR09"],
+      "fitScore": 91,
+      "effectClass": "read-only",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "review",
+      "requirements": ["现有页面、组件或交互", "固定 guidelines 版本并允许文件定位"],
+      "coreThree": {
+        "does": "从 UI、语义、键盘、表单错误和 UX 规则审查页面，并把问题落到文件位置。",
+        "conditions": "外部规则需要版本化；审查不能替代真实用户测试、浏览器复现和业务语义检查。",
+        "proof": "准备含焦点、表单错误和语义 HTML 问题的页面，检查定位、严重度和复现步骤。"
+      },
+      "limitations": ["许可证未确认，只能参考", "最新外部规则会改变结果"],
+      "selectedReason": "补齐质量节点中的可访问性和交互审查，不再只看代码和测试。"
+    },
+    {
+      "repo": "vercel-labs/agent-skills",
+      "path": "skills/deploy-to-vercel/SKILL.md",
+      "name": "Vercel Preview 发布参考",
+      "slug": "deploy-to-vercel",
+      "primaryModule": "M10",
+      "secondaryModules": ["M09"],
+      "capabilityForm": "reference-only",
+      "expansionBatch": "role-expansion-v2-2026-09",
+      "workflowRefs": ["WR10"],
+      "fitScore": 88,
+      "effectClass": "production",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "core",
+      "requirements": ["用户明确授权部署", "remote、.vercel link、CLI auth 与 team scope"],
+      "coreThree": {
+        "does": "先识别项目和 team，再默认 preview-first，最后交付部署链接和来源信息。",
+        "conditions": "production 需要单独授权；外部权限、环境变量、域名和回滚路径必须显式检查。",
+        "proof": "用未绑定项目和多 team fixture，验证不会误发 production，且失败可定位、可恢复。"
+      },
+      "limitations": ["许可证未确认，只能参考", "具有外部生产副作用", "只适用于 Vercel 流程"],
+      "selectedReason": "填补发布 Readiness 中 preview、权限和发布范围的具体动作，但保留生产授权门。"
+    },
+    {
+      "repo": "vercel-labs/agent-skills",
+      "path": "skills/vercel-optimize/SKILL.md",
+      "name": "生产信号驱动优化",
+      "slug": "vercel-optimize",
+      "primaryModule": "M11",
+      "secondaryModules": ["M09", "M10"],
+      "capabilityForm": "reference-only",
+      "expansionBatch": "role-expansion-v2-2026-09",
+      "workflowRefs": ["WR11"],
+      "fitScore": 89,
+      "effectClass": "external",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "review",
+      "requirements": ["Vercel deployment 与生产 signals", "CLI、Observability 权限和成本口径"],
+      "coreThree": {
+        "does": "先收集 metrics、usage、config，再用确定性门决定调查哪条路由和哪类成本。",
+        "conditions": "没有生产 signals 就停在候选阶段；优化动作要和发布、回滚和成本授权分开。",
+        "proof": "用无 signals、单路由 signals 和不支持框架三组 fixture，检查是否停下或缩小范围。"
+      },
+      "limitations": ["许可证未确认，只能参考", "依赖 Vercel CLI 与付费观测权限", "没有生产数据不能下结论"],
+      "selectedReason": "把运行学习节点从“凭感觉优化”拉回信号、范围和可证伪假设。"
+    },
+    {
+      "repo": "anthropics/skills",
+      "path": "skills/mcp-builder/SKILL.md",
+      "name": "MCP 工具合同设计",
+      "slug": "mcp-builder",
+      "primaryModule": "M05",
+      "secondaryModules": ["M08", "M10"],
+      "expansionBatch": "role-expansion-v2-2026-09",
+      "workflowRefs": ["WR05", "WR08", "WR10"],
+      "fitScore": 94,
+      "effectClass": "external",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "core",
+      "requirements": ["待接入的外部 API 或服务", "协议版本、权限、分页和错误合同"],
+      "coreThree": {
+        "does": "把外部 API 设计成命名清楚、分页可控、错误可读、权限可审计的 Agent 工具。",
+        "conditions": "先区分原子工具和工作流工具；网络、密钥、写入副作用和协议版本不能靠默认值。",
+        "proof": "为一个小 API 写两套工具方案，检查命名、分页、错误、权限、测试和发布入口。"
+      },
+      "limitations": ["协议和 SDK 需按当前版本复核", "外部工具可能产生写入副作用"],
+      "selectedReason": "把规格节点和 Agent 外部工具之间的接口设计补成可评审合同。"
+    },
+    {
+      "repo": "anthropics/skills",
+      "path": "skills/web-artifacts-builder/SKILL.md",
+      "name": "可交互 Web Artifact 构建",
+      "slug": "web-artifacts-builder",
+      "primaryModule": "M06",
+      "secondaryModules": ["M08", "M10"],
+      "expansionBatch": "role-expansion-v2-2026-09",
+      "workflowRefs": ["WR06", "WR08", "WR10"],
+      "fitScore": 93,
+      "effectClass": "workspace",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "core",
+      "requirements": ["需要路由、状态和组件的前端 artifact", "Node/React/Vite/Tailwind/shadcn 目录"],
+      "coreThree": {
+        "does": "从多组件前端初始化到 bundle，产出可交互、可分享且自包含的 Web artifact。",
+        "conditions": "明确这是原型或交付 artifact；需单独检查无障碍、移动端、依赖、内容事实和自包含性。",
+        "proof": "构建带路由、状态、响应式布局的样例，核对行为、bundle、键盘操作和无外链资源。"
+      },
+      "limitations": ["原流程针对 Claude artifact", "需要验证与 Codex/Pages 的适配"],
+      "selectedReason": "把原型验证和全栈实现之间的可运行视觉产物接起来。"
+    },
+    {
+      "repo": "garrytan/gbrain",
+      "path": "plugin-variants/gbrain-coding/skills/brain-ingest-gate/SKILL.md",
+      "name": "知识写入去重门",
+      "slug": "brain-ingest-gate",
+      "primaryModule": "M00",
+      "secondaryModules": ["M01", "M13"],
+      "expansionBatch": "role-expansion-v2-2026-09",
+      "workflowRefs": ["WR01", "WR14"],
+      "fitScore": 92,
+      "effectClass": "read-only",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "review",
+      "requirements": ["待写入的研究、会议或代码结论", "实体解析、相似命中和引用来源"],
+      "coreThree": {
+        "does": "写入长期知识前做实体解析、重复判断和 write/link/skip 分流，保留来源而不是 raw copy。",
+        "conditions": "它是 Agent 路由约定，不是数据库强制约束；争议事实必须停在人工确认。",
+        "proof": "用明确重复、疑似重复和全新三组输入，检查引用、目录选择、跳过理由和未决项。"
+      },
+      "limitations": ["不是 runtime 强制门", "依赖 gbrain 数据上下文"],
+      "selectedReason": "先治理上下文再进入项目初始化，降低长期知识污染。"
+    },
+    {
+      "repo": "garrytan/gbrain",
+      "path": "plugin-variants/gbrain-coding/skills/data-loss-gate/SKILL.md",
+      "name": "数据损失前置审查",
+      "slug": "data-loss-gate",
+      "primaryModule": "M01",
+      "secondaryModules": ["M09", "M10"],
+      "expansionBatch": "role-expansion-v2-2026-09",
+      "workflowRefs": ["WR01", "WR10"],
+      "fitScore": 93,
+      "effectClass": "read-only",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "review",
+      "requirements": ["删除、truncate、批量替换或来源移除请求", "backlinks、git history 与恢复方案"],
+      "coreThree": {
+        "does": "在破坏性清理前检查反向链接、图谱和历史，生成可恢复性卡片并等待明确确认。",
+        "conditions": "用户确认不等于系统强制保护；不可恢复操作必须单独标记并说明范围。",
+        "proof": "对可恢复、不可恢复、有链接和无链接四类 fixture，检查是否停在正确确认门。"
+      },
+      "limitations": ["Agent 侧约定，不替代文件系统或数据库保护", "需要准确的历史和链接数据"],
+      "selectedReason": "给初始化与发布节点补一条能阻止误删和错误清理的 Review。"
+    },
+    {
+      "repo": "garrytan/gbrain",
+      "path": "plugin-variants/gbrain-coding/skills/correction-pipeline/SKILL.md",
+      "name": "事实纠错回源",
+      "slug": "correction-pipeline",
+      "primaryModule": "M13",
+      "secondaryModules": ["M11", "M00"],
+      "expansionBatch": "role-expansion-v2-2026-09",
+      "workflowRefs": ["WR13", "WR14"],
+      "fitScore": 93,
+      "effectClass": "workspace",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "review",
+      "requirements": ["用户指出的错误事实或低可信来源", "原始来源、知识记录和变更授权"],
+      "coreThree": {
+        "does": "把错误追到来源，区分知识污染与临时臆测，修正源记录并留下防复发证据。",
+        "conditions": "争议事实不能自动覆盖；修源、回填和传播范围必须经过授权。",
+        "proof": "分别注入知识库错误和模型临时错误，检查回源、修复、影响面和复发检查。"
+      },
+      "limitations": ["可能触发写入", "依赖来源质量与用户授权"],
+      "selectedReason": "把运行中发现的错误真正送回能力进化和上下文治理，而不是只改一段文案。"
+    },
+    {
+      "repo": "garrytan/gbrain",
+      "path": "plugin-variants/gbrain-coding/skills/idea-lineage/SKILL.md",
+      "name": "想法谱系图",
+      "slug": "idea-lineage",
+      "primaryModule": "M13",
+      "secondaryModules": ["M00", "M11"],
+      "expansionBatch": "role-expansion-v2-2026-09",
+      "workflowRefs": ["WR13", "WR14"],
+      "fitScore": 91,
+      "effectClass": "local-artifact",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "visualize",
+      "requirements": ["带时间和来源的多版本想法", "反转、矛盾、废弃分支记录"],
+      "coreThree": {
+        "does": "沿时间线追踪想法的首次出现、改写、反转、矛盾、废弃分支和当前版本。",
+        "conditions": "没有完整时间线就报告缺口；谱系不是概念地图，也不能凭视觉补造关系。",
+        "proof": "用含多次改写和矛盾的 timeline，核对时间顺序、引用、当前版本和废弃分支。"
+      },
+      "limitations": ["依赖 gbrain 数据质量", "不适合泛化为所有知识关系图"],
+      "selectedReason": "填补 M13 的能力谱系可视化，让复盘能说明想法怎样变成候选 Skill。"
+    },
+    {
+      "repo": "garrytan/gbrain",
+      "path": "plugin-variants/gbrain-coding/skills/measure-before-you-fix/SKILL.md",
+      "name": "修复前先测量",
+      "slug": "measure-before-you-fix",
+      "primaryModule": "M11",
+      "secondaryModules": ["M09", "M08"],
+      "expansionBatch": "role-expansion-v2-2026-09",
+      "workflowRefs": ["WR11"],
+      "fitScore": 92,
+      "effectClass": "read-only",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "review",
+      "requirements": ["timeout、stale、slow 或无进展信号", "可观测的步骤、时间和 forward progress"],
+      "coreThree": {
+        "does": "在调大 timeout、改重试或重写 pipeline 前先测量具体步骤，区分慢、卡死和阈值误报。",
+        "conditions": "测量结果不等于修复；不能把一次性 debug measurement 冒充长期监控。",
+        "proof": "构造真实慢、阈值误报和无 forward progress 三类情况，检查分流和证据。"
+      },
+      "limitations": ["不直接修复问题", "需要现有运行信号"],
+      "selectedReason": "给运行学习节点建立先证据、后动作的根因分析门。"
+    },
+    {
+      "repo": "dzhng/skills",
+      "path": "skills/engineering/review/SKILL.md",
+      "name": "三轮工程收口审查",
+      "slug": "engineering-review",
+      "primaryModule": "M09",
+      "secondaryModules": ["M10", "M13"],
+      "expansionBatch": "role-expansion-v2-2026-09",
+      "workflowRefs": ["WR09", "WR10", "WR13"],
+      "fitScore": 94,
+      "effectClass": "workspace",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "review",
+      "requirements": ["已完成的 feature 或 slice", "shape、diff、docs 和测试证据"],
+      "coreThree": {
+        "does": "按 shape、diff、docs 顺序做 closeout pass，发现结构问题时回到前一轮而不是直接宣布完成。",
+        "conditions": "依赖同仓库相关 Skill 的相对路径；必须保留实际 diff、测试和未决风险。",
+        "proof": "准备结构、差异和文档各一个问题的变更，核对顺序、回环和最终裁决。"
+      },
+      "limitations": ["依赖同仓库 Skill 组合", "审查通过不代表已获发布授权"],
+      "selectedReason": "给质量节点增加能落到最终交付判断的专用总结式 Review。"
+    },
+    {
+      "repo": "dzhng/skills",
+      "path": "skills/engineering/audit-performance/SKILL.md",
+      "name": "性能与进展审查",
+      "slug": "audit-performance",
+      "primaryModule": "M11",
+      "secondaryModules": ["M09", "M08"],
+      "expansionBatch": "role-expansion-v2-2026-09",
+      "workflowRefs": ["WR09", "WR11"],
+      "fitScore": 92,
+      "effectClass": "read-only",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "review",
+      "requirements": ["热路径、OOM、500、retry/poll 或慢任务", "生产调用链与用户影响"],
+      "coreThree": {
+        "does": "按热路径、工作放大、forward progress、现有 cap/backoff 和用户影响排序性能问题。",
+        "conditions": "必须看到真实调用链和信号；大数字本身不能直接变成优化任务。",
+        "proof": "用无界、合理上限和可自愈 polling fixture，检查排序、dismiss 和行动建议。"
+      },
+      "limitations": ["缺生产信号时只能候选", "不能只按代码行数判断性能"],
+      "selectedReason": "让质量 Review 和运行学习共享一套可解释的性能判断。"
+    },
+    {
+      "repo": "dzhng/skills",
+      "path": "skills/engineering/implement-spec/SKILL.md",
+      "name": "按规格切片实现",
+      "slug": "implement-spec",
+      "primaryModule": "M08",
+      "secondaryModules": ["M07", "M09"],
+      "expansionBatch": "role-expansion-v2-2026-09",
+      "workflowRefs": ["WR07", "WR08", "WR09"],
+      "fitScore": 93,
+      "effectClass": "workspace",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "core",
+      "requirements": ["长规格、多 slice 或多 Agent 任务", "checkpoint、依赖图和 contract verification"],
+      "coreThree": {
+        "does": "以 spec 为源，按可审查 slice 推进，维护 checkpoint、依赖图、handoff 和全局 TODO。",
+        "conditions": "并行与 commit 规则要适配当前权限；每个 slice 仍需实际 contract、浏览器或回归验证。",
+        "proof": "用两个可并行和一个有依赖的 slice，检查 wavefront、checkpoint、失败回退和最终证据。"
+      },
+      "limitations": ["内含并行委派和 checkpoint 约定", "需适配当前 Codex main-branch 规则"],
+      "selectedReason": "把架构切片真正接到实现，而不是只停留在 ticket 文档。"
+    },
+    {
+      "repo": "dzhng/skills",
+      "path": "skills/engineering/eli5/SKILL.md",
+      "name": "边界清楚的通俗交接",
+      "slug": "eli5",
+      "primaryModule": "M13",
+      "secondaryModules": ["M05", "M06", "M10"],
+      "expansionBatch": "role-expansion-v2-2026-09",
+      "workflowRefs": ["WR06", "WR10", "WR13"],
+      "fitScore": 88,
+      "effectClass": "local-artifact",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "summarize",
+      "requirements": ["需要跨角色解释的规格、变更或发布说明", "真实场景、术语和未验证边界"],
+      "coreThree": {
+        "does": "用具体场景、术语定义和现状/提案分界解释复杂工作，并用伪代码暴露触发条件与顺序。",
+        "conditions": "通俗表达不能删掉权限、时序、证据和未知项；它改善交接，不增加执行能力。",
+        "proof": "让未参与者复述一份含权限和 schema 变更的 spec，检查条件、顺序和未验证部分。"
+      },
+      "limitations": ["表达能力而非执行能力", "不能掩盖证据不足"],
+      "selectedReason": "让每个节点的交接变成可复述的三件事：做什么、何时做、凭什么算完成。"
+    },
+    {
+      "repo": "mattpocock/skills",
+      "path": "skills/engineering/diagnosing-bugs/SKILL.md",
+      "name": "可复现 Bug 诊断",
+      "slug": "diagnosing-bugs",
+      "primaryModule": "M08",
+      "secondaryModules": ["M09", "M11"],
+      "expansionBatch": "role-expansion-v2-2026-09",
+      "workflowRefs": ["WR08", "WR09", "WR11"],
+      "fitScore": 95,
+      "effectClass": "workspace",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "review",
+      "requirements": ["可复现或可最小化的故障", "确定性测试、假设列表和可观测入口"],
+      "coreThree": {
+        "does": "先重现和最小化，再列假设、加观测、验证回归，最后清掉临时诊断代码。",
+        "conditions": "没有 red-capable fixture 或可信日志只能标未知；修复与根因证据不能混为一谈。",
+        "proof": "用已知故障 fixture 检查复现、最小例、假设淘汰、回归测试和清理结果。"
+      },
+      "limitations": ["需要可观察的代码与测试入口", "静态审阅未证明运行时效果"],
+      "selectedReason": "补足实现节点的根因诊断，并把结果交给质量和运行学习。"
+    },
+    {
+      "repo": "iflytek/skillhub",
+      "path": "builtin-skills/skills/decision-matrix/SKILL.md",
+      "name": "透明取舍矩阵",
+      "slug": "decision-matrix",
+      "primaryModule": "M04",
+      "secondaryModules": ["M10"],
+      "capabilityForm": "package-bound-skill",
+      "expansionBatch": "role-expansion-v2-2026-09",
+      "workflowRefs": ["WR04", "WR05", "WR10"],
+      "fitScore": 91,
+      "effectClass": "local-artifact",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "review",
+      "requirements": ["至少两个真实方案和用户标准", "成本、可逆性、风险与信息缺口"],
+      "coreThree": {
+        "does": "用加权矩阵、pre-mortem 或 ICE 把方案取舍、假设和会改变结论的信息写明。",
+        "conditions": "分数表达用户偏好，不是客观真理；高风险决定仍需专业事实和负责人确认。",
+        "proof": "对含冲突标准的三方案样本检查权重、反证、可逆性、敏感性和 go/no-go 条件。"
+      },
+      "limitations": ["依赖 Skill 目录和 references", "矩阵不能替代业务授权"],
+      "selectedReason": "补上策略节点的核心决策工具，并为发布 visual 状态提供可追溯依据。"
+    },
+    {
+      "repo": "iflytek/skillhub",
+      "path": "builtin-skills/skills/meeting-note-summarizer/SKILL.md",
+      "name": "会议决定与行动交接",
+      "slug": "meeting-note-summarizer-v2",
+      "primaryModule": "M06",
+      "secondaryModules": ["M09", "M10"],
+      "capabilityForm": "package-bound-skill",
+      "expansionBatch": "role-expansion-v2-2026-09",
+      "workflowRefs": ["WR06", "WR09", "WR10"],
+      "fitScore": 90,
+      "effectClass": "local-artifact",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "summarize",
+      "requirements": ["会议记录、转录或观察笔记", "决定、负责人、期限和未知项"],
+      "coreThree": {
+        "does": "把原型评审或测试会议拆成决定、行动项、讨论、问题和下一步，保留原始确定性。",
+        "conditions": "不能把提议升级为承诺；缺失负责人、日期和决定要明确写未提供。",
+        "proof": "对含模糊提议、冲突意见和未定期限的记录，核对决定、owner、deadline 和遗漏。"
+      },
+      "limitations": ["依赖完整记录和目录 helper", "总结不等于批准"],
+      "selectedReason": "直接补齐原型、质量和发布之间最常丢失的决定与行动交接。"
+    },
+    {
+      "repo": "nexu-io/html-anything",
+      "path": "next/src/lib/templates/skills/frame-flowchart-sticky/SKILL.md",
+      "name": "切片与发布流程图封装",
+      "slug": "frame-flowchart-sticky",
+      "primaryModule": "M08",
+      "secondaryModules": ["M10", "M13"],
+      "capabilityForm": "wrap-candidate",
+      "expansionBatch": "role-expansion-v2-2026-09",
+      "workflowRefs": ["WR08", "WR10", "WR13"],
+      "fitScore": 87,
+      "effectClass": "local-artifact",
+      "admissionLevel": "static-reviewed",
+      "capabilityCluster": "visualize",
+      "requirements": ["真实切片、状态、回滚和 owner 数据", "另行设计 HTML Anything wrapper"],
+      "coreThree": {
+        "does": "把实现切片、发布状态、阻塞和回滚关系做成可读的流程图或 sticky-note artifact。",
+        "conditions": "它不是原生 Codex Skill；每条连线要回到状态或来源，不能用图形权威感掩盖未知。",
+        "proof": "用含阻塞和回滚的切片清单，核对节点、箭头、owner、移动端可读性和来源回链。"
+      },
+      "limitations": ["需要 wrapper", "图形不等于执行依赖", "依赖模板运行时"],
+      "selectedReason": "补齐 M08/M10 的状态可视化，同时明确 wrapper 与真实依赖的边界。"
+    }
+  ],
+  "moduleRoleAssignments": {
+    "M00": {
+      "core": ["explore-unknowns", "engineering-charter"],
+      "review": ["gbrain-context-audit", "grill-with-docs", "brain-ingest-gate"],
+      "visualize": ["stakeholder-map", { "slug": "graphrag-workbench", "coverageMode": "wrapper" }],
+      "summarize": ["summarize-meeting", { "slug": "claude-handoff", "coverageMode": "adapter-required" }]
+    },
+    "M01": {
+      "core": ["engineering-charter", "portless"],
+      "review": ["gbrain-context-audit", "pre-mortem", "data-loss-gate"],
+      "visualize": ["stakeholder-map", "diagram-maker"],
+      "summarize": ["internal-comms", "doc-coauthoring"]
+    },
+    "M02": {
+      "core": ["last30days", "requesthunt", "scientific-literature-review"],
+      "review": ["peer-review", "strategy-red-team"],
+      "visualize": ["opportunity-solution-tree", { "slug": "antv-chart-wrapper", "coverageMode": "wrapper" }],
+      "summarize": ["market-research-reports", "stakeholder-communication"]
+    },
+    "M03": {
+      "core": ["interview-script"],
+      "review": ["analyze-feature-requests", "grill-with-docs"],
+      "visualize": ["customer-journey-map", "opportunity-solution-tree"],
+      "summarize": ["summarize-interview", "user-stories"]
+    },
+    "M04": {
+      "core": ["to-spec", { "slug": "decision-matrix", "coverageMode": "package-bound" }],
+      "review": ["strategy-red-team", "pre-mortem"],
+      "visualize": ["outcome-roadmap", "metrics-dashboard"],
+      "summarize": ["summarize-meeting", "doc-coauthoring"]
+    },
+    "M05": {
+      "core": ["write-spec", "domain-modeling", { "slug": "shared-schemas", "coverageMode": "package-bound" }, "mcp-builder"],
+      "review": ["test-scenarios", "intended-vs-implemented"],
+      "visualize": ["diagram-maker", { "slug": "drawdb-wrapper", "coverageMode": "wrapper" }],
+      "summarize": ["create-prd", "user-stories"]
+    },
+    "M06": {
+      "core": ["prototype", "huashu-design", "web-artifacts-builder", { "slug": "insforge-ui", "coverageMode": "package-bound" }],
+      "review": ["screenshot-critique", "webapp-testing"],
+      "visualize": ["anthropic-frontend-design", "preview-shots", "compare-screenshots"],
+      "summarize": [{ "slug": "doc-coauthoring", "coverageMode": "generalist" }, { "slug": "internal-comms", "coverageMode": "generalist" }, { "slug": "meeting-note-summarizer-v2", "coverageMode": "package-bound" }, { "slug": "eli5", "coverageMode": "generalist" }]
+    },
+    "M07": {
+      "core": ["codebase-design", { "slug": "composition-patterns", "coverageMode": "adapter-required" }, "implement-spec"],
+      "review": ["audit-choices", "grill-with-docs"],
+      "visualize": ["diagram-maker", { "slug": "drawdb-wrapper", "coverageMode": "wrapper" }],
+      "summarize": ["to-tickets", "sprint-plan"]
+    },
+    "M08": {
+      "core": ["tdd", "implement", { "slug": "insforge-ui", "coverageMode": "package-bound" }, { "slug": "insforge-dashboard", "coverageMode": "package-bound" }, "implement-spec"],
+      "review": ["write-tests", "code-review", "audit-choices", "diagnosing-bugs"],
+      "visualize": [{ "slug": "diagram-maker", "coverageMode": "generalist" }, { "slug": "graphrag-workbench", "coverageMode": "wrapper" }, { "slug": "web-artifacts-builder", "coverageMode": "combined" }, { "slug": "frame-flowchart-sticky", "coverageMode": "wrapper" }],
+      "summarize": [{ "slug": "claude-handoff", "coverageMode": "adapter-required" }, "write-docs"]
+    },
+    "M09": {
+      "core": ["browser-harness"],
+      "review": ["code-review", "webapp-testing", "screenshot-critique", { "slug": "e2e-testing", "coverageMode": "package-bound" }, { "slug": "react-best-practices", "coverageMode": "adapter-required" }, { "slug": "web-design-guidelines", "coverageMode": "adapter-required" }],
+      "visualize": ["compare-screenshots", "visualization-patterns"],
+      "summarize": [{ "slug": "shipping-artifacts", "coverageMode": "combined" }, { "slug": "doc-coauthoring", "coverageMode": "generalist" }, { "slug": "engineering-review", "coverageMode": "native" }, { "slug": "meeting-note-summarizer-v2", "coverageMode": "package-bound" }]
+    },
+    "M10": {
+      "core": ["insforge-backend", { "slug": "deploy-to-vercel", "coverageMode": "adapter-required" }],
+      "review": ["intended-vs-implemented", "pre-mortem", "audit-choices"],
+      "visualize": [{ "slug": "outcome-roadmap", "coverageMode": "combined" }, { "slug": "slide-authoring", "coverageMode": "package-bound" }, { "slug": "decision-matrix", "coverageMode": "package-bound" }, { "slug": "frame-flowchart-sticky", "coverageMode": "wrapper" }],
+      "summarize": ["shipping-artifacts", "release-notes", "close-spec"]
+    },
+    "M11": {
+      "core": ["trend-monitor", "data-map"],
+      "review": ["data-quality-check", "peer-review", { "slug": "vercel-optimize", "coverageMode": "adapter-required" }, "measure-before-you-fix", "audit-performance", "diagnosing-bugs"],
+      "visualize": ["metrics-dashboard", "visualization-patterns", "idea-lineage"],
+      "summarize": ["stakeholder-communication", "close-the-loop"]
+    },
+    "M12": {
+      "core": ["experiment-analysis", "seo-geo"],
+      "review": ["ab-test-analysis", "peer-review"],
+      "visualize": ["metrics-dashboard", "chart-to-drive", { "slug": "antv-chart-wrapper", "coverageMode": "wrapper" }],
+      "summarize": ["experiment-brief", "stakeholder-communication", "close-the-loop"]
+    },
+    "M13": {
+      "core": ["oil-skill-creator", "anthropic-skill-creator"],
+      "review": ["eval-skills", "peer-review", "correction-pipeline"],
+      "visualize": [{ "slug": "graphrag-workbench", "coverageMode": "wrapper" }, { "slug": "slide-authoring", "coverageMode": "generalist" }, "idea-lineage"],
+      "summarize": ["delivery-retro", "close-spec", "close-the-loop", "eli5"]
+    }
+  },
+  "coverageNotes": {
+    "M01.review": "组合覆盖：上下文卫生与风险预演，还不是专用的项目初始化治理验收。",
+    "M06.summarize": "通用补位：尚无专门的原型观察、证伪与删减决定交接 Skill。",
+    "M08.visualize": "组合覆盖：UI 可走截图链；后端与基础设施主要依赖通用制图或 wrapper。",
+    "M09.summarize": "组合覆盖：尚无把测试、安全、性能、a11y 与 AI Eval 合并成独立质量裁决的专用 Skill。",
+    "M10.visualize": "组合覆盖：缺少原生的发布 readiness、migration、rollback 与 owner 状态图。",
+    "M13.visualize": "wrapper / 通用补位：缺少原生的 Skill 谱系、benchmark lineage 与过期关系图。"
+  },
+  "capabilityChains": [
+    { "name": "意图到验收", "slugs": ["shipping-artifacts", "intended-vs-implemented", "code-review", "webapp-testing"] },
+    { "name": "视觉三段检", "slugs": ["preview-shots", "compare-screenshots", "screenshot-critique"] },
+    { "name": "数据到行动", "slugs": ["data-map", "visualization-patterns", "chart-to-drive", "stakeholder-communication", "close-the-loop"] },
+    { "name": "机会到实验", "slugs": ["opportunity-solution-tree", "experiment-brief", "ab-test-analysis"] },
+    { "name": "复盘到进化", "slugs": ["delivery-retro", "eval-skills", "close-spec"] }
+  ],
+  "workflowGraph": {
+    "schemaVersion": "agentic-workflow-graph.v1",
+    "moduleEdges": [
+      { "id": "WR01", "kind": "feeds", "fromModule": "M00", "fromRole": "summarize", "toModule": "M01", "toRole": "core", "inputArtifact": "A00 Context Pack", "outputArtifact": "A01 Project Charter", "handoff": "把目标、边界、授权和未决项交给初始化，不把口头目标当规格。", "validation": "owner、权限、来源新鲜度和恢复规则可以从 charter 回查。", "relationEvidence": "curated-inference", "candidateSlugs": ["brain-ingest-gate", "data-loss-gate", "engineering-charter", "gbrain-context-audit"] },
+      { "id": "WR02", "kind": "feeds", "fromModule": "M01", "fromRole": "summarize", "toModule": "M02", "toRole": "core", "inputArtifact": "A01 Project Charter", "outputArtifact": "A02 Opportunity Brief", "handoff": "把技术、许可、权限和时间边界交给研究，避免在错误约束下找机会。", "validation": "研究范围、数据权限、时效和成本在 brief 中可见。", "relationEvidence": "curated-inference", "candidateSlugs": ["engineering-charter", "portless", "market-research-reports", "mcp-builder"] },
+      { "id": "WR03", "kind": "feeds", "fromModule": "M02", "fromRole": "summarize", "toModule": "M03", "toRole": "core", "inputArtifact": "A02 Opportunity Brief", "outputArtifact": "A03 Problem Evidence", "handoff": "把带日期的来源、替代、反证和缺口交给用户问题核验。", "validation": "每个关键 claim 都能回到来源，并标出未知而非填空。", "relationEvidence": "curated-inference", "candidateSlugs": ["peer-review", "market-research-reports", "analyze-feature-requests", "stakeholder-communication"] },
+      { "id": "WR04", "kind": "feeds", "fromModule": "M03", "fromRole": "summarize", "toModule": "M04", "toRole": "core", "inputArtifact": "A03 Problem Evidence", "outputArtifact": "A04 Product Strategy", "handoff": "把用户频率、严重度、反例和真实工作流交给范围取舍。", "validation": "策略中的目标、非目标和优先级可以逐项回到问题证据。", "relationEvidence": "curated-inference", "candidateSlugs": ["analyze-feature-requests", "opportunity-solution-tree", "decision-matrix", "user-stories"] },
+      { "id": "WR05", "kind": "feeds", "fromModule": "M04", "fromRole": "summarize", "toModule": "M05", "toRole": "core", "inputArtifact": "A04 Product Strategy", "outputArtifact": "A05 Product Spec", "handoff": "把目标、取舍、指标和停止条件写成对象、状态、接口和验收合同。", "validation": "spec 的 schema、权限、失败和验收不超出策略范围。", "relationEvidence": "curated-inference", "candidateSlugs": ["decision-matrix", "shared-schemas", "mcp-builder", "create-prd", "user-stories"] },
+      { "id": "WR06", "kind": "feeds", "fromModule": "M05", "fromRole": "summarize", "toModule": "M06", "toRole": "core", "inputArtifact": "A05 Product Spec", "outputArtifact": "A06 Prototype Evidence", "handoff": "把必须验证的行为、约束和不做什么交给最小原型。", "validation": "原型观察能回答一个可证伪问题，且不接生产数据和凭据。", "relationEvidence": "curated-inference", "candidateSlugs": ["web-artifacts-builder", "insforge-ui", "eli5", "doc-coauthoring"] },
+      { "id": "WR07", "kind": "feeds", "fromModule": "M06", "fromRole": "summarize", "toModule": "M07", "toRole": "core", "inputArtifact": "A06 Prototype Evidence", "outputArtifact": "A07 Architecture & Tickets", "handoff": "把观察、删减决定和限制交给架构切片，不把 prototype 当生产实现。", "validation": "架构和 tickets 能说明 seam、依赖、迁移、回滚和验收。", "relationEvidence": "curated-inference", "candidateSlugs": ["composition-patterns", "implement-spec", "outcome-roadmap", "sprint-plan"] },
+      { "id": "WR08", "kind": "feeds", "fromModule": "M07", "fromRole": "summarize", "toModule": "M08", "toRole": "core", "inputArtifact": "A07 Architecture & Tickets", "outputArtifact": "A08 Implementation Report", "handoff": "把一个批准的垂直切片、合同和失败边界交给实现。", "validation": "代码、测试和新鲜命令证据逐项映射到 slice，未授权选择会停下。", "relationEvidence": "curated-inference", "candidateSlugs": ["implement-spec", "insforge-ui", "insforge-dashboard", "shared-schemas", "frame-flowchart-sticky"] },
+      { "id": "WR09", "kind": "feeds", "fromModule": "M08", "fromRole": "summarize", "toModule": "M09", "toRole": "core", "inputArtifact": "A08 Implementation Report", "outputArtifact": "A09 Quality Evidence", "handoff": "把 diff、测试、失败样例和未测范围交给独立质量审查。", "validation": "review、E2E、性能、a11y 和安全结论都有范围与证据。", "relationEvidence": "curated-inference", "candidateSlugs": ["diagnosing-bugs", "e2e-testing", "react-best-practices", "web-design-guidelines", "engineering-review", "meeting-note-summarizer-v2"] },
+      { "id": "WR10", "kind": "feeds", "fromModule": "M09", "fromRole": "summarize", "toModule": "M10", "toRole": "core", "inputArtifact": "A09 Quality Evidence", "outputArtifact": "A10 Release Readiness", "handoff": "把 blocker、残余风险和兼容证据交给 preview、迁移、回滚和 owner 检查。", "validation": "CI、artifact 来源、部署范围和回滚路径齐全，生产仍需授权。", "relationEvidence": "curated-inference", "candidateSlugs": ["deploy-to-vercel", "e2e-testing", "decision-matrix", "frame-flowchart-sticky", "engineering-review"] },
+      { "id": "WR11", "kind": "feeds", "fromModule": "M10", "fromRole": "summarize", "toModule": "M11", "toRole": "core", "inputArtifact": "A10 Release Readiness", "outputArtifact": "A11 Operations Learning", "handoff": "把实际版本、发布时间、观测入口和已知限制交给运行学习。", "validation": "query、时间窗、样本、PII、影响和置信度都能回到线上证据。", "relationEvidence": "curated-inference", "candidateSlugs": ["vercel-optimize", "measure-before-you-fix", "audit-performance", "diagnosing-bugs", "idea-lineage"] },
+      { "id": "WR12", "kind": "feeds", "fromModule": "M11", "fromRole": "summarize", "toModule": "M12", "toRole": "core", "inputArtifact": "A11 Operations Learning", "outputArtifact": "A12 Experiment Record", "handoff": "把基线、运行信号和可证伪假设交给实验，而不是直接改策略。", "validation": "实验人群、分配、主指标、护栏和停止条件明确。", "relationEvidence": "curated-inference", "candidateSlugs": ["vercel-optimize", "metrics-dashboard", "experiment-brief", "ab-test-analysis"] },
+      { "id": "WR13", "kind": "feeds", "fromModule": "M12", "fromRole": "summarize", "toModule": "M13", "toRole": "core", "inputArtifact": "A12 Experiment Record", "outputArtifact": "A13 Evolution Record", "handoff": "把 keep、iterate、stop 的证据交给复盘和候选能力治理。", "validation": "候选 Skill 有边界、版本、证据、过期和撤回条件。", "relationEvidence": "curated-inference", "candidateSlugs": ["correction-pipeline", "idea-lineage", "eli5", "close-the-loop", "eval-skills"] },
+      { "id": "WR14", "kind": "feedback", "fromModule": "M13", "fromRole": "summarize", "toModule": "M00", "toRole": "core", "inputArtifact": "A13 Evolution Record", "outputArtifact": "A00 Context Pack", "handoff": "只把已审阅的经验、撤回条件和新缺口带回上下文，不把模型猜测写成规则。", "validation": "回流内容有来源、负责人、版本和可撤回路径，并经过写入门。", "relationEvidence": "curated-inference", "candidateSlugs": ["brain-ingest-gate", "correction-pipeline", "idea-lineage", "eli5"] }
+    ],
+    "capabilityEdges": [
+      { "from": "shared-schemas", "to": "insforge-ui", "kind": "composes", "relationEvidence": "curated-inference" },
+      { "from": "web-artifacts-builder", "to": "e2e-testing", "kind": "feeds", "relationEvidence": "curated-inference" },
+      { "from": "diagnosing-bugs", "to": "engineering-review", "kind": "reviews", "relationEvidence": "curated-inference" },
+      { "from": "measure-before-you-fix", "to": "audit-performance", "kind": "composes", "relationEvidence": "curated-inference" },
+      { "from": "idea-lineage", "to": "correction-pipeline", "kind": "feedback", "relationEvidence": "curated-inference" },
+      { "from": "decision-matrix", "to": "deploy-to-vercel", "kind": "blocks", "relationEvidence": "curated-inference" }
+    ]
+  }
+}
